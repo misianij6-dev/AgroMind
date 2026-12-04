@@ -172,7 +172,7 @@ export default function FarmDetail() {
         <Panel className="lg:col-span-2" title="Soil records" action={<Button variant="secondary" onClick={() => setShowSoil((s) => !s)} aria-expanded={showSoil}>{showSoil ? "Close" : "Add soil record"}</Button>}>
           {showSoil && <div className="mb-5 rounded-panel bg-ground p-4"><SoilForm farmId={f.id} onSaved={() => { setShowSoil(false); soil.reload(); }} /></div>}
           {soil.data?.length === 0 && !showSoil && (
-            <EmptyState title="No soil records yet">Without a soil test, AgroMind uses map estimates (SoilGrids), which are less reliable than a test of your own field.</EmptyState>
+            <EmptyState icon="soil" title="No soil records yet">Without a soil test, AgroMind uses map estimates (SoilGrids), which are less reliable than a test of your own field.</EmptyState>
           )}
           {!!soil.data?.length && (
             <div className="overflow-x-auto">

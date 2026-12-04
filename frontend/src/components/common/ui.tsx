@@ -1,5 +1,7 @@
 import { useId, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from "react";
-import { Link } from "react-router-dom";
+import { Link, useInRouterContext, useLocation } from "react-router-dom";
+import { Icon, type IconName } from "../layout/icons";
+import { navFor } from "../layout/nav";
 import { SOURCE_LABEL } from "../../utils/format";
 
 type BtnVariant = "primary" | "secondary" | "quiet" | "danger";
@@ -145,24 +147,49 @@ export function Panel({ title, action, children, className = "" }: { title?: Rea
   );
 }
 
-export function PageHeader({ title, intro, action }: { title: string; intro?: ReactNode; action?: ReactNode }) {
+function PageMark({ icon, children }: { icon?: IconName; children: ReactNode }) {
+  const entry = navFor(useLocation().pathname);
+  const name = icon ?? entry?.icon;
   return (
-    <header className="mb-7 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
-      <div className="max-w-2xl">
-        <h1>{title}</h1>
-        {intro && <p className="mt-2.5 text-[1.05rem] leading-relaxed text-ink-soft">{intro}</p>}
+    <div className="flex items-start gap-4">
+      {name && (
+        <span aria-hidden className="page-icon hidden size-12 shrink-0 items-center justify-center rounded-panel sm:flex">
+          <Icon name={name} className="size-6" />
+        </span>
+      )}
+      <div className="min-w-0">
+        {entry && entry.to !== "/" && <p className="page-eyebrow mb-1">{entry.group}</p>}
+        {children}
       </div>
-      {action}
+    </div>
+  );
+}
+
+export function PageHeader({ title, intro, action, icon }: { title: string; intro?: ReactNode; action?: ReactNode; icon?: IconName }) {
+  const inRouter = useInRouterContext();
+  const text = (
+    <>
+      <h1>{title}</h1>
+      {intro && <p className="mt-2.5 text-[1.05rem] leading-relaxed text-ink-soft">{intro}</p>}
+    </>
+  );
+  return (
+    <header className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 border-b border-line pb-7">
+      <div className="max-w-3xl">{inRouter ? <PageMark icon={icon}>{text}</PageMark> : text}</div>
+      {action && <div className="flex flex-wrap gap-2">{action}</div>}
     </header>
   );
 }
 
-export function EmptyState({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) {
+export function EmptyState({ title, children, action, icon = "planting" }: { title: string; children?: ReactNode; action?: ReactNode; icon?: IconName }) {
   return (
-    <div className="rounded-panel border border-dashed border-ink-soft/40 bg-panel/60 px-5 py-8 text-center">
-      <p className="font-bold">{title}</p>
-      {children && <p className="mx-auto mt-1 max-w-md text-ink-soft">{children}</p>}
-      {action && <div className="mt-4">{action}</div>}
+    <div className="empty-state rounded-panel border border-dashed border-leaf/35 px-6 py-12 text-center">
+      <span aria-hidden className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-leaf-pale text-leaf">
+        <Icon name={icon} className="size-7" />
+      </span>
+      <p className="font-display text-lg font-bold" style={{ fontStretch: "88%" }}>{title}</p>
+      {children && <p className="mx-auto mt-1.5 max-w-md text-ink-soft">{children}</p>}
+      {action && <div className="mt-5">{action}</div>}
     </div>
   );
 }

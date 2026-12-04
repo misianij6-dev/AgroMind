@@ -65,7 +65,7 @@ export default function Reports() {
         </div>
         <ErrorNotice error={error} onRetry={reload} />
         {loading && <Loading label="Loading history" />}
-        {data && data.items.length === 0 && <EmptyState title="No results match">Change the filters, or run an analysis from one of the advisors.</EmptyState>}
+        {data && data.items.length === 0 && <EmptyState icon="reports" title="No results match">Change the filters, or run an analysis from one of the advisors.</EmptyState>}
         {data && data.items.length > 0 && (
           <>
             <div className="overflow-x-auto">

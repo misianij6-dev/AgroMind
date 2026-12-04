@@ -1,24 +1,9 @@
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
-import { Icon, type IconName } from "./icons";
+import { Icon } from "./icons";
+import { ADMIN, NAV, navFor, type NavEntry } from "./nav";
 import { ScrollTopButton } from "./ScrollTopButton";
-
-type NavEntry = { to: string; label: string; icon: IconName; group: string };
-
-const NAV: NavEntry[] = [
-  { to: "/", label: "Dashboard", icon: "dashboard", group: "Overview" },
-  { to: "/farms", label: "My farms", icon: "farms", group: "Overview" },
-  { to: "/intelligence", label: "Intelligence Centre", icon: "intelligence", group: "Analyse" },
-  { to: "/planting", label: "Planting advisor", icon: "planting", group: "Analyse" },
-  { to: "/soil-weather", label: "Soil & weather", icon: "soil", group: "Analyse" },
-  { to: "/irrigation", label: "Irrigation advisor", icon: "irrigation", group: "Analyse" },
-  { to: "/yield", label: "Yield predictor", icon: "yield", group: "Analyse" },
-  { to: "/disease", label: "Crop disease", icon: "disease", group: "Analyse" },
-  { to: "/reports", label: "Reports & history", icon: "reports", group: "Records" },
-  { to: "/settings", label: "Settings", icon: "settings", group: "Records" },
-];
-const ADMIN: NavEntry = { to: "/admin", label: "Administration", icon: "admin", group: "Records" };
 
 export function Wordmark({ tone = "dark", compact = false }: { tone?: "dark" | "light"; compact?: boolean }) {
   const leaf = tone === "light" ? "#8fc79c" : "#2e6b3f";
@@ -99,7 +84,7 @@ export function AppLayout() {
   });
   const loc = useLocation();
   const items = user?.role === "admin" ? [...NAV, ADMIN] : NAV;
-  const current = items.find((n) => (n.to === "/" ? loc.pathname === "/" : loc.pathname.startsWith(n.to)));
+  const current = navFor(loc.pathname);
 
   useEffect(() => setOpen(false), [loc.pathname]);
   useEffect(() => {
@@ -168,13 +153,13 @@ export function AppLayout() {
 
       <div className="min-w-0">
         <div className="sticky top-0 z-20 hidden h-16 items-center border-b border-line bg-ground/85 backdrop-blur lg:flex">
-          <nav aria-label="Breadcrumb" className="mx-auto flex w-full max-w-6xl items-center gap-2 px-10 text-sm">
+          <nav aria-label="Breadcrumb" className={`mx-auto flex w-full items-center gap-2 px-10 text-sm ${collapsed ? "max-w-7xl" : "max-w-6xl"}`}>
             <span className="text-ink-soft">{current?.group ?? "AgroMind"}</span>
             {current && <><span aria-hidden className="text-ink-soft/50">/</span><span aria-current="page" className="font-bold">{current.label}</span></>}
           </nav>
         </div>
-        <main id="main" tabIndex={-1} className="outline-none mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
-          <Outlet />
+        <main id="main" tabIndex={-1} className={`mx-auto w-full px-4 py-6 outline-none sm:px-6 lg:px-10 lg:py-8 ${collapsed ? "max-w-7xl" : "max-w-6xl"}`}>
+          <div key={loc.pathname} className="page-enter"><Outlet /></div>
         </main>
       </div>
       <ScrollTopButton />

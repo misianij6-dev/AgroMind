@@ -1,16 +1,18 @@
 import { Link } from "react-router-dom";
 import { EmptyState, ErrorNotice, LinkButton, Loading, Notice, Panel } from "../../components/common/ui";
+import { Icon, type IconName } from "../../components/layout/icons";
 import { useAuth } from "../../context/AuthContext";
 import { useApi } from "../../hooks/useApi";
 import type { FarmCrop, PredictionItem, Result } from "../../types";
 import { fmtDate, fmtDateTime, MODULE_LABEL, STAGE_LABEL } from "../../utils/format";
 
-const MODULES = [
-  { to: "/planting", name: "Planting advisor", what: "When to plant, from ten years of local rain" },
-  { to: "/soil-weather", name: "Soil & weather", what: "How well your soil and climate suit a crop" },
-  { to: "/irrigation", name: "Irrigation advisor", what: "How much water to apply this week" },
-  { to: "/yield", name: "Yield predictor", what: "Expected harvest per hectare" },
-  { to: "/disease", name: "Crop disease", what: "Check a leaf photo for common diseases" },
+const MODULES: { to: string; name: string; what: string; icon: IconName }[] = [
+  { to: "/planting", name: "Planting advisor", what: "When to plant, from ten years of local rain", icon: "planting" },
+  { to: "/soil-weather", name: "Soil & weather", what: "How well your soil and climate suit a crop", icon: "soil" },
+  { to: "/irrigation", name: "Irrigation advisor", what: "How much water to apply this week", icon: "irrigation" },
+  { to: "/yield", name: "Yield predictor", what: "Expected harvest per hectare", icon: "yield" },
+  { to: "/disease", name: "Crop disease", what: "Check a leaf photo for common diseases", icon: "disease" },
+  { to: "/reports", name: "Reports & history", what: "Every past result, with its inputs and method", icon: "reports" },
 ];
 
 interface Dash {
@@ -75,7 +77,7 @@ export default function Dashboard() {
       <ErrorNotice error={error} onRetry={reload} />
       {loading && <Loading label="Loading your dashboard" />}
       {data && data.farm_count === 0 && (
-        <EmptyState title="Start by adding your farm" action={<LinkButton to="/farms/new">Add a farm</LinkButton>}>
+        <EmptyState icon="farms" title="Start by adding your farm" action={<LinkButton to="/farms/new">Add a farm</LinkButton>}>
           AgroMind needs your farm's location and size to look up rainfall, temperature and soil for you.
         </EmptyState>
       )}
@@ -102,14 +104,19 @@ export default function Dashboard() {
           <section className="lg:col-span-3" aria-labelledby="tools-h">
             <h2 id="tools-h" className="mb-3">Analyse</h2>
             <div className="grid gap-px overflow-hidden rounded-panel border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-              <Link to="/intelligence" className="bg-leaf-deep p-5 text-white hover:bg-leaf sm:row-span-2">
+              <Link to="/intelligence" className="tool-tile flex flex-col bg-leaf-deep p-6 text-white hover:bg-leaf sm:row-span-2 lg:row-span-3">
+                <span aria-hidden className="mb-4 flex size-11 items-center justify-center rounded-panel bg-white/10 text-maize"><Icon name="intelligence" className="size-6" /></span>
                 <span className="block font-display text-2xl font-extrabold" style={{ fontStretch: "85%" }}>Intelligence Centre</span>
                 <span className="mt-2 block text-white/85">Combines soil, weather, planting time, water and yield into one explained score, and compares crops for your farm.</span>
+                <span className="mt-auto flex items-center gap-1.5 pt-5 font-bold text-maize">Open <span aria-hidden className="tool-arrow">→</span></span>
               </Link>
               {MODULES.map((m) => (
-                <Link key={m.to} to={m.to} className="bg-panel p-5 hover:bg-leaf-pale">
-                  <span className="block text-lg font-bold">{m.name}</span>
-                  <span className="text-ink-soft">{m.what}</span>
+                <Link key={m.to} to={m.to} className="tool-tile flex gap-4 bg-panel p-5 hover:bg-leaf-pale">
+                  <span aria-hidden className="page-icon flex size-10 shrink-0 items-center justify-center rounded-ctl"><Icon name={m.icon} className="size-5" /></span>
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-center justify-between gap-2 text-lg font-bold">{m.name}<span aria-hidden className="tool-arrow text-leaf">→</span></span>
+                    <span className="text-ink-soft">{m.what}</span>
+                  </span>
                 </Link>
               ))}
             </div>
