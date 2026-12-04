@@ -8,22 +8,37 @@ import { api } from "../../services/api";
 function AuthFrame({ title, intro, children }: { title: string; intro: string; children: ReactNode }) {
   return (
     <div className="grid min-h-dvh lg:grid-cols-[1fr_1.1fr]">
-      <aside className="relative hidden overflow-hidden bg-leaf-deep p-10 text-white lg:flex lg:flex-col lg:justify-between">
-        <Link to="/" aria-label="AgroMind home" className="self-start rounded-ctl [&_span]:text-white"><Wordmark /></Link>
-        <div className="max-w-md">
-          <p className="font-display text-4xl leading-tight font-extrabold" style={{ fontStretch: "85%" }}>
-            Soil, rain and seed, read together.
-          </p>
-          <p className="mt-4 text-white/80">
-            Planting windows from ten years of local rainfall, water needs from tomorrow's forecast, and one score
-            that shows its reasons.
-          </p>
-        </div>
-        {/* soil profile motif */}
-        <div aria-hidden className="space-y-1.5">
-          {[92, 78, 64, 85, 70].map((w, i) => (
-            <div key={i} className="h-3 rounded-full" style={{ width: `${w}%`, background: ["#e2a817", "#8fb996", "#c9a66b", "#6f9bb3", "#a7c4a0"][i] }} />
-          ))}
+      <aside className="relative hidden overflow-hidden bg-leaf-deep text-white lg:sticky lg:top-0 lg:block lg:h-dvh">
+        <img
+          src="/images/tassel-1200.webp"
+          srcSet="/images/tassel-1200.webp 1200w, /images/tassel-2000.webp 2000w"
+          sizes="48vw"
+          alt=""
+          decoding="async"
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover"
+          style={{ objectPosition: "42% 40%" }}
+        />
+        {/* keeps the wordmark and copy legible over the photo */}
+        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(20,42,27,0.55)_0%,rgba(20,42,27,0)_22%,rgba(20,42,27,0)_42%,rgba(20,42,27,0.88)_74%,rgba(20,42,27,0.96)_100%)]" />
+        <div className="relative flex h-full flex-col justify-between p-10 xl:p-12">
+          <Link to="/" aria-label="AgroMind home" className="self-start rounded-ctl [&_span]:text-white"><Wordmark tone="light" /></Link>
+          <div className="max-w-md">
+            <p className="font-display text-4xl leading-[1.08] font-extrabold xl:text-[2.75rem]" style={{ fontStretch: "85%" }}>
+              Soil, rain and seed, read together.
+            </p>
+            <p className="mt-4 text-[1.05rem] leading-relaxed text-white/85">
+              Planting windows from ten years of local rainfall, water needs from tomorrow's forecast, and one score
+              that shows its reasons.
+            </p>
+            <div aria-hidden className="mt-8 flex gap-1.5">
+              {["#e2a817", "#8fb996", "#c9a66b", "#6f9bb3"].map((c) => <span key={c} className="h-1 w-10 rounded-full" style={{ background: c }} />)}
+            </div>
+            <p className="mt-8 text-xs text-white/60">
+              Maize on a Mount Kenya farm. Photo: CIAT,{" "}
+              <a href="https://commons.wikimedia.org/wiki/File:Maize_on_a_Mount_Kenya_farm.jpg" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-white">CC BY-SA 2.0</a>
+            </p>
+          </div>
         </div>
       </aside>
       <main className="flex items-center justify-center px-4 py-10">
