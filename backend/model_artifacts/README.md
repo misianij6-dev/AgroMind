@@ -1,6 +1,7 @@
 # Model artefacts
 
-Trained models are **not** committed (they are large and generated in Google Colab). Each module folder receives the
+Models are trained in Google Colab. The deployed disease model (`disease/`, ONNX, ~17 MB) is committed so the
+Docker image ships with it; larger artefacts should be kept out of git. Each module folder receives the
 files written by its notebook in `ml-training/notebooks/`:
 
 | Folder | Files | Produced by |

@@ -28,8 +28,19 @@ ET0 directly; NASA-based ET0 is used only for the "last 7 days" context, so the 
 amount. Unit test: FAO-56 Example 18 reproduced within ±0.15 mm/day.
 
 ## Not yet evaluated (models not trained)
-* **Disease classifier**: run `01_disease_detection.ipynb` in Colab; it reports accuracy, macro/weighted F1 and the
-  confusion matrix on a leaf-grouped test split. Field-image evaluation is still required.
+* **Disease classifier** (`disease-mnv3-20261204`, deployed; ONNX sha256 `cceb22b5…41503047`): trained with
+  `01_disease_detection.ipynb` on a Colab T4. PlantVillage maize/potato/tomato, 17 classes, 24,164 images split by
+  photo id (copies of one photo kept together): 17,454 train / 3,087 validation / 3,623 test.
+
+  | Held-out test set | Accuracy | Macro F1 | Weighted F1 | Macro precision | Macro recall |
+  |---|---|---|---|---|---|
+  | Baseline (frozen MobileNetV3 + linear head) | 0.907 | 0.896 | 0.907 | 0.901 | 0.896 |
+  | Deployed (last blocks fine-tuned) | **0.992** | **0.988** | **0.992** | **0.988** | **0.989** |
+
+  Independent check through the backend's own preprocessing (150 images per class): 99.5% overall; every class
+  ≥ 99.3% except maize grey leaf spot at 94.0% (confused with northern leaf blight). These are lab photos on plain
+  backgrounds: field accuracy is not established and will be lower. Field-image evaluation is still required.
+  A first run was rejected: grouping by filename prefix put all maize common rust images in the test set (0% recall).
 * **Yield regressor**: requires a county-season yield dataset (`03_crop_yield_prediction.ipynb`). Until then the
   labelled agronomic baseline is used and no accuracy is claimed.
 * **Suitability vs GAEZ** and **IASDS vs separate-module baseline**: protocols in notebooks 05 and 08.
