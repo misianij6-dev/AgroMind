@@ -1,4 +1,4 @@
-export type Role = "farmer" | "admin";
+export type Role = "farmer" | "staff" | "admin";
 export type CropKey = "maize" | "beans" | "tomatoes" | "potatoes";
 export type SourceType = "user_entered" | "laboratory" | "external_estimate" | "observed" | "forecast";
 
@@ -102,3 +102,19 @@ export const TEXTURES = [
 
 export const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
   "October", "November", "December"];
+
+export interface AdminUser extends User {
+  active: boolean;
+  last_login_at?: string | null;
+  farm_count: number;
+}
+
+export interface AuditEvent {
+  id: string;
+  action: string;
+  actor_email?: string | null;
+  target_email?: string | null;
+  details: Record<string, unknown>;
+  ip?: string | null;
+  created_at: string;
+}

@@ -3,16 +3,18 @@ import smtplib
 from datetime import UTC, datetime, timedelta
 from email.message import EmailMessage
 
-from fastapi import APIRouter, BackgroundTasks, HTTPException, status
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Request, status
 from pymongo.errors import DuplicateKeyError
 
+from app.core import ratelimit
 from app.core.config import get_settings
-from app.core.deps import DB, CurrentUser, forget_user
+from app.core.deps import DB, CurrentUser, client_ip, forget_user
 from app.core.security import (create_access_token, hash_password, hash_reset_token, new_reset_token,
                                verify_password)
 from app.schemas.common import Message, serialize
 from app.schemas.user import (LoginRequest, PasswordResetConfirm, PasswordResetRequest, TokenOut, UserCreate,
                               UserOut)
+from app.services import audit
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 log = logging.getLogger(__name__)
@@ -20,7 +22,15 @@ _DUMMY_HASH = hash_password("timing-equaliser-1")
 
 
 def _token_response(user: dict) -> TokenOut:
-    return TokenOut(access_token=create_access_token(str(user["_id"]), user["role"]), user=UserOut(**serialize(user)))
+    token = create_access_token(str(user["_id"]), user["role"], user.get("token_version", 0))
+    return TokenOut(access_token=token, user=UserOut(**serialize(user)))
+
+
+def _too_many(seconds: int) -> HTTPException:
+    minutes = max(1, round(seconds / 60))
+    return HTTPException(status.HTTP_429_TOO_MANY_REQUESTS,
+                         f"Too many attempts. Please wait {minutes} minute{'s' if minutes > 1 else ''} and try again.",
+                         headers={"Retry-After": str(seconds)})
 
 
 @router.post("/register", response_model=TokenOut, status_code=status.HTTP_201_CREATED)
@@ -28,7 +38,8 @@ def register(body: UserCreate, db: DB):
     email = body.email.lower()
     role = "admin" if email in get_settings().admin_email_set else "farmer"
     doc = {"name": body.name.strip(), "email": email, "password_hash": hash_password(body.password), "role": role,
-           "phone": body.phone, "user_type": body.user_type, "active": True, "created_at": datetime.now(UTC)}
+           "phone": body.phone, "user_type": body.user_type, "active": True, "token_version": 0,
+           "created_at": datetime.now(UTC)}
     try:
         doc["_id"] = db.users.insert_one(doc).inserted_id
     except DuplicateKeyError:
@@ -37,11 +48,20 @@ def register(body: UserCreate, db: DB):
 
 
 @router.post("/login", response_model=TokenOut)
-def login(body: LoginRequest, db: DB):
-    user = db.users.find_one({"email": body.email.lower()})
+def login(body: LoginRequest, db: DB, request: Request):
+    email, ip = body.email.lower(), client_ip(request)
+    wait = max(ratelimit.login_failures_by_email.blocked_for(email), ratelimit.login_failures_by_ip.blocked_for(ip))
+    if wait:
+        raise _too_many(wait)
+    user = db.users.find_one({"email": email})
     ok = verify_password(body.password, user["password_hash"] if user else _DUMMY_HASH)
     if not user or not ok or user.get("active") is False:
+        ratelimit.login_failures_by_email.hit(email)
+        ratelimit.login_failures_by_ip.hit(ip)
+        if user and ratelimit.login_failures_by_email.blocked_for(email):
+            audit.record(db, "login.locked", target=user, ip=ip)
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Incorrect email or password")
+    ratelimit.login_failures_by_email.reset(email)
     db.users.update_one({"_id": user["_id"]}, {"$set": {"last_login_at": datetime.now(UTC)}})
     return _token_response(user)
 
@@ -75,9 +95,15 @@ def _send_reset_email(to: str, link: str) -> None:
 
 
 @router.post("/password-reset/request", response_model=Message)
-def request_reset(body: PasswordResetRequest, db: DB, tasks: BackgroundTasks):
+def request_reset(body: PasswordResetRequest, db: DB, tasks: BackgroundTasks, request: Request):
     s = get_settings()
-    user = db.users.find_one({"email": body.email.lower(), "active": {"$ne": False}})
+    email, ip = body.email.lower(), client_ip(request)
+    wait = max(ratelimit.reset_requests_by_email.blocked_for(email), ratelimit.reset_requests_by_ip.blocked_for(ip))
+    if wait:
+        raise _too_many(wait)
+    ratelimit.reset_requests_by_email.hit(email)
+    ratelimit.reset_requests_by_ip.hit(ip)
+    user = db.users.find_one({"email": email, "active": {"$ne": False}})
     if user:
         raw, hashed = new_reset_token()
         db.password_resets.delete_many({"user_id": user["_id"]})
@@ -94,7 +120,9 @@ def confirm_reset(body: PasswordResetConfirm, db: DB):
     if not rec or rec["expires_at"].replace(tzinfo=rec["expires_at"].tzinfo or UTC) < datetime.now(UTC):
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "This reset link is invalid or has expired")
     UserCreate.strong_enough(body.new_password)
-    db.users.update_one({"_id": rec["user_id"]}, {"$set": {"password_hash": hash_password(body.new_password)}})
+    # new password ends every existing session
+    db.users.update_one({"_id": rec["user_id"]}, {"$set": {"password_hash": hash_password(body.new_password)},
+                                                  "$inc": {"token_version": 1}})
     db.password_resets.delete_many({"user_id": rec["user_id"]})
     forget_user(rec["user_id"])
     return Message(message="Password updated. You can now sign in.")

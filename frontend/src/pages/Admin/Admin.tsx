@@ -1,13 +1,225 @@
-import { ErrorNotice, Loading, PageHeader, Panel } from "../../components/common/ui";
+import { useEffect, useState } from "react";
+import { Button, EmptyState, ErrorNotice, Loading, Notice, PageHeader, Panel } from "../../components/common/ui";
+import { useAuth } from "../../context/AuthContext";
 import { useApi } from "../../hooks/useApi";
 import { api } from "../../services/api";
-import type { Result } from "../../types";
+import type { AdminUser, AuditEvent, Result, Role } from "../../types";
 import { fmtDateTime } from "../../utils/format";
+import { can, ROLE_LABEL } from "../../utils/permissions";
+
+const ROLES: Role[] = ["farmer", "staff", "admin"];
+const ROLE_HELP: Record<Role, string> = {
+  farmer: "Their own farms and advice",
+  staff: "Plus read-only administration",
+  admin: "Everything, including managing users",
+};
+const ACTION_LABEL: Record<string, string> = {
+  "user.role_changed": "Role changed",
+  "user.deactivated": "Account deactivated",
+  "user.activated": "Account reactivated",
+  "user.sessions_ended": "Signed out everywhere",
+  "login.locked": "Sign-in locked after failed attempts",
+};
+
+function useDebounced<T>(value: T, ms = 300) {
+  const [v, setV] = useState(value);
+  useEffect(() => {
+    const t = setTimeout(() => setV(value), ms);
+    return () => clearTimeout(t);
+  }, [value, ms]);
+  return v;
+}
+
+function RoleBadge({ role }: { role: Role }) {
+  const cls = role === "admin" ? "bg-leaf-deep text-white" : role === "staff" ? "bg-water-pale text-water" : "bg-ground text-ink-soft";
+  return <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-bold whitespace-nowrap ${cls}`}>{ROLE_LABEL[role]}</span>;
+}
+
+function UsersPanel() {
+  const { user: me } = useAuth();
+  const manage = can(me?.role, "users.manage");
+  const [q, setQ] = useState("");
+  const [role, setRole] = useState("");
+  const [status, setStatus] = useState("");
+  const [page, setPage] = useState(1);
+  const dq = useDebounced(q);
+  const params = new URLSearchParams({ page: String(page), page_size: "20", ...(dq && { q: dq }), ...(role && { role }), ...(status && { status }) });
+  const list = useApi<{ items: AdminUser[]; total: number; page: number; page_size: number }>(`/admin/users?${params}`);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [note, setNote] = useState<{ ok?: string; err?: string }>({});
+  useEffect(() => setPage(1), [dq, role, status]);
+
+  async function act(u: AdminUser, label: string, run: () => Promise<unknown>, confirmText?: string) {
+    if (confirmText && !confirm(confirmText)) return;
+    setBusy(u.id);
+    setNote({});
+    try {
+      await run();
+      setNote({ ok: label });
+      list.reload();
+    } catch (e) {
+      setNote({ err: (e as Error).message });
+    } finally {
+      setBusy(null);
+    }
+  }
+  const patch = (u: AdminUser, body: object) => api(`/admin/users/${u.id}`, { method: "PATCH", json: body });
+  const pages = list.data ? Math.max(1, Math.ceil(list.data.total / list.data.page_size)) : 1;
+
+  return (
+    <Panel title="Users" className="lg:col-span-2" action={list.data && <span className="text-sm text-ink-soft"><span className="num font-bold text-ink">{list.data.total}</span> account{list.data.total === 1 ? "" : "s"}</span>}>
+      {!manage && <div className="mb-4"><Notice title="Read-only">Support staff can view accounts. Only administrators can change them.</Notice></div>}
+      <div className="mb-4 grid gap-3 sm:grid-cols-[1fr_auto_auto]">
+        <label className="block">
+          <span className="sr-only">Search users</span>
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or email"
+            className="min-h-11 w-full rounded-ctl border border-line bg-panel px-3 hover:border-ink-soft/50" />
+        </label>
+        <label>
+          <span className="sr-only">Filter by role</span>
+          <select value={role} onChange={(e) => setRole(e.target.value)} className="ui-select min-h-11 w-full rounded-ctl border border-line bg-panel py-2 pr-10 pl-3">
+            <option value="">All roles</option>
+            {ROLES.map((r) => <option key={r} value={r}>{ROLE_LABEL[r]}</option>)}
+          </select>
+        </label>
+        <label>
+          <span className="sr-only">Filter by status</span>
+          <select value={status} onChange={(e) => setStatus(e.target.value)} className="ui-select min-h-11 w-full rounded-ctl border border-line bg-panel py-2 pr-10 pl-3">
+            <option value="">Any status</option>
+            <option value="active">Active</option>
+            <option value="inactive">Deactivated</option>
+          </select>
+        </label>
+      </div>
+
+      <div aria-live="polite" className="space-y-3">
+        {note.ok && <Notice tone="success" title={note.ok} />}
+        <ErrorNotice error={note.err ?? list.error} onRetry={note.err ? undefined : list.reload} />
+      </div>
+      {list.loading && !list.data && <Loading label="Loading users" />}
+      {list.data && list.data.items.length === 0 && <EmptyState icon="admin" title="No users match">Try another search or filter.</EmptyState>}
+
+      {list.data && list.data.items.length > 0 && (
+        <div className="-mx-4 overflow-x-auto sm:-mx-6">
+          <table className="w-full min-w-[46rem] text-left text-[0.95rem]">
+            <thead>
+              <tr className="border-y border-line bg-ground/60 text-xs font-bold text-ink-soft">
+                <th scope="col" className="px-4 py-2.5 sm:pl-6">User</th>
+                <th scope="col" className="px-3 py-2.5">Role</th>
+                <th scope="col" className="px-3 py-2.5">Status</th>
+                <th scope="col" className="px-3 py-2.5">Last sign-in</th>
+                <th scope="col" className="px-3 py-2.5 text-right">Farms</th>
+                {manage && <th scope="col" className="px-4 py-2.5 text-right sm:pr-6"><span className="sr-only">Actions</span></th>}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {list.data.items.map((u) => {
+                const self = u.id === me?.id;
+                return (
+                  <tr key={u.id} className={u.active ? "" : "bg-ground/40 text-ink-soft"}>
+                    <td className="px-4 py-3 sm:pl-6">
+                      <p className="font-bold text-ink">{u.name}{self && <span className="font-normal text-ink-soft"> (you)</span>}</p>
+                      <p className="text-sm text-ink-soft">{u.email}</p>
+                    </td>
+                    <td className="px-3 py-3">
+                      {manage && !self ? (
+                        <label>
+                          <span className="sr-only">Role for {u.name}</span>
+                          <select value={u.role} disabled={busy === u.id} title={ROLE_HELP[u.role]}
+                            onChange={(e) => {
+                              const r = e.target.value as Role;
+                              void act(u, `${u.name} is now ${ROLE_LABEL[r].toLowerCase()}.`, () => patch(u, { role: r }),
+                                `Change ${u.name}'s role to ${ROLE_LABEL[r]}? ${ROLE_HELP[r]}. They'll be signed out and must sign in again.`);
+                            }}
+                            className="ui-select min-h-10 rounded-ctl border border-line bg-panel py-1.5 pr-9 pl-2.5 text-sm">
+                            {ROLES.map((r) => <option key={r} value={r}>{ROLE_LABEL[r]}</option>)}
+                          </select>
+                        </label>
+                      ) : <RoleBadge role={u.role} />}
+                    </td>
+                    <td className="px-3 py-3">
+                      <span className="inline-flex items-center gap-1.5 text-sm">
+                        <span aria-hidden className={`size-2 rounded-full ${u.active ? "bg-leaf" : "bg-ink-soft/50"}`} />
+                        {u.active ? "Active" : "Deactivated"}
+                      </span>
+                    </td>
+                    <td className="px-3 py-3 text-sm">{u.last_login_at ? fmtDateTime(u.last_login_at) : <span className="text-ink-soft">Never</span>}</td>
+                    <td className="num px-3 py-3 text-right">{u.farm_count}</td>
+                    {manage && (
+                      <td className="px-4 py-3 sm:pr-6">
+                        {!self && (
+                          <div className="flex justify-end gap-2">
+                            <Button variant="quiet" className="min-h-10 px-3 text-sm" disabled={busy === u.id || !u.active}
+                              onClick={() => act(u, `${u.name} has been signed out on all devices.`, () => api(`/admin/users/${u.id}/sign-out`, { method: "POST" }),
+                                `Sign ${u.name} out on all devices?`)}>
+                              Sign out
+                            </Button>
+                            {u.active ? (
+                              <Button variant="danger" className="min-h-10 px-3 text-sm" busy={busy === u.id}
+                                onClick={() => act(u, `${u.name}'s account is deactivated.`, () => patch(u, { active: false }),
+                                  `Deactivate ${u.name}? They'll be signed out and can't sign in until reactivated. Their farms and history are kept.`)}>
+                                Deactivate
+                              </Button>
+                            ) : (
+                              <Button variant="secondary" className="min-h-10 px-3 text-sm" busy={busy === u.id}
+                                onClick={() => act(u, `${u.name}'s account is active again.`, () => patch(u, { active: true }))}>
+                                Reactivate
+                              </Button>
+                            )}
+                          </div>
+                        )}
+                      </td>
+                    )}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {list.data && pages > 1 && (
+        <nav aria-label="User pages" className="mt-4 flex items-center justify-between gap-3">
+          <Button variant="secondary" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>Previous</Button>
+          <span className="text-sm text-ink-soft">Page <span className="num">{page}</span> of <span className="num">{pages}</span></span>
+          <Button variant="secondary" disabled={page >= pages} onClick={() => setPage((p) => p + 1)}>Next</Button>
+        </nav>
+      )}
+    </Panel>
+  );
+}
+
+function AuditPanel() {
+  const log = useApi<AuditEvent[]>("/admin/audit?limit=30");
+  return (
+    <Panel title="Security log" className="lg:col-span-2" action={<Button variant="quiet" onClick={log.reload}>Refresh</Button>}>
+      <ErrorNotice error={log.error} onRetry={log.reload} />
+      {log.loading && !log.data && <Loading />}
+      {log.data?.length === 0 && <p className="text-ink-soft">No security events yet. Role changes, deactivations, ended sessions and sign-in lockouts appear here.</p>}
+      {!!log.data?.length && (
+        <ol className="divide-y divide-line">
+          {log.data.map((e) => (
+            <li key={e.id} className="grid gap-1 py-2.5 sm:grid-cols-[11rem_1fr] sm:gap-4">
+              <span className="text-sm text-ink-soft">{fmtDateTime(e.created_at)}</span>
+              <span>
+                <strong>{ACTION_LABEL[e.action] ?? e.action}</strong>
+                {e.target_email && <>: {e.target_email}</>}
+                {e.action === "user.role_changed" && <> ({ROLE_LABEL[e.details.before as Role] ?? "?"} → {ROLE_LABEL[e.details.after as Role] ?? "?"})</>}
+                <span className="block text-sm text-ink-soft">{e.actor_email ? `by ${e.actor_email}` : "automatic"}{e.ip ? ` · ${e.ip}` : ""}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      )}
+    </Panel>
+  );
+}
 
 export default function Admin() {
+  const { user } = useAuth();
   const models = useApi<Result>("/admin/models");
   const health = useApi<Result>("/admin/health");
   const crops = useApi<Result[]>("/crops?include_disabled=true");
+  const manageCatalogue = can(user?.role, "catalogue.manage");
 
   async function toggle(key: string, enabled: boolean) {
     await api(`/crops/${key}`, { method: "PUT", json: { enabled } });
@@ -15,8 +227,10 @@ export default function Admin() {
   }
   return (
     <>
-      <PageHeader title="Administration" intro="Model status, service health and the crop catalogue." />
+      <PageHeader title="Administration" intro="Users and roles, the security log, model status, service health and the crop catalogue." />
       <div className="grid gap-6 lg:grid-cols-2">
+        <UsersPanel />
+        <AuditPanel />
         <Panel title="Trained models">
           <ErrorNotice error={models.error} />
           {models.loading && <Loading />}
@@ -53,7 +267,7 @@ export default function Admin() {
             {crops.data?.map((c) => (
               <li key={c.key} className="flex items-center justify-between gap-3 py-2">
                 <span><strong>{c.crop_name}</strong> <em className="text-ink-soft">{c.scientific_name}</em>, {c.enabled ? "enabled" : "disabled"}</span>
-                <button className="min-h-11 rounded-ctl border border-line px-3 font-bold" onClick={() => toggle(c.key, !c.enabled)}>{c.enabled ? "Disable" : "Enable"}</button>
+                {manageCatalogue && <Button variant="secondary" onClick={() => toggle(c.key, !c.enabled)}>{c.enabled ? "Disable" : "Enable"}</Button>}
               </li>
             ))}
           </ul>

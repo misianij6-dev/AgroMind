@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from app.core.deps import DB, AdminUser, CurrentUser
+from app.core.deps import DB, CatalogueAdmin, CurrentUser
 from app.core.errors import not_found
 from app.schemas.common import serialize
 from app.schemas.farm import CropOut, CropUpdate
@@ -24,7 +24,7 @@ def crop_reference(key: str, _: CurrentUser):
 
 
 @router.put("/{key}", response_model=CropOut)
-def update_crop(key: str, body: CropUpdate, _: AdminUser, db: DB):
+def update_crop(key: str, body: CropUpdate, _: CatalogueAdmin, db: DB):
     if not db.crops.find_one({"key": key}):
         raise not_found("Crop")
     changes = body.model_dump(exclude_unset=True)

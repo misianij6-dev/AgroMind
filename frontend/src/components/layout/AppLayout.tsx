@@ -3,6 +3,7 @@ import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { Icon } from "./icons";
 import { ADMIN, NAV, navFor, type NavEntry } from "./nav";
+import { can, ROLE_LABEL } from "../../utils/permissions";
 import { ScrollTopButton } from "./ScrollTopButton";
 
 export function Wordmark({ tone = "dark", compact = false }: { tone?: "dark" | "light"; compact?: boolean }) {
@@ -65,6 +66,7 @@ function UserCard({ collapsed }: { collapsed?: boolean }) {
       <div className={collapsed ? "sr-only" : "min-w-0 flex-1"}>
         <p className="truncate text-[0.95rem] font-bold text-white">{user?.name}</p>
         <p className="truncate text-xs text-white/65">{user?.email}</p>
+        {user && user.role !== "farmer" && <p className="mt-0.5 text-[0.7rem] font-bold text-maize">{ROLE_LABEL[user.role]}</p>}
       </div>
       <button onClick={logout} title="Log out" className="flex size-11 shrink-0 items-center justify-center rounded-ctl text-white/75 transition-colors hover:bg-white/10 hover:text-white">
         <Icon name="logout" />
@@ -83,7 +85,7 @@ export function AppLayout() {
     try { return localStorage.getItem(COLLAPSE_KEY) === "1"; } catch { return false; }
   });
   const loc = useLocation();
-  const items = user?.role === "admin" ? [...NAV, ADMIN] : NAV;
+  const items = can(user?.role, "admin.view") ? [...NAV, ADMIN] : NAV;
   const current = navFor(loc.pathname);
 
   useEffect(() => setOpen(false), [loc.pathname]);

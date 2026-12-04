@@ -6,6 +6,7 @@ import { AuthProvider, useAuth } from "./context/AuthContext";
 import { ForgotPasswordPage, LoginPage, RegisterPage, ResetPasswordPage } from "./pages/Auth/AuthPages";
 import Dashboard from "./pages/Dashboard/Dashboard";
 import Landing from "./pages/Landing/Landing";
+import { can } from "./utils/permissions";
 
 const FarmsList = lazy(() => import("./pages/Farms/FarmsList"));
 const FarmForm = lazy(() => import("./pages/Farms/FarmForm"));
@@ -20,7 +21,7 @@ const Reports = lazy(() => import("./pages/Reports/Reports"));
 const Settings = lazy(() => import("./pages/Settings/Settings"));
 const Admin = lazy(() => import("./pages/Admin/Admin"));
 
-function RequireAuth({ children, admin }: { children: ReactNode; admin?: boolean }) {
+function RequireAuth({ children, permission }: { children: ReactNode; permission?: string }) {
   const { user, ready } = useAuth();
   const loc = useLocation();
   if (!ready) return <div className="p-8"><Loading /></div>;
@@ -29,7 +30,7 @@ function RequireAuth({ children, admin }: { children: ReactNode; admin?: boolean
     if (loc.pathname === "/") return <Landing />;
     return <Navigate to="/login" replace state={{ from: loc.pathname }} />;
   }
-  if (admin && user.role !== "admin") return <Navigate to="/" replace />;
+  if (permission && !can(user.role, permission)) return <Navigate to="/" replace />;
   return <>{children}</>;
 }
 
@@ -62,7 +63,7 @@ export default function App() {
               <Route path="intelligence" element={<Intelligence />} />
               <Route path="reports" element={<Reports />} />
               <Route path="settings" element={<Settings />} />
-              <Route path="admin" element={<RequireAuth admin><Admin /></RequireAuth>} />
+              <Route path="admin" element={<RequireAuth permission="admin.view"><Admin /></RequireAuth>} />
               <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>

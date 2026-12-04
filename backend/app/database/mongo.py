@@ -51,6 +51,8 @@ def ensure_indexes(db: Database) -> None:
     db.external_cache.create_index([("expires_at", ASCENDING)], expireAfterSeconds=0)
     db.password_resets.create_index([("expires_at", ASCENDING)], expireAfterSeconds=0)
     db.service_events.create_index([("created_at", DESCENDING)])
+    db.audit_log.create_index([("created_at", DESCENDING)])
+    db.users.create_index([("role", ASCENDING)])
 
 
 def seed_crops(db: Database) -> None:

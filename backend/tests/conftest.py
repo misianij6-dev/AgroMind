@@ -11,6 +11,7 @@ import mongomock
 import pytest
 from fastapi.testclient import TestClient
 
+from app.core import ratelimit
 from app.core.config import get_settings
 from app.database import mongo
 from app.main import app
@@ -81,6 +82,7 @@ def external_down(monkeypatch):
 
 @pytest.fixture
 def client(db, tmp_path, monkeypatch):
+    ratelimit.clear_all()
     set_model_manager(ModelManager(tmp_path / "artifacts"))
     monkeypatch.setattr(get_settings(), "upload_dir", tmp_path / "uploads")
     app.state.skip_db_init = True

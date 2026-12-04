@@ -3,6 +3,7 @@ from typing import Literal
 
 from pydantic import EmailStr, Field, field_validator
 
+from app.core.rbac import Role
 from app.schemas.common import APIModel
 
 
@@ -51,11 +52,29 @@ class UserOut(APIModel):
     id: str
     name: str
     email: EmailStr
-    role: Literal["farmer", "admin"]
+    role: Role
     phone: str | None = None
     user_type: str | None = None
     county: str | None = None
     created_at: datetime
+
+
+class AdminUserOut(UserOut):
+    active: bool = True
+    last_login_at: datetime | None = None
+    farm_count: int = 0
+
+
+class AdminUserList(APIModel):
+    items: list[AdminUserOut]
+    total: int
+    page: int
+    page_size: int
+
+
+class AdminUserUpdate(APIModel):
+    role: Role | None = None
+    active: bool | None = None
 
 
 class TokenOut(APIModel):

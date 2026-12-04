@@ -5,7 +5,7 @@ import { api } from "../../services/api";
 import type { User } from "../../types";
 
 export default function Settings() {
-  const { user, setUser } = useAuth();
+  const { user, setUser, setSession, logout } = useAuth();
   const [p, setP] = useState({ name: user?.name ?? "", phone: user?.phone ?? "", county: user?.county ?? "", user_type: user?.user_type ?? "smallholder" });
   const [pw, setPw] = useState({ current_password: "", new_password: "" });
   const [msg, setMsg] = useState<{ ok?: string; err?: string; pwOk?: string; pwErr?: string }>({});
@@ -25,15 +25,25 @@ export default function Settings() {
     setBusy("pw");
     setMsg({});
     try {
-      await api("/users/me/password", { method: "POST", json: pw });
+      const r = await api<{ access_token: string; user: User }>("/users/me/password", { method: "POST", json: pw });
+      setSession(r.access_token, r.user);
       setPw({ current_password: "", new_password: "" });
-      setMsg({ pwOk: "Password changed" });
+      setMsg({ pwOk: "Password changed. You've been signed out on your other devices." });
     } catch (err) { setMsg({ pwErr: (err as Error).message }); } finally { setBusy(null); }
+  }
+
+  async function signOutEverywhere() {
+    if (!confirm("Sign out on every device, including this one?")) return;
+    setBusy("all");
+    try {
+      await api("/users/me/sign-out-everywhere", { method: "POST" });
+      logout();
+    } catch (err) { setMsg({ pwErr: (err as Error).message }); setBusy(null); }
   }
 
   return (
     <>
-      <PageHeader title="Settings" />
+      <PageHeader title="Settings" intro="Your profile, password and sign-in sessions." />
       <div className="grid gap-6 lg:grid-cols-2">
         <Panel title="Profile">
           <form onSubmit={save} className="space-y-4">
@@ -58,6 +68,12 @@ export default function Settings() {
             <Field label="New password" type="password" autoComplete="new-password" required minLength={8} value={pw.new_password} onChange={(e) => setPw({ ...pw, new_password: e.target.value })} hint="At least 8 characters, mixing letters with numbers or symbols." />
             <Button type="submit" busy={busy === "pw"}>Change password</Button>
           </form>
+        </Panel>
+        <Panel title="Sign-in sessions" className="lg:col-span-2">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <p className="max-w-xl text-ink-soft">Lost a phone, or signed in on a shared computer? End every session at once. You'll need to sign in again here too.</p>
+            <Button variant="danger" busy={busy === "all"} onClick={signOutEverywhere}>Sign out on all devices</Button>
+          </div>
         </Panel>
         <Panel title="Your data" className="lg:col-span-2">
           <p>Your farms, soil records and results are visible only to you (and system administrators for support). Leaf photos are stored to show your history and are not used to train models without separate consent.</p>
