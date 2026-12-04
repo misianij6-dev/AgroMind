@@ -66,15 +66,19 @@ ROOT = pathlib.Path("PlantVillage-Dataset/raw/color")
 KEEP = [d.name for d in sorted(ROOT.iterdir()) if d.name.split("___")[0] in ("Corn_(maize)", "Potato", "Tomato")]
 print(len(KEEP), "classes"); [print(k, len(list((ROOT/k).glob("*")))) for k in KEEP]
 '''),
-    (M, "## 2–4. Explore, preprocess and split\nPlantVillage contains several photos of the *same leaf*. Images are grouped by the leaf identifier in the filename before splitting, so the same leaf never appears in both train and test (leakage control)."),
+    (M, "## 2–4. Explore, preprocess and split\nPlantVillage contains several photos of the *same leaf*. Filenames look like `<random uuid>___RS_GLSp 4655.JPG`; the uuid differs per file, while the part after `___` is the original photo number, and `copy`/`copy 2` files are duplicates of that photo. Images are grouped by class + photo number (copies folded together) before splitting, so the same photo never appears in both train and test (leakage control). Some classes (e.g. maize common rust) have no uuid at all, which is why grouping must not use the filename prefix. The split is checked so every class is present in train, validation and test."),
     (C, r'''
 import re, collections
 from sklearn.model_selection import GroupShuffleSplit
+def photo_id(stem):
+    """'uuid___RS_GLSp 4655 copy 2' -> 'rs_glsp 4655' (duplicates of one photo share an id)."""
+    name = stem.split("___")[-1]
+    return re.sub(r"(\s+copy(\s+\d+)?)+$", "", name, flags=re.I).strip().lower()
 files, labels, groups = [], [], []
 for ci, k in enumerate(KEEP):
     for p in (ROOT / k).glob("*"):
         files.append(str(p)); labels.append(ci)
-        groups.append(k + "/" + re.split(r"[_ ]", p.stem)[0])   # leaf id prefix
+        groups.append(k + "/" + photo_id(p.stem))
 files, labels, groups = np.array(files), np.array(labels), np.array(groups)
 gss = GroupShuffleSplit(n_splits=1, test_size=0.15, random_state=SEED)
 trval, test = next(gss.split(files, labels, groups))
@@ -83,6 +87,10 @@ tr, va = next(gss2.split(files[trval], labels[trval], groups[trval]))
 train_idx, val_idx, test_idx = trval[tr], trval[va], test
 print(len(train_idx), len(val_idx), len(test_idx))
 assert not set(groups[train_idx]) & set(groups[test_idx])
+for ci, k in enumerate(KEEP):
+    n = [int((labels[s] == ci).sum()) for s in (train_idx, val_idx, test_idx)]
+    print(f"{k[:44]:44} train {n[0]:5} val {n[1]:4} test {n[2]:4}")
+    assert min(n) > 0, f"{k} is missing from a split: fix the grouping before training"
 '''),
     (C, r'''
 from torchvision import transforms, models
