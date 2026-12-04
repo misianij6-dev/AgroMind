@@ -12,6 +12,9 @@ combines rainfall and temperature history, weather forecasts, soil information a
 | Crop disease | What might this leaf disease be? | Image classifier (MobileNetV3, PlantVillage) once trained and deployed |
 | Intelligence Centre | Putting it together, how good is this crop here, and why? | IASDS integrated score with weights, conflicts and missing data shown |
 
+**Live:** web app https://agromind-web.onrender.com · API docs https://agromind-api-de8d.onrender.com/docs
+(free Render plan: the API sleeps when idle, so the first request after a while can take about a minute).
+
 Results are decision support, not guarantees. The system says when data is missing, stale or estimated, and never
 treats missing information as favourable.
 
