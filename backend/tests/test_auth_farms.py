@@ -114,6 +114,16 @@ def test_farm_crops(client, auth, farm):
                           "growth_stage": "development"})
     assert r.status_code == 201 and r.json()["crop_name"] == "Maize"
     assert client.post(f"/api/v1/farms/{fid}/crops", headers=auth, json={"crop_key": "cassava"}).status_code == 422
+    # typed names: supported crops resolve to the catalogue, others are kept as records-only crops
+    r2 = client.post(f"/api/v1/farms/{fid}/crops", headers=auth, json={"crop_name": "  irish   potato "})
+    assert r2.status_code == 201 and r2.json()["crop_key"] == "potatoes" and r2.json()["supported"]
+    r3 = client.post(f"/api/v1/farms/{fid}/crops", headers=auth, json={"crop_name": "sukuma wiki"})
+    assert r3.status_code == 201 and r3.json()["crop_name"] == "Sukuma wiki"
+    assert r3.json()["crop_key"] == "custom:sukuma-wiki" and r3.json()["supported"] is False
+    assert client.post(f"/api/v1/farms/{fid}/crops", headers=auth, json={"crop_name": "<script>"}).status_code == 422
+    assert client.post(f"/api/v1/farms/{fid}/crops", headers=auth, json={}).status_code == 422
+    for c in (r2.json()["id"], r3.json()["id"]):
+        client.put(f"/api/v1/farms/{fid}/crops/{c}", headers=auth, json={"active": False})
     cid = r.json()["id"]
     r = client.put(f"/api/v1/farms/{fid}/crops/{cid}", headers=auth, json={"growth_stage": "mid"})
     assert r.json()["growth_stage"] == "mid"

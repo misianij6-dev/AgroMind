@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, type FormEvent } from "react";
+import { lazy, Suspense, useId, useState, type FormEvent } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Button, Checkbox, EmptyState, ErrorNotice, Field, LinkButton, Loading, Notice, PageHeader, Panel, Select, SourceTag } from "../../components/common/ui";
 import { useApi } from "../../hooks/useApi";
@@ -61,7 +61,10 @@ function SoilForm({ farmId, onSaved }: { farmId: string; onSaved: () => void }) 
 }
 
 function CropForm({ farmId, onSaved }: { farmId: string; onSaved: () => void }) {
-  const [f, setF] = useState({ crop_key: "maize", planting_date: "", growth_stage: "planned", irrigated: false });
+  const [f, setF] = useState({ crop_name: "", planting_date: "", growth_stage: "planned", irrigated: false });
+  const listId = useId();
+  const typed = f.crop_name.trim().toLowerCase();
+  const known = CROPS.some((c) => c.name.toLowerCase() === typed || c.key === typed);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   async function submit(e: FormEvent) {
@@ -81,9 +84,12 @@ function CropForm({ farmId, onSaved }: { farmId: string; onSaved: () => void }) 
     <form onSubmit={submit} className="space-y-4">
       <ErrorNotice error={error} />
       <div className="grid gap-3 sm:grid-cols-3">
-        <Select label="Crop" value={f.crop_key} onChange={(e) => setF({ ...f, crop_key: e.target.value })}>
-          {CROPS.map((c) => <option key={c.key} value={c.key}>{c.name}</option>)}
-        </Select>
+        <div>
+          <Field label="Crop" required value={f.crop_name} list={listId} autoComplete="off" maxLength={40} placeholder="e.g. Maize, Cassava, Sukuma wiki"
+            onChange={(e) => setF({ ...f, crop_name: e.target.value })}
+            hint={typed.length < 2 || known ? "Type any crop, or pick a suggestion" : "Will be recorded. Advice covers maize, beans, tomatoes and potatoes."} />
+          <datalist id={listId}>{CROPS.map((c) => <option key={c.key} value={c.name} />)}</datalist>
+        </div>
         <Field label="Planting date" type="date" value={f.planting_date} onChange={(e) => setF({ ...f, planting_date: e.target.value })} hint="Leave blank if not planted yet" />
         <Select label="Growth stage" value={f.growth_stage} onChange={(e) => setF({ ...f, growth_stage: e.target.value })}>
           {Object.entries(STAGE_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
@@ -148,7 +154,10 @@ export default function FarmDetail() {
             {crops.data?.map((c) => (
               <li key={c.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
                 <div>
-                  <p className="font-bold">{c.crop_name}{c.irrigated && <span className="font-normal text-water"> (irrigated)</span>}</p>
+                  <p className="flex flex-wrap items-center gap-2 font-bold">
+                    <span>{c.crop_name}{c.irrigated && <span className="font-normal text-water"> (irrigated)</span>}</span>
+                    {c.supported === false && <span title="Saved on the farm. AgroMind's advice covers maize, beans, tomatoes and potatoes." className="rounded-full bg-ground px-2 py-0.5 text-xs font-bold text-ink-soft">Records only</span>}
+                  </p>
                   <p className="text-sm text-ink-soft">{c.planting_date ? `Planted ${fmtDate(c.planting_date)}` : "Not planted yet"}</p>
                 </div>
                 <label className="text-sm">

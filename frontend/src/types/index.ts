@@ -52,8 +52,10 @@ export type GrowthStage = "planned" | "initial" | "development" | "mid" | "late"
 export interface FarmCrop {
   id: string;
   farm_id: string;
-  crop_key: CropKey;
+  crop_key: CropKey | `custom:${string}`;
   crop_name: string;
+  /** false: a crop the farmer typed in; recorded, but no agronomic advice is available for it */
+  supported?: boolean;
   planting_date?: string | null;
   growth_stage: GrowthStage;
   area_hectares?: number | null;

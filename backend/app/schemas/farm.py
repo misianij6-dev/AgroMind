@@ -104,11 +104,31 @@ class SoilRecordOut(APIModel):
 
 
 class FarmCropCreate(APIModel):
-    crop_key: str
+    """Either a catalogue key (crop_key) or any crop name the farmer types (crop_name)."""
+    crop_key: str | None = Field(default=None, max_length=40)
+    crop_name: str | None = Field(default=None, max_length=40)
     planting_date: date | None = None
     growth_stage: GrowthStage = "planned"
     area_hectares: float | None = Field(default=None, gt=0)
     irrigated: bool = False
+
+    @field_validator("crop_name")
+    @classmethod
+    def _clean_name(cls, v: str | None) -> str | None:
+        if v is None:
+            return None
+        v = " ".join(v.split())
+        if len(v) < 2:
+            raise ValueError("Crop name must be at least 2 characters")
+        if not all(ch.isalpha() or ch in " -'()" for ch in v):
+            raise ValueError("Crop name can only contain letters, spaces, hyphens and apostrophes")
+        return v[0].upper() + v[1:]
+
+    @model_validator(mode="after")
+    def _one_given(self):
+        if not (self.crop_key or self.crop_name):
+            raise ValueError("Give the crop")
+        return self
 
 
 class FarmCropUpdate(APIModel):
@@ -130,6 +150,7 @@ class FarmCropOut(APIModel):
     irrigated: bool = False
     active: bool = True
     created_at: datetime
+    supported: bool = True   # False: recorded on the farm, but AgroMind has no agronomic data to advise on it
 
 
 class CropOut(APIModel):

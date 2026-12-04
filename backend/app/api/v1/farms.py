@@ -101,19 +101,38 @@ def delete_soil(farm_id: str, record_id: str, user: CurrentUser, db: DB):
 
 # ---------------- crops on a farm
 def _crop_out(fc: dict) -> FarmCropOut:
-    return FarmCropOut(**serialize(fc))
+    return FarmCropOut(**serialize(fc), supported=fc["crop_key"] in CROPS)
+
+
+# Names farmers commonly type for the supported crops.
+_ALIASES = {"corn": "maize", "mahindi": "maize", "bean": "beans", "maharagwe": "beans", "tomato": "tomatoes",
+            "nyanya": "tomatoes", "potato": "potatoes", "irish potato": "potatoes", "irish potatoes": "potatoes",
+            "viazi": "potatoes"}
+
+
+def _resolve_crop(db, body: FarmCropCreate) -> tuple[str, str]:
+    """(crop_key, crop_name). Supported crops map to their catalogue key; anything else is kept as typed."""
+    for raw in (body.crop_key, body.crop_name):
+        if not raw:
+            continue
+        k = " ".join(raw.lower().split())
+        k = _ALIASES.get(k, k)
+        crop = db.crops.find_one({"key": k, "enabled": True}) if k in CROPS else None
+        if crop:
+            return k, crop["crop_name"]
+    if not body.crop_name:
+        raise unprocessable(f"Unsupported crop. Supported: {', '.join(CROPS)}, or type the crop's name.")
+    slug = "-".join(body.crop_name.lower().replace("'", "").replace("(", " ").replace(")", " ").split())
+    return f"custom:{slug}", body.crop_name
 
 
 @router.post("/{farm_id}/crops", response_model=FarmCropOut, status_code=status.HTTP_201_CREATED)
 def add_crop(farm_id: str, body: FarmCropCreate, user: CurrentUser, db: DB):
     farm = get_owned_farm(db, user, farm_id)
-    key = body.crop_key.lower()
-    crop = db.crops.find_one({"key": key, "enabled": True})
-    if key not in CROPS or not crop:
-        raise unprocessable(f"Unsupported crop. Supported: {', '.join(CROPS)}")
+    key, name = _resolve_crop(db, body)
     doc = body.model_dump()
     doc["crop_key"] = key
-    doc["crop_name"] = crop["crop_name"]
+    doc["crop_name"] = name
     if body.planting_date:
         doc["planting_date"] = datetime.combine(body.planting_date, time(12), tzinfo=UTC)
     doc.update({"farm_id": farm["_id"], "active": True, "created_at": datetime.now(UTC)})
