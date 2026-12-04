@@ -1,0 +1,47 @@
+# Render Blueprint: deploys the API (Docker) and the web app (static site) from this repository.
+# Render dashboard > New > Blueprint > select this repo. You will be asked for the values marked `sync: false`.
+services:
+  - type: web
+    name: agromind-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: frankfurt   # choose the region closest to your MongoDB Atlas cluster
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: MONGODB_URI
+        sync: false          # paste the Atlas connection string; never commit it
+      - key: MONGODB_DB
+        value: agromind
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ENVIRONMENT
+        value: production
+      - key: CORS_ORIGINS
+        sync: false          # e.g. https://agromind-web.onrender.com
+      - key: FRONTEND_URL
+        sync: false          # same as above; used in password-reset links
+      - key: ADMIN_EMAILS
+        sync: false
+
+  - type: web
+    name: agromind-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false          # e.g. https://agromind-api.onrender.com
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

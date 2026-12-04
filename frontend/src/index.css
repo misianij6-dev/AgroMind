@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@import "@fontsource/atkinson-hyperlegible/400.css";
+@import "@fontsource/atkinson-hyperlegible/700.css";
+@import "@fontsource-variable/archivo/wdth.css";
+
+@theme {
+  --font-sans: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-display: "Archivo Variable", "Atkinson Hyperlegible", system-ui, sans-serif;
+
+  --color-ink: #17301f;
+  --color-ink-soft: #4a5d4f;
+  --color-ground: #eef2ec;
+  --color-panel: #ffffff;
+  --color-line: #d5ded3;
+  --color-leaf: #2e6b3f;
+  --color-leaf-deep: #1f4d2c;
+  --color-leaf-pale: #e1ecdf;
+  --color-maize: #e2a817;
+  --color-maize-pale: #fbf1d3;
+  --color-water: #2c6e91;
+  --color-water-pale: #e2eef4;
+  --color-caution: #8a5a00;
+  --color-caution-pale: #fbf0d9;
+  --color-danger: #a8322d;
+  --color-danger-pale: #f8e3e1;
+
+  --radius-ctl: 6px;
+  --radius-panel: 10px;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-ground text-ink font-sans antialiased; font-size: 1rem; line-height: 1.55; }
+  h1, h2, h3 { font-family: var(--font-display); font-stretch: 88%; letter-spacing: -0.01em; line-height: 1.15; }
+  h1 { font-weight: 750; font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.15rem); }
+  h2 { font-weight: 700; font-size: 1.3rem; }
+  h3 { font-weight: 650; font-size: 1.05rem; }
+  :focus-visible { outline: 3px solid var(--color-maize); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: var(--color-maize-pale); }
+}
+
+.num { font-family: var(--font-display); font-stretch: 85%; font-variant-numeric: tabular-nums; }
+.leaflet-container { font-family: var(--font-sans); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
