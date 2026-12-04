@@ -9,6 +9,7 @@ python-multipart==0.0.34
 httpx==0.29.0
 pillow==13.0.0
 numpy==2.5.5
+scikit-learn==1.9.1
 onnxruntime==1.32.0
 # transitive pins: opentelemetry-api 1.46.0 breaks fastapi 0.165.1 telemetry (500 on every request)
 opentelemetry-api==1.45.3

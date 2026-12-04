@@ -183,3 +183,23 @@ def test_other_user_cannot_read_prediction(client, auth, farm, external_ok):
 def test_health(client):
     d = client.get("/api/v1/health").json()
     assert d["status"] == "ok" and "disease" in d["models"]
+
+
+def test_yield_trained_model(client, auth, farm, external_ok):
+    """The committed county yield model loads (checksum + allowlist), responds to management and skips irrigated fields."""
+    from app.core.config import get_settings
+    from app.ml.model_manager import ModelManager, set_model_manager
+
+    set_model_manager(ModelManager(get_settings().artifacts_dir))
+    _soil(client, auth, farm["id"])
+    body = {"farm_id": farm["id"], "crop": "maize"}
+    lo = client.post("/api/v1/yield/predict", headers=auth, json={**body, "fertiliser": "none"}).json()
+    hi = client.post("/api/v1/yield/predict", headers=auth,
+                     json={**body, "fertiliser": "recommended", "improved_seed": True}).json()
+    assert lo["model"]["type"] == "trained_model" and lo["method_version"].startswith("yield-")
+    assert 0 < lo["yield_t_per_ha"] < hi["yield_t_per_ha"] < 10
+    assert lo["range_t_per_ha"][0] < lo["yield_t_per_ha"] < lo["range_t_per_ha"][1]
+    assert any("county-average" in x for x in lo["limitations"])
+    irr = client.post("/api/v1/yield/predict", headers=auth, json={**body, "irrigated": True}).json()
+    assert irr["model"]["type"] == "rule_based_baseline"
+    assert any("rain-fed" in w for w in irr["warnings"])

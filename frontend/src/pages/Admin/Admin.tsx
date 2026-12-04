@@ -214,12 +214,12 @@ function AuditPanel() {
   );
 }
 
-const ENGINES: { module: string; name: string; what: string; next?: string }[] = [
+const ENGINES: { module: string; name: string; what: string; trained?: string; next?: string }[] = [
   { module: "disease", name: "Crop disease", what: "Leaf-photo classifier (MobileNetV3) trained on PlantVillage maize, potato and tomato images." },
   { module: "planting", name: "Planting advisor", what: "Scores every start month on rainfall fit, establishment reliability and temperature over ten years of NASA POWER data." },
   { module: "suitability", name: "Soil & weather", what: "Scores soil and season climate against each crop's requirement ranges; FAO land-suitability classes S1 to N." },
   { module: "irrigation", name: "Irrigation advisor", what: "FAO-56 crop water balance from the Penman-Monteith forecast, minus effective rain." },
-  { module: "yield", name: "Yield predictor", what: "Attainable yield adjusted for management, soil and climate scores, with a ±35% range.", next: "A trained model replaces this once county yield records (KNBS / Ministry of Agriculture) are available." },
+  { module: "yield", name: "Yield predictor", what: "Attainable yield adjusted for management, soil and climate scores, with a ±35% range.", trained: "Random forest trained on 5,270 Kenyan county yield records (HarvestStat Africa, 1981–2024) with season weather and soil; farm management applied on top. Rain-fed fields only.", next: "Irrigated fields still use the agronomic method." },
   { module: "decision", name: "Intelligence Centre", what: "Weighted, explained combination of all the modules above (IASDS)." },
 ];
 
@@ -245,18 +245,20 @@ function EnginesPanel({ data, error, loading }: { data: Result | null; error: st
                     {model ? "Trained model" : "Agronomic method"}
                   </span>
                 </div>
-                <p className="mt-1 text-[0.95rem] text-ink-soft">{e.what}</p>
+                <p className="mt-1 text-[0.95rem] text-ink-soft">{model && e.trained ? e.trained : e.what}</p>
                 {version && <p className="mt-2 text-sm"><code>{version}</code></p>}
                 {model && m.metrics && (
                   <p className="mt-2 text-sm">
                     Test set: {m.metrics.accuracy != null && <>accuracy <span className="num font-bold">{(m.metrics.accuracy * 100).toFixed(1)}%</span></>}
                     {m.metrics.macro_f1 != null && <>, macro F1 <span className="num font-bold">{m.metrics.macro_f1.toFixed(3)}</span></>}
+                    {m.metrics.mae != null && <>mean error <span className="num font-bold">{m.metrics.mae.toFixed(2)} t/ha</span></>}
+                    {m.metrics.r2 != null && <>, R² <span className="num font-bold">{m.metrics.r2.toFixed(2)}</span></>}
                   </p>
                 )}
                 {!model && m && m.reason && m.reason !== "No trained model has been deployed for this module." && (
                   <p className="mt-2 text-sm text-caution">Model present but not loaded: {m.reason}</p>
                 )}
-                {e.next && !model && <p className="mt-2 text-sm text-ink-soft">{e.next}</p>}
+                {model && e.next && <p className="mt-2 text-sm text-ink-soft">{e.next}</p>}
               </li>
             );
           })}

@@ -2,7 +2,9 @@
 
 Only measured results are reported here (spec 14.1). Reproduce with
 `backend/.venv/Scripts/python ml-training/evaluation/run_evaluations.py` (writes `ml-training/evaluation/results.json`).
-Run date for the figures below: 4 December 2026.
+Run date for the figures below: 4 December 2026 (planting vs national calendar, ET0, disease) and 5 December 2026
+(yield model, planting vs FAO zones, suitability vs county yields; reproduce with `tools/train_yield.py` and
+`evaluation/evaluate_county_references.py` after building the datasets, see `ml-training/datasets/README.md`).
 
 ## Planting windows vs national crop calendar
 12 Kenyan sites (Nakuru, Eldoret, Kitale, Nyeri, Meru, Embu, Machakos, Kisumu, Kakamega, Bungoma, Kisii, Narok)
@@ -27,7 +29,7 @@ The difference reflects different input reanalyses and grids. Irrigation recomme
 ET0 directly; NASA-based ET0 is used only for the "last 7 days" context, so the bias does not enter the recommended
 amount. Unit test: FAO-56 Example 18 reproduced within ±0.15 mm/day.
 
-## Not yet evaluated (models not trained)
+## Trained models and protocols still to run
 * **Disease classifier** (`disease-mnv3-20261204`, deployed; ONNX sha256 `cceb22b5…41503047`): trained with
   `01_disease_detection.ipynb` on a Colab T4. PlantVillage maize/potato/tomato, 17 classes, 24,164 images split by
   photo id (copies of one photo kept together): 17,454 train / 3,087 validation / 3,623 test.
@@ -41,6 +43,57 @@ amount. Unit test: FAO-56 Example 18 reproduced within ±0.15 mm/day.
   ≥ 99.3% except maize grey leaf spot at 94.0% (confused with northern leaf blight). These are lab photos on plain
   backgrounds: field accuracy is not established and will be lower. Field-image evaluation is still required.
   A first run was rejected: grouping by filename prefix put all maize common rust images in the test set (0% recall).
-* **Yield regressor**: requires a county-season yield dataset (`03_crop_yield_prediction.ipynb`). Until then the
-  labelled agronomic baseline is used and no accuracy is claimed.
-* **Suitability vs GAEZ** and **IASDS vs separate-module baseline**: protocols in notebooks 05 and 08.
+* **Suitability vs GAEZ** and **IASDS vs separate-module baseline**: protocols in notebooks 05 and 08; not run yet.
+
+## Yield regressor (deployed: `yield-20261205`)
+Data: 5,270 county × season × crop records for Kenya, 1981–2024 (HarvestStat Africa v1.2, QC-flagged rows and the
+top 0.5% per crop removed), 45 counties with soil data. Features are exactly those available in the app: crop, season
+rainfall and temperature (NASA POWER), pH, nitrogen and organic carbon (SoilGrids 0–30 cm). Random forest
+(200 trees, min. 10 samples per leaf), sha256 `4d9844d1…5a021a1a`.
+
+| MAE, t/ha (MAE as % of mean yield) | Crop mean | Agronomic baseline (v1) | **Random forest** |
+|---|---|---|---|
+| Chronological test (2018–2024, n = 1,437) | 1.316 | 1.596 | **1.168** (R² 0.71) |
+| Leave-county-out (5 folds, n = 5,270) | 1.211 | 1.582 | **1.130** (R² 0.62) |
+| Test, maize | 63.0% | 113.6% | **46.5%** |
+| Test, beans | 65.1% | 66.9% | 66.0% |
+| Test, potatoes | 32.6% | 38.6% | **29.0%** |
+| Test, tomatoes | 41.0% | 36.4% | 37.5% |
+
+The model beat both references on both splits, which was the deployment rule. The largest gain is maize, where the
+agronomic baseline overestimated typical yields by about a factor of two. For beans it is no better than the crop
+mean: the soil and weather features carry little signal for bean yields at county level. Errors stay large (county
+statistics are noisy), so ranges shown to users are the crop's test MAE %. Scope: the model learned typical county
+yields under rain-fed smallholder management; the app applies the farm's fertiliser and seed choices with the
+documented management index and keeps the agronomic baseline for irrigated fields.
+
+## Planting windows vs FAO Crop Calendar (agro-ecological zones)
+118 county × crop cases (32 counties; FAO sowing months of every zone in the county, union). NASA POWER 2015–2024.
+
+| | Top-1 in FAO window | Top-1 within ±1 month | FAO month in top-2 windows | Chance (window/12) | "Always March" |
+|---|---|---|---|---|---|
+| Maize | 34.4% | 90.6% | 81.2% | 42.7% | 100% |
+| Beans | 21.4% | 71.4% | 53.6% | 41.1% | 100% |
+| Tomatoes | 25.0% | 62.5% | 56.2% | 31.2% | 90.6% |
+| Potatoes | 34.6% | 88.5% | 80.8% | 44.2% | 100% |
+| **All** | **28.8%** | **78.0%** | **67.8%** | **39.5%** | **97.5%** |
+
+**Finding:** the exact-month agreement is below chance and far below a fixed March rule. The method picks the month
+after the onset: November instead of October, April or May instead of March (by maize count: Nov 12, Apr 8, May 6).
+Its score rewards collecting the most season rain and never penalises late planting, while agronomic guidance in Kenya
+is to sow at the onset of the rains. Recommended fix (not yet made): add a timeliness term that penalises starting
+after the rains are established, then re-run this evaluation on held-out counties.
+
+## Suitability score vs observed county yields
+Spearman rank correlation between the app's suitability score (long-rains season, SoilGrids + NASA POWER at the
+county centroid) and each county's median observed yield, 1981–2024.
+
+| Crop | Counties | Spearman ρ | p |
+|---|---|---|---|
+| Maize | 45 | **0.48** | 0.001 |
+| Tomatoes | 32 | 0.33 | 0.065 |
+| Potatoes | 30 | 0.30 | 0.112 |
+| Beans | 43 | −0.13 | 0.40 |
+
+The score ranks maize counties meaningfully, tomatoes and potatoes weakly, and carries no information for beans.
+Bean ranges in `crop_reference.py` (season rainfall 300–500 mm optimum) should be reviewed against these data.

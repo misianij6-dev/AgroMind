@@ -1,0 +1,3081 @@
+{
+ "planting_vs_fao_aez": {
+  "reference": "FAO Crop Calendar, Kenya agro-ecological zones (union of zones per county)",
+  "weather_years": [
+   2015,
+   2024
+  ],
+  "overall": {
+   "cases": 118,
+   "top1_in_reference": 0.288,
+   "top1_within_1_month": 0.78,
+   "top2_any_in_reference": 0.678,
+   "chance_top1": 0.395,
+   "always_march": 0.975
+  },
+  "by_crop": {
+   "maize": {
+    "cases": 32,
+    "top1_in_reference": 0.344,
+    "top1_within_1_month": 0.906,
+    "top2_any_in_reference": 0.812,
+    "chance_top1": 0.427,
+    "always_march": 1.0
+   },
+   "beans": {
+    "cases": 28,
+    "top1_in_reference": 0.214,
+    "top1_within_1_month": 0.714,
+    "top2_any_in_reference": 0.536,
+    "chance_top1": 0.411,
+    "always_march": 1.0
+   },
+   "tomatoes": {
+    "cases": 32,
+    "top1_in_reference": 0.25,
+    "top1_within_1_month": 0.625,
+    "top2_any_in_reference": 0.562,
+    "chance_top1": 0.312,
+    "always_march": 0.906
+   },
+   "potatoes": {
+    "cases": 26,
+    "top1_in_reference": 0.346,
+    "top1_within_1_month": 0.885,
+    "top2_any_in_reference": 0.808,
+    "chance_top1": 0.442,
+    "always_march": 1.0
+   }
+  },
+  "rows": [
+   {
+    "county": "Baringo",
+    "crop": "maize",
+    "reference_months": [
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 4,
+    "second_window": 7,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Bungoma",
+    "crop": "maize",
+    "reference_months": [
+     2,
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 4,
+    "second_window": 9,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5833333333333334,
+    "always_march": true
+   },
+   {
+    "county": "Busia",
+    "crop": "maize",
+    "reference_months": [
+     3,
+     4,
+     8,
+     9,
+     10
+    ],
+    "best_month": 9,
+    "second_window": 11,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.4166666666666667,
+    "always_march": true
+   },
+   {
+    "county": "Elgeyo-Marakwet",
+    "crop": "maize",
+    "reference_months": [
+     2,
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 4,
+    "second_window": 7,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5833333333333334,
+    "always_march": true
+   },
+   {
+    "county": "Embu",
+    "crop": "maize",
+    "reference_months": [
+     2,
+     3,
+     4,
+     8,
+     9,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Kajiado",
+    "crop": "maize",
+    "reference_months": [
+     3,
+     4,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.25,
+    "always_march": true
+   },
+   {
+    "county": "Kakamega",
+    "crop": "maize",
+    "reference_months": [
+     2,
+     3,
+     4,
+     8,
+     9,
+     10
+    ],
+    "best_month": 9,
+    "second_window": 11,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Kericho",
+    "crop": "maize",
+    "reference_months": [
+     2,
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 5,
+    "second_window": 7,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5833333333333334,
+    "always_march": true
+   },
+   {
+    "county": "Kiambu",
+    "crop": "maize",
+    "reference_months": [
+     2,
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5833333333333334,
+    "always_march": true
+   },
+   {
+    "county": "Kilifi",
+    "crop": "maize",
+    "reference_months": [
+     3,
+     4
+    ],
+    "best_month": 5,
+    "second_window": 3,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.16666666666666666,
+    "always_march": true
+   },
+   {
+    "county": "Kirinyaga",
+    "crop": "maize",
+    "reference_months": [
+     2,
+     3,
+     4,
+     8,
+     9,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Kisii",
+    "crop": "maize",
+    "reference_months": [
+     2,
+     3,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 4,
+    "second_window": 11,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Kisumu",
+    "crop": "maize",
+    "reference_months": [
+     2,
+     3,
+     4,
+     8,
+     9,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 6,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Kitui",
+    "crop": "maize",
+    "reference_months": [
+     3,
+     4,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.25,
+    "always_march": true
+   },
+   {
+    "county": "Kwale",
+    "crop": "maize",
+    "reference_months": [
+     3,
+     4
+    ],
+    "best_month": 4,
+    "second_window": 2,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.16666666666666666,
+    "always_march": true
+   },
+   {
+    "county": "Laikipia",
+    "crop": "maize",
+    "reference_months": [
+     3,
+     4,
+     10
+    ],
+    "best_month": 4,
+    "second_window": 11,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.25,
+    "always_march": true
+   },
+   {
+    "county": "Lamu",
+    "crop": "maize",
+    "reference_months": [
+     3,
+     4
+    ],
+    "best_month": 4,
+    "second_window": 2,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.16666666666666666,
+    "always_march": true
+   },
+   {
+    "county": "Machakos",
+    "crop": "maize",
+    "reference_months": [
+     3,
+     4,
+     8,
+     9,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.4166666666666667,
+    "always_march": true
+   },
+   {
+    "county": "Meru",
+    "crop": "maize",
+    "reference_months": [
+     2,
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5833333333333334,
+    "always_march": true
+   },
+   {
+    "county": "Murang'a",
+    "crop": "maize",
+    "reference_months": [
+     2,
+     3,
+     4,
+     8,
+     9,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Nakuru",
+    "crop": "maize",
+    "reference_months": [
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 5,
+    "second_window": 7,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Nandi",
+    "crop": "maize",
+    "reference_months": [
+     2,
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 6,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.5833333333333334,
+    "always_march": true
+   },
+   {
+    "county": "Narok",
+    "crop": "maize",
+    "reference_months": [
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 3,
+    "second_window": 11,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Nyandarua",
+    "crop": "maize",
+    "reference_months": [
+     2,
+     3,
+     4,
+     8,
+     9,
+     10
+    ],
+    "best_month": 5,
+    "second_window": 7,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Nyeri",
+    "crop": "maize",
+    "reference_months": [
+     2,
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5833333333333334,
+    "always_march": true
+   },
+   {
+    "county": "Samburu",
+    "crop": "maize",
+    "reference_months": [
+     3,
+     4,
+     10
+    ],
+    "best_month": 4,
+    "second_window": 11,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.25,
+    "always_march": true
+   },
+   {
+    "county": "Siaya",
+    "crop": "maize",
+    "reference_months": [
+     3,
+     4,
+     8,
+     9,
+     10
+    ],
+    "best_month": 5,
+    "second_window": 11,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.4166666666666667,
+    "always_march": true
+   },
+   {
+    "county": "Taita Taveta",
+    "crop": "maize",
+    "reference_months": [
+     3,
+     4,
+     10
+    ],
+    "best_month": 12,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": false,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.25,
+    "always_march": true
+   },
+   {
+    "county": "Tana River",
+    "crop": "maize",
+    "reference_months": [
+     3,
+     4
+    ],
+    "best_month": 11,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": false,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.16666666666666666,
+    "always_march": true
+   },
+   {
+    "county": "Trans Nzoia",
+    "crop": "maize",
+    "reference_months": [
+     2,
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 9,
+    "second_window": 11,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5833333333333334,
+    "always_march": true
+   },
+   {
+    "county": "Uasin Gishu",
+    "crop": "maize",
+    "reference_months": [
+     3,
+     4,
+     10
+    ],
+    "best_month": 6,
+    "second_window": 8,
+    "top1_in_reference": false,
+    "top1_within_1_month": false,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.25,
+    "always_march": true
+   },
+   {
+    "county": "West Pokot",
+    "crop": "maize",
+    "reference_months": [
+     2,
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 5,
+    "second_window": 7,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5833333333333334,
+    "always_march": true
+   },
+   {
+    "county": "Baringo",
+    "crop": "beans",
+    "reference_months": [
+     3,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 5,
+    "second_window": 7,
+    "top1_in_reference": false,
+    "top1_within_1_month": false,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.4166666666666667,
+    "always_march": true
+   },
+   {
+    "county": "Bungoma",
+    "crop": "beans",
+    "reference_months": [
+     2,
+     3,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 5,
+    "second_window": 10,
+    "top1_in_reference": false,
+    "top1_within_1_month": false,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Busia",
+    "crop": "beans",
+    "reference_months": [
+     3,
+     8,
+     9,
+     10
+    ],
+    "best_month": 10,
+    "second_window": 6,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.3333333333333333,
+    "always_march": true
+   },
+   {
+    "county": "Elgeyo-Marakwet",
+    "crop": "beans",
+    "reference_months": [
+     2,
+     3,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 4,
+    "second_window": 7,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Embu",
+    "crop": "beans",
+    "reference_months": [
+     2,
+     3,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Kajiado",
+    "crop": "beans",
+    "reference_months": [
+     3,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.16666666666666666,
+    "always_march": true
+   },
+   {
+    "county": "Kakamega",
+    "crop": "beans",
+    "reference_months": [
+     3,
+     8,
+     10
+    ],
+    "best_month": 10,
+    "second_window": 1,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.25,
+    "always_march": true
+   },
+   {
+    "county": "Kericho",
+    "crop": "beans",
+    "reference_months": [
+     2,
+     3,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 5,
+    "second_window": 8,
+    "top1_in_reference": false,
+    "top1_within_1_month": false,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Kiambu",
+    "crop": "beans",
+    "reference_months": [
+     2,
+     3,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Kirinyaga",
+    "crop": "beans",
+    "reference_months": [
+     2,
+     3,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Kisii",
+    "crop": "beans",
+    "reference_months": [
+     2,
+     3,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 5,
+    "second_window": 8,
+    "top1_in_reference": false,
+    "top1_within_1_month": false,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Kisumu",
+    "crop": "beans",
+    "reference_months": [
+     3,
+     8,
+     9,
+     10
+    ],
+    "best_month": 12,
+    "second_window": 10,
+    "top1_in_reference": false,
+    "top1_within_1_month": false,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.3333333333333333,
+    "always_march": true
+   },
+   {
+    "county": "Kitui",
+    "crop": "beans",
+    "reference_months": [
+     3,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.16666666666666666,
+    "always_march": true
+   },
+   {
+    "county": "Laikipia",
+    "crop": "beans",
+    "reference_months": [
+     3,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.16666666666666666,
+    "always_march": true
+   },
+   {
+    "county": "Machakos",
+    "crop": "beans",
+    "reference_months": [
+     3,
+     8,
+     9,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.3333333333333333,
+    "always_march": true
+   },
+   {
+    "county": "Meru",
+    "crop": "beans",
+    "reference_months": [
+     2,
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 5,
+    "second_window": 11,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.5833333333333334,
+    "always_march": true
+   },
+   {
+    "county": "Murang'a",
+    "crop": "beans",
+    "reference_months": [
+     2,
+     3,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Nakuru",
+    "crop": "beans",
+    "reference_months": [
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 5,
+    "second_window": 8,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Nandi",
+    "crop": "beans",
+    "reference_months": [
+     2,
+     3,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 12,
+    "second_window": 10,
+    "top1_in_reference": false,
+    "top1_within_1_month": false,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Narok",
+    "crop": "beans",
+    "reference_months": [
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 4,
+    "second_window": 2,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Nyandarua",
+    "crop": "beans",
+    "reference_months": [
+     2,
+     3,
+     4,
+     7,
+     8,
+     10
+    ],
+    "best_month": 5,
+    "second_window": 8,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Nyeri",
+    "crop": "beans",
+    "reference_months": [
+     2,
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 5,
+    "second_window": 11,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.5833333333333334,
+    "always_march": true
+   },
+   {
+    "county": "Samburu",
+    "crop": "beans",
+    "reference_months": [
+     3,
+     4,
+     10
+    ],
+    "best_month": 4,
+    "second_window": 11,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.25,
+    "always_march": true
+   },
+   {
+    "county": "Siaya",
+    "crop": "beans",
+    "reference_months": [
+     3,
+     8,
+     9,
+     10
+    ],
+    "best_month": 6,
+    "second_window": 12,
+    "top1_in_reference": false,
+    "top1_within_1_month": false,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.3333333333333333,
+    "always_march": true
+   },
+   {
+    "county": "Taita Taveta",
+    "crop": "beans",
+    "reference_months": [
+     3,
+     10
+    ],
+    "best_month": 4,
+    "second_window": 12,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.16666666666666666,
+    "always_march": true
+   },
+   {
+    "county": "Trans Nzoia",
+    "crop": "beans",
+    "reference_months": [
+     2,
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 10,
+    "second_window": 12,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5833333333333334,
+    "always_march": true
+   },
+   {
+    "county": "Uasin Gishu",
+    "crop": "beans",
+    "reference_months": [
+     3,
+     4,
+     10
+    ],
+    "best_month": 7,
+    "second_window": 9,
+    "top1_in_reference": false,
+    "top1_within_1_month": false,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.25,
+    "always_march": true
+   },
+   {
+    "county": "West Pokot",
+    "crop": "beans",
+    "reference_months": [
+     2,
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 8,
+    "second_window": 5,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5833333333333334,
+    "always_march": true
+   },
+   {
+    "county": "Baringo",
+    "crop": "potatoes",
+    "reference_months": [
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 4,
+    "second_window": 7,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Bungoma",
+    "crop": "potatoes",
+    "reference_months": [
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 5,
+    "second_window": 8,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Elgeyo-Marakwet",
+    "crop": "potatoes",
+    "reference_months": [
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 4,
+    "second_window": 7,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Embu",
+    "crop": "potatoes",
+    "reference_months": [
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 4,
+    "second_window": 11,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Kajiado",
+    "crop": "potatoes",
+    "reference_months": [
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Kakamega",
+    "crop": "potatoes",
+    "reference_months": [
+     3
+    ],
+    "best_month": 9,
+    "second_window": 11,
+    "top1_in_reference": false,
+    "top1_within_1_month": false,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.08333333333333333,
+    "always_march": true
+   },
+   {
+    "county": "Kericho",
+    "crop": "potatoes",
+    "reference_months": [
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 5,
+    "second_window": 7,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Kiambu",
+    "crop": "potatoes",
+    "reference_months": [
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Kirinyaga",
+    "crop": "potatoes",
+    "reference_months": [
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 4,
+    "second_window": 11,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Kisii",
+    "crop": "potatoes",
+    "reference_months": [
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 4,
+    "second_window": 11,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Kisumu",
+    "crop": "potatoes",
+    "reference_months": [
+     3
+    ],
+    "best_month": 11,
+    "second_window": 9,
+    "top1_in_reference": false,
+    "top1_within_1_month": false,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.08333333333333333,
+    "always_march": true
+   },
+   {
+    "county": "Kitui",
+    "crop": "potatoes",
+    "reference_months": [
+     3
+    ],
+    "best_month": 11,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": false,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.08333333333333333,
+    "always_march": true
+   },
+   {
+    "county": "Laikipia",
+    "crop": "potatoes",
+    "reference_months": [
+     3,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 4,
+    "second_window": 11,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.4166666666666667,
+    "always_march": true
+   },
+   {
+    "county": "Machakos",
+    "crop": "potatoes",
+    "reference_months": [
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Meru",
+    "crop": "potatoes",
+    "reference_months": [
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 7,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Murang'a",
+    "crop": "potatoes",
+    "reference_months": [
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Nakuru",
+    "crop": "potatoes",
+    "reference_months": [
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 5,
+    "second_window": 8,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Nandi",
+    "crop": "potatoes",
+    "reference_months": [
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 9,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Narok",
+    "crop": "potatoes",
+    "reference_months": [
+     3,
+     4,
+     7,
+     8,
+     9
+    ],
+    "best_month": 3,
+    "second_window": 1,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.4166666666666667,
+    "always_march": true
+   },
+   {
+    "county": "Nyandarua",
+    "crop": "potatoes",
+    "reference_months": [
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 5,
+    "second_window": 8,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Nyeri",
+    "crop": "potatoes",
+    "reference_months": [
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 5,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Samburu",
+    "crop": "potatoes",
+    "reference_months": [
+     3,
+     4,
+     7,
+     8,
+     9
+    ],
+    "best_month": 4,
+    "second_window": 11,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.4166666666666667,
+    "always_march": true
+   },
+   {
+    "county": "Taita Taveta",
+    "crop": "potatoes",
+    "reference_months": [
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 4,
+    "second_window": 12,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Trans Nzoia",
+    "crop": "potatoes",
+    "reference_months": [
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 9,
+    "second_window": 11,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Uasin Gishu",
+    "crop": "potatoes",
+    "reference_months": [
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 6,
+    "second_window": 8,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "West Pokot",
+    "crop": "potatoes",
+    "reference_months": [
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 5,
+    "second_window": 7,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Baringo",
+    "crop": "tomatoes",
+    "reference_months": [
+     3,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 5,
+    "second_window": 7,
+    "top1_in_reference": false,
+    "top1_within_1_month": false,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.4166666666666667,
+    "always_march": true
+   },
+   {
+    "county": "Bungoma",
+    "crop": "tomatoes",
+    "reference_months": [
+     2,
+     3,
+     8,
+     9,
+     10
+    ],
+    "best_month": 10,
+    "second_window": 5,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.4166666666666667,
+    "always_march": true
+   },
+   {
+    "county": "Busia",
+    "crop": "tomatoes",
+    "reference_months": [
+     2,
+     3,
+     8
+    ],
+    "best_month": 11,
+    "second_window": 9,
+    "top1_in_reference": false,
+    "top1_within_1_month": false,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.25,
+    "always_march": true
+   },
+   {
+    "county": "Elgeyo-Marakwet",
+    "crop": "tomatoes",
+    "reference_months": [
+     3,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 4,
+    "second_window": 7,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.4166666666666667,
+    "always_march": true
+   },
+   {
+    "county": "Embu",
+    "crop": "tomatoes",
+    "reference_months": [
+     3,
+     8,
+     9,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.3333333333333333,
+    "always_march": true
+   },
+   {
+    "county": "Kajiado",
+    "crop": "tomatoes",
+    "reference_months": [
+     3,
+     7,
+     8,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.3333333333333333,
+    "always_march": true
+   },
+   {
+    "county": "Kakamega",
+    "crop": "tomatoes",
+    "reference_months": [
+     2,
+     3,
+     8,
+     9,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 9,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.4166666666666667,
+    "always_march": true
+   },
+   {
+    "county": "Kericho",
+    "crop": "tomatoes",
+    "reference_months": [
+     3,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 5,
+    "second_window": 7,
+    "top1_in_reference": false,
+    "top1_within_1_month": false,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.4166666666666667,
+    "always_march": true
+   },
+   {
+    "county": "Kiambu",
+    "crop": "tomatoes",
+    "reference_months": [
+     3,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.4166666666666667,
+    "always_march": true
+   },
+   {
+    "county": "Kilifi",
+    "crop": "tomatoes",
+    "reference_months": [
+     3,
+     4
+    ],
+    "best_month": 4,
+    "second_window": 2,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.16666666666666666,
+    "always_march": true
+   },
+   {
+    "county": "Kirinyaga",
+    "crop": "tomatoes",
+    "reference_months": [
+     3,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.16666666666666666,
+    "always_march": true
+   },
+   {
+    "county": "Kisii",
+    "crop": "tomatoes",
+    "reference_months": [
+     3,
+     8,
+     9,
+     10
+    ],
+    "best_month": 5,
+    "second_window": 3,
+    "top1_in_reference": false,
+    "top1_within_1_month": false,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.3333333333333333,
+    "always_march": true
+   },
+   {
+    "county": "Kisumu",
+    "crop": "tomatoes",
+    "reference_months": [
+     2,
+     3,
+     8,
+     9,
+     10
+    ],
+    "best_month": 10,
+    "second_window": 12,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.4166666666666667,
+    "always_march": true
+   },
+   {
+    "county": "Kitui",
+    "crop": "tomatoes",
+    "reference_months": [
+     3
+    ],
+    "best_month": 11,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": false,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.08333333333333333,
+    "always_march": true
+   },
+   {
+    "county": "Kwale",
+    "crop": "tomatoes",
+    "reference_months": [
+     3,
+     4
+    ],
+    "best_month": 4,
+    "second_window": 6,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.16666666666666666,
+    "always_march": true
+   },
+   {
+    "county": "Laikipia",
+    "crop": "tomatoes",
+    "reference_months": [
+     7,
+     8
+    ],
+    "best_month": 11,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": false,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.16666666666666666,
+    "always_march": false
+   },
+   {
+    "county": "Lamu",
+    "crop": "tomatoes",
+    "reference_months": [
+     3,
+     4
+    ],
+    "best_month": 5,
+    "second_window": 3,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.16666666666666666,
+    "always_march": true
+   },
+   {
+    "county": "Machakos",
+    "crop": "tomatoes",
+    "reference_months": [
+     3,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.16666666666666666,
+    "always_march": true
+   },
+   {
+    "county": "Meru",
+    "crop": "tomatoes",
+    "reference_months": [
+     3,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 5,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.4166666666666667,
+    "always_march": true
+   },
+   {
+    "county": "Murang'a",
+    "crop": "tomatoes",
+    "reference_months": [
+     3,
+     8,
+     9,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.3333333333333333,
+    "always_march": true
+   },
+   {
+    "county": "Nakuru",
+    "crop": "tomatoes",
+    "reference_months": [
+     3,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 5,
+    "second_window": 8,
+    "top1_in_reference": false,
+    "top1_within_1_month": false,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.4166666666666667,
+    "always_march": true
+   },
+   {
+    "county": "Nandi",
+    "crop": "tomatoes",
+    "reference_months": [
+     2,
+     3,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 10,
+    "second_window": 12,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Narok",
+    "crop": "tomatoes",
+    "reference_months": [
+     2,
+     3,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 3,
+    "second_window": 11,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Nyandarua",
+    "crop": "tomatoes",
+    "reference_months": [
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 5,
+    "second_window": 8,
+    "top1_in_reference": false,
+    "top1_within_1_month": false,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.3333333333333333,
+    "always_march": false
+   },
+   {
+    "county": "Nyeri",
+    "crop": "tomatoes",
+    "reference_months": [
+     3,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 5,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.4166666666666667,
+    "always_march": true
+   },
+   {
+    "county": "Samburu",
+    "crop": "tomatoes",
+    "reference_months": [
+     7,
+     8
+    ],
+    "best_month": 4,
+    "second_window": 11,
+    "top1_in_reference": false,
+    "top1_within_1_month": false,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.16666666666666666,
+    "always_march": false
+   },
+   {
+    "county": "Siaya",
+    "crop": "tomatoes",
+    "reference_months": [
+     2,
+     3,
+     8
+    ],
+    "best_month": 6,
+    "second_window": 10,
+    "top1_in_reference": false,
+    "top1_within_1_month": false,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.25,
+    "always_march": true
+   },
+   {
+    "county": "Taita Taveta",
+    "crop": "tomatoes",
+    "reference_months": [
+     3,
+     10
+    ],
+    "best_month": 12,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": false,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.16666666666666666,
+    "always_march": true
+   },
+   {
+    "county": "Tana River",
+    "crop": "tomatoes",
+    "reference_months": [
+     3,
+     4
+    ],
+    "best_month": 4,
+    "second_window": 11,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.16666666666666666,
+    "always_march": true
+   },
+   {
+    "county": "Trans Nzoia",
+    "crop": "tomatoes",
+    "reference_months": [
+     3,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 9,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.4166666666666667,
+    "always_march": true
+   },
+   {
+    "county": "Uasin Gishu",
+    "crop": "tomatoes",
+    "reference_months": [
+     3,
+     7,
+     8
+    ],
+    "best_month": 11,
+    "second_window": 8,
+    "top1_in_reference": false,
+    "top1_within_1_month": false,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.25,
+    "always_march": true
+   },
+   {
+    "county": "West Pokot",
+    "crop": "tomatoes",
+    "reference_months": [
+     3,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 8,
+    "second_window": 5,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.4166666666666667,
+    "always_march": true
+   }
+  ]
+ },
+ "suitability_vs_county_yield": {
+  "reference": "HarvestStat Africa v1.2 county yields (long-rains / annual), median over years",
+  "season_start_month": 3,
+  "by_crop": {
+   "maize": {
+    "counties": 45,
+    "spearman_rho": 0.482,
+    "p_value": 0.0008,
+    "points": [
+     {
+      "county": "Baringo",
+      "suitability": 96.8,
+      "median_yield_t_ha": 1.9,
+      "years": 54
+     },
+     {
+      "county": "Bomet",
+      "suitability": 92.0,
+      "median_yield_t_ha": 1.82,
+      "years": 50
+     },
+     {
+      "county": "Bungoma",
+      "suitability": 90.4,
+      "median_yield_t_ha": 2.7,
+      "years": 55
+     },
+     {
+      "county": "Busia",
+      "suitability": 85.2,
+      "median_yield_t_ha": 1.38,
+      "years": 55
+     },
+     {
+      "county": "Elgeyo-Marakwet",
+      "suitability": 60.9,
+      "median_yield_t_ha": 2.7,
+      "years": 55
+     },
+     {
+      "county": "Embu",
+      "suitability": 88.6,
+      "median_yield_t_ha": 0.93,
+      "years": 55
+     },
+     {
+      "county": "Garissa",
+      "suitability": 50.8,
+      "median_yield_t_ha": 0.9,
+      "years": 47
+     },
+     {
+      "county": "Homa Bay",
+      "suitability": 89.9,
+      "median_yield_t_ha": 1.44,
+      "years": 45
+     },
+     {
+      "county": "Isiolo",
+      "suitability": 40.0,
+      "median_yield_t_ha": 0.86,
+      "years": 50
+     },
+     {
+      "county": "Kajiado",
+      "suitability": 58.5,
+      "median_yield_t_ha": 1.33,
+      "years": 54
+     },
+     {
+      "county": "Kakamega",
+      "suitability": 79.6,
+      "median_yield_t_ha": 2.6,
+      "years": 55
+     },
+     {
+      "county": "Kericho",
+      "suitability": 83.7,
+      "median_yield_t_ha": 2.97,
+      "years": 55
+     },
+     {
+      "county": "Kiambu",
+      "suitability": 70.0,
+      "median_yield_t_ha": 1.27,
+      "years": 55
+     },
+     {
+      "county": "Kilifi",
+      "suitability": 90.0,
+      "median_yield_t_ha": 0.9,
+      "years": 54
+     },
+     {
+      "county": "Kirinyaga",
+      "suitability": 88.6,
+      "median_yield_t_ha": 1.3,
+      "years": 55
+     },
+     {
+      "county": "Kisii",
+      "suitability": 95.8,
+      "median_yield_t_ha": 2.84,
+      "years": 51
+     },
+     {
+      "county": "Kisumu",
+      "suitability": 74.5,
+      "median_yield_t_ha": 1.62,
+      "years": 55
+     },
+     {
+      "county": "Kitui",
+      "suitability": 53.5,
+      "median_yield_t_ha": 0.31,
+      "years": 51
+     },
+     {
+      "county": "Kwale",
+      "suitability": 92.0,
+      "median_yield_t_ha": 0.98,
+      "years": 54
+     },
+     {
+      "county": "Laikipia",
+      "suitability": 70.7,
+      "median_yield_t_ha": 1.68,
+      "years": 55
+     },
+     {
+      "county": "Lamu",
+      "suitability": 98.1,
+      "median_yield_t_ha": 1.06,
+      "years": 55
+     },
+     {
+      "county": "Machakos",
+      "suitability": 59.7,
+      "median_yield_t_ha": 0.45,
+      "years": 54
+     },
+     {
+      "county": "Makueni",
+      "suitability": 56.7,
+      "median_yield_t_ha": 0.43,
+      "years": 49
+     },
+     {
+      "county": "Mandera",
+      "suitability": 58.6,
+      "median_yield_t_ha": 0.58,
+      "years": 46
+     },
+     {
+      "county": "Marsabit",
+      "suitability": 40.0,
+      "median_yield_t_ha": 0.54,
+      "years": 50
+     },
+     {
+      "county": "Meru",
+      "suitability": 89.0,
+      "median_yield_t_ha": 1.04,
+      "years": 49
+     },
+     {
+      "county": "Migori",
+      "suitability": 97.7,
+      "median_yield_t_ha": 2.06,
+      "years": 44
+     },
+     {
+      "county": "Murang'a",
+      "suitability": 70.0,
+      "median_yield_t_ha": 1.08,
+      "years": 55
+     },
+     {
+      "county": "Nakuru",
+      "suitability": 90.5,
+      "median_yield_t_ha": 2.25,
+      "years": 55
+     },
+     {
+      "county": "Nandi",
+      "suitability": 74.5,
+      "median_yield_t_ha": 2.7,
+      "years": 54
+     },
+     {
+      "county": "Narok",
+      "suitability": 88.7,
+      "median_yield_t_ha": 1.99,
+      "years": 54
+     },
+     {
+      "county": "Nyamira",
+      "suitability": 86.2,
+      "median_yield_t_ha": 2.46,
+      "years": 50
+     },
+     {
+      "county": "Nyandarua",
+      "suitability": 90.5,
+      "median_yield_t_ha": 1.6,
+      "years": 55
+     },
+     {
+      "county": "Nyeri",
+      "suitability": 92.2,
+      "median_yield_t_ha": 1.08,
+      "years": 55
+     },
+     {
+      "county": "Samburu",
+      "suitability": 45.8,
+      "median_yield_t_ha": 1.19,
+      "years": 48
+     },
+     {
+      "county": "Siaya",
+      "suitability": 93.9,
+      "median_yield_t_ha": 1.35,
+      "years": 53
+     },
+     {
+      "county": "Taita Taveta",
+      "suitability": 78.5,
+      "median_yield_t_ha": 0.99,
+      "years": 54
+     },
+     {
+      "county": "Tana River",
+      "suitability": 51.2,
+      "median_yield_t_ha": 1.02,
+      "years": 54
+     },
+     {
+      "county": "Tharaka Nithi",
+      "suitability": 56.3,
+      "median_yield_t_ha": 0.9,
+      "years": 45
+     },
+     {
+      "county": "Trans Nzoia",
+      "suitability": 84.6,
+      "median_yield_t_ha": 3.6,
+      "years": 55
+     },
+     {
+      "county": "Turkana",
+      "suitability": 49.0,
+      "median_yield_t_ha": 1.12,
+      "years": 47
+     },
+     {
+      "county": "Uasin Gishu",
+      "suitability": 89.6,
+      "median_yield_t_ha": 3.24,
+      "years": 55
+     },
+     {
+      "county": "Vihiga",
+      "suitability": 74.5,
+      "median_yield_t_ha": 1.54,
+      "years": 52
+     },
+     {
+      "county": "Wajir",
+      "suitability": 66.5,
+      "median_yield_t_ha": 0.55,
+      "years": 44
+     },
+     {
+      "county": "West Pokot",
+      "suitability": 97.6,
+      "median_yield_t_ha": 1.92,
+      "years": 55
+     }
+    ]
+   },
+   "beans": {
+    "counties": 43,
+    "spearman_rho": -0.132,
+    "p_value": 0.4,
+    "points": [
+     {
+      "county": "Baringo",
+      "suitability": 96.1,
+      "median_yield_t_ha": 0.65,
+      "years": 42
+     },
+     {
+      "county": "Bomet",
+      "suitability": 57.6,
+      "median_yield_t_ha": 0.72,
+      "years": 38
+     },
+     {
+      "county": "Bungoma",
+      "suitability": 70.0,
+      "median_yield_t_ha": 0.69,
+      "years": 38
+     },
+     {
+      "county": "Busia",
+      "suitability": 70.0,
+      "median_yield_t_ha": 0.63,
+      "years": 39
+     },
+     {
+      "county": "Elgeyo-Marakwet",
+      "suitability": 69.1,
+      "median_yield_t_ha": 0.72,
+      "years": 42
+     },
+     {
+      "county": "Embu",
+      "suitability": 70.0,
+      "median_yield_t_ha": 0.66,
+      "years": 41
+     },
+     {
+      "county": "Garissa",
+      "suitability": 53.7,
+      "median_yield_t_ha": 0.71,
+      "years": 4
+     },
+     {
+      "county": "Homa Bay",
+      "suitability": 63.4,
+      "median_yield_t_ha": 0.81,
+      "years": 27
+     },
+     {
+      "county": "Isiolo",
+      "suitability": 30.2,
+      "median_yield_t_ha": 0.7,
+      "years": 39
+     },
+     {
+      "county": "Kajiado",
+      "suitability": 70.0,
+      "median_yield_t_ha": 0.63,
+      "years": 42
+     },
+     {
+      "county": "Kakamega",
+      "suitability": 59.1,
+      "median_yield_t_ha": 0.58,
+      "years": 38
+     },
+     {
+      "county": "Kericho",
+      "suitability": 70.0,
+      "median_yield_t_ha": 0.78,
+      "years": 42
+     },
+     {
+      "county": "Kiambu",
+      "suitability": 70.0,
+      "median_yield_t_ha": 0.54,
+      "years": 41
+     },
+     {
+      "county": "Kilifi",
+      "suitability": 85.9,
+      "median_yield_t_ha": 0.55,
+      "years": 39
+     },
+     {
+      "county": "Kirinyaga",
+      "suitability": 70.0,
+      "median_yield_t_ha": 0.45,
+      "years": 41
+     },
+     {
+      "county": "Kisii",
+      "suitability": 91.6,
+      "median_yield_t_ha": 0.79,
+      "years": 27
+     },
+     {
+      "county": "Kisumu",
+      "suitability": 45.0,
+      "median_yield_t_ha": 0.59,
+      "years": 26
+     },
+     {
+      "county": "Kitui",
+      "suitability": 60.0,
+      "median_yield_t_ha": 0.32,
+      "years": 42
+     },
+     {
+      "county": "Kwale",
+      "suitability": 82.3,
+      "median_yield_t_ha": 0.5,
+      "years": 42
+     },
+     {
+      "county": "Laikipia",
+      "suitability": 70.0,
+      "median_yield_t_ha": 0.45,
+      "years": 42
+     },
+     {
+      "county": "Machakos",
+      "suitability": 70.0,
+      "median_yield_t_ha": 0.49,
+      "years": 42
+     },
+     {
+      "county": "Makueni",
+      "suitability": 77.7,
+      "median_yield_t_ha": 0.51,
+      "years": 38
+     },
+     {
+      "county": "Mandera",
+      "suitability": 58.3,
+      "median_yield_t_ha": 0.73,
+      "years": 9
+     },
+     {
+      "county": "Marsabit",
+      "suitability": 33.9,
+      "median_yield_t_ha": 0.38,
+      "years": 36
+     },
+     {
+      "county": "Meru",
+      "suitability": 70.0,
+      "median_yield_t_ha": 0.65,
+      "years": 42
+     },
+     {
+      "county": "Migori",
+      "suitability": 92.5,
+      "median_yield_t_ha": 0.74,
+      "years": 24
+     },
+     {
+      "county": "Murang'a",
+      "suitability": 70.0,
+      "median_yield_t_ha": 0.43,
+      "years": 38
+     },
+     {
+      "county": "Nakuru",
+      "suitability": 92.3,
+      "median_yield_t_ha": 0.51,
+      "years": 37
+     },
+     {
+      "county": "Nandi",
+      "suitability": 45.0,
+      "median_yield_t_ha": 0.81,
+      "years": 42
+     },
+     {
+      "county": "Narok",
+      "suitability": 90.2,
+      "median_yield_t_ha": 0.72,
+      "years": 40
+     },
+     {
+      "county": "Nyamira",
+      "suitability": 57.6,
+      "median_yield_t_ha": 0.8,
+      "years": 23
+     },
+     {
+      "county": "Nyandarua",
+      "suitability": 92.3,
+      "median_yield_t_ha": 0.49,
+      "years": 42
+     },
+     {
+      "county": "Nyeri",
+      "suitability": 92.7,
+      "median_yield_t_ha": 0.48,
+      "years": 42
+     },
+     {
+      "county": "Samburu",
+      "suitability": 50.4,
+      "median_yield_t_ha": 0.54,
+      "years": 37
+     },
+     {
+      "county": "Siaya",
+      "suitability": 54.5,
+      "median_yield_t_ha": 0.56,
+      "years": 27
+     },
+     {
+      "county": "Taita Taveta",
+      "suitability": 83.4,
+      "median_yield_t_ha": 0.62,
+      "years": 36
+     },
+     {
+      "county": "Tana River",
+      "suitability": 58.3,
+      "median_yield_t_ha": 0.68,
+      "years": 24
+     },
+     {
+      "county": "Tharaka Nithi",
+      "suitability": 63.4,
+      "median_yield_t_ha": 0.56,
+      "years": 36
+     },
+     {
+      "county": "Trans Nzoia",
+      "suitability": 70.0,
+      "median_yield_t_ha": 0.54,
+      "years": 42
+     },
+     {
+      "county": "Uasin Gishu",
+      "suitability": 70.0,
+      "median_yield_t_ha": 0.57,
+      "years": 42
+     },
+     {
+      "county": "Vihiga",
+      "suitability": 45.0,
+      "median_yield_t_ha": 0.64,
+      "years": 34
+     },
+     {
+      "county": "Wajir",
+      "suitability": 51.3,
+      "median_yield_t_ha": 0.5,
+      "years": 12
+     },
+     {
+      "county": "West Pokot",
+      "suitability": 86.2,
+      "median_yield_t_ha": 0.63,
+      "years": 42
+     }
+    ]
+   },
+   "tomatoes": {
+    "counties": 32,
+    "spearman_rho": 0.33,
+    "p_value": 0.0648,
+    "points": [
+     {
+      "county": "Bomet",
+      "suitability": 58.8,
+      "median_yield_t_ha": 17.78,
+      "years": 8
+     },
+     {
+      "county": "Bungoma",
+      "suitability": 70.0,
+      "median_yield_t_ha": 19.96,
+      "years": 10
+     },
+     {
+      "county": "Busia",
+      "suitability": 65.6,
+      "median_yield_t_ha": 9.27,
+      "years": 3
+     },
+     {
+      "county": "Elgeyo-Marakwet",
+      "suitability": 65.6,
+      "median_yield_t_ha": 21.76,
+      "years": 3
+     },
+     {
+      "county": "Embu",
+      "suitability": 70.0,
+      "median_yield_t_ha": 28.92,
+      "years": 3
+     },
+     {
+      "county": "Garissa",
+      "suitability": 60.2,
+      "median_yield_t_ha": 5.86,
+      "years": 3
+     },
+     {
+      "county": "Homa Bay",
+      "suitability": 69.2,
+      "median_yield_t_ha": 10.09,
+      "years": 9
+     },
+     {
+      "county": "Kajiado",
+      "suitability": 65.1,
+      "median_yield_t_ha": 19.23,
+      "years": 11
+     },
+     {
+      "county": "Kakamega",
+      "suitability": 49.3,
+      "median_yield_t_ha": 8.99,
+      "years": 3
+     },
+     {
+      "county": "Kericho",
+      "suitability": 70.0,
+      "median_yield_t_ha": 9.91,
+      "years": 5
+     },
+     {
+      "county": "Kiambu",
+      "suitability": 68.1,
+      "median_yield_t_ha": 18.7,
+      "years": 9
+     },
+     {
+      "county": "Kilifi",
+      "suitability": 91.9,
+      "median_yield_t_ha": 22.93,
+      "years": 3
+     },
+     {
+      "county": "Kirinyaga",
+      "suitability": 70.0,
+      "median_yield_t_ha": 20.28,
+      "years": 11
+     },
+     {
+      "county": "Kisii",
+      "suitability": 78.4,
+      "median_yield_t_ha": 17.78,
+      "years": 3
+     },
+     {
+      "county": "Kisumu",
+      "suitability": 40.0,
+      "median_yield_t_ha": 9.62,
+      "years": 4
+     },
+     {
+      "county": "Kitui",
+      "suitability": 58.8,
+      "median_yield_t_ha": 18.63,
+      "years": 6
+     },
+     {
+      "county": "Kwale",
+      "suitability": 90.2,
+      "median_yield_t_ha": 27.75,
+      "years": 3
+     },
+     {
+      "county": "Laikipia",
+      "suitability": 67.1,
+      "median_yield_t_ha": 16.34,
+      "years": 9
+     },
+     {
+      "county": "Lamu",
+      "suitability": 92.1,
+      "median_yield_t_ha": 19.65,
+      "years": 8
+     },
+     {
+      "county": "Machakos",
+      "suitability": 69.4,
+      "median_yield_t_ha": 11.33,
+      "years": 11
+     },
+     {
+      "county": "Makueni",
+      "suitability": 63.5,
+      "median_yield_t_ha": 26.89,
+      "years": 9
+     },
+     {
+      "county": "Meru",
+      "suitability": 70.0,
+      "median_yield_t_ha": 18.8,
+      "years": 9
+     },
+     {
+      "county": "Migori",
+      "suitability": 88.5,
+      "median_yield_t_ha": 5.99,
+      "years": 3
+     },
+     {
+      "county": "Murang'a",
+      "suitability": 68.1,
+      "median_yield_t_ha": 7.04,
+      "years": 7
+     },
+     {
+      "county": "Nakuru",
+      "suitability": 82.7,
+      "median_yield_t_ha": 16.87,
+      "years": 10
+     },
+     {
+      "county": "Nandi",
+      "suitability": 40.0,
+      "median_yield_t_ha": 18.54,
+      "years": 3
+     },
+     {
+      "county": "Narok",
+      "suitability": 83.5,
+      "median_yield_t_ha": 15.16,
+      "years": 9
+     },
+     {
+      "county": "Siaya",
+      "suitability": 58.8,
+      "median_yield_t_ha": 11.0,
+      "years": 9
+     },
+     {
+      "county": "Taita Taveta",
+      "suitability": 87.6,
+      "median_yield_t_ha": 27.18,
+      "years": 8
+     },
+     {
+      "county": "Tana River",
+      "suitability": 58.7,
+      "median_yield_t_ha": 1.0,
+      "years": 7
+     },
+     {
+      "county": "Tharaka Nithi",
+      "suitability": 61.4,
+      "median_yield_t_ha": 31.93,
+      "years": 3
+     },
+     {
+      "county": "Trans Nzoia",
+      "suitability": 60.3,
+      "median_yield_t_ha": 19.38,
+      "years": 9
+     }
+    ]
+   },
+   "potatoes": {
+    "counties": 30,
+    "spearman_rho": 0.296,
+    "p_value": 0.1118,
+    "points": [
+     {
+      "county": "Baringo",
+      "suitability": 82.1,
+      "median_yield_t_ha": 10.58,
+      "years": 18
+     },
+     {
+      "county": "Bomet",
+      "suitability": 73.8,
+      "median_yield_t_ha": 10.18,
+      "years": 16
+     },
+     {
+      "county": "Bungoma",
+      "suitability": 70.0,
+      "median_yield_t_ha": 11.0,
+      "years": 9
+     },
+     {
+      "county": "Elgeyo-Marakwet",
+      "suitability": 60.9,
+      "median_yield_t_ha": 12.48,
+      "years": 18
+     },
+     {
+      "county": "Embu",
+      "suitability": 70.0,
+      "median_yield_t_ha": 8.47,
+      "years": 9
+     },
+     {
+      "county": "Homa Bay",
+      "suitability": 70.0,
+      "median_yield_t_ha": 7.96,
+      "years": 7
+     },
+     {
+      "county": "Kajiado",
+      "suitability": 58.5,
+      "median_yield_t_ha": 6.71,
+      "years": 9
+     },
+     {
+      "county": "Kakamega",
+      "suitability": 56.8,
+      "median_yield_t_ha": 6.56,
+      "years": 9
+     },
+     {
+      "county": "Kericho",
+      "suitability": 70.0,
+      "median_yield_t_ha": 10.4,
+      "years": 17
+     },
+     {
+      "county": "Kiambu",
+      "suitability": 67.3,
+      "median_yield_t_ha": 6.87,
+      "years": 9
+     },
+     {
+      "county": "Kirinyaga",
+      "suitability": 70.0,
+      "median_yield_t_ha": 8.96,
+      "years": 9
+     },
+     {
+      "county": "Kisii",
+      "suitability": 88.3,
+      "median_yield_t_ha": 8.63,
+      "years": 18
+     },
+     {
+      "county": "Kwale",
+      "suitability": 69.9,
+      "median_yield_t_ha": 1.04,
+      "years": 4
+     },
+     {
+      "county": "Laikipia",
+      "suitability": 69.0,
+      "median_yield_t_ha": 10.12,
+      "years": 18
+     },
+     {
+      "county": "Machakos",
+      "suitability": 59.7,
+      "median_yield_t_ha": 5.0,
+      "years": 7
+     },
+     {
+      "county": "Makueni",
+      "suitability": 56.7,
+      "median_yield_t_ha": 6.63,
+      "years": 8
+     },
+     {
+      "county": "Meru",
+      "suitability": 70.0,
+      "median_yield_t_ha": 7.94,
+      "years": 9
+     },
+     {
+      "county": "Murang'a",
+      "suitability": 67.3,
+      "median_yield_t_ha": 3.51,
+      "years": 9
+     },
+     {
+      "county": "Nakuru",
+      "suitability": 87.1,
+      "median_yield_t_ha": 10.17,
+      "years": 18
+     },
+     {
+      "county": "Nandi",
+      "suitability": 48.2,
+      "median_yield_t_ha": 11.83,
+      "years": 18
+     },
+     {
+      "county": "Narok",
+      "suitability": 57.0,
+      "median_yield_t_ha": 9.56,
+      "years": 18
+     },
+     {
+      "county": "Nyamira",
+      "suitability": 70.0,
+      "median_yield_t_ha": 8.21,
+      "years": 16
+     },
+     {
+      "county": "Nyandarua",
+      "suitability": 88.8,
+      "median_yield_t_ha": 12.97,
+      "years": 9
+     },
+     {
+      "county": "Nyeri",
+      "suitability": 88.2,
+      "median_yield_t_ha": 6.75,
+      "years": 18
+     },
+     {
+      "county": "Samburu",
+      "suitability": 40.0,
+      "median_yield_t_ha": 8.06,
+      "years": 14
+     },
+     {
+      "county": "Taita Taveta",
+      "suitability": 75.4,
+      "median_yield_t_ha": 5.95,
+      "years": 8
+     },
+     {
+      "county": "Tharaka Nithi",
+      "suitability": 50.0,
+      "median_yield_t_ha": 8.23,
+      "years": 9
+     },
+     {
+      "county": "Trans Nzoia",
+      "suitability": 70.0,
+      "median_yield_t_ha": 7.48,
+      "years": 9
+     },
+     {
+      "county": "Uasin Gishu",
+      "suitability": 70.0,
+      "median_yield_t_ha": 10.0,
+      "years": 9
+     },
+     {
+      "county": "West Pokot",
+      "suitability": 78.7,
+      "median_yield_t_ha": 10.5,
+      "years": 16
+     }
+    ]
+   }
+  }
+ }
+}

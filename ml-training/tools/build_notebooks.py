@@ -246,75 +246,54 @@ print(res.groupby("crop")[["top1_in_calendar", "top1_within_1_month", "top2_hits
 print("Overall top-1 agreement:", res.top1_in_calendar.mean().round(3), " within one month:", res.top1_within_1_month.mean().round(3))
 '''),
     (M, "Record the measured agreement in `docs/research/evaluation.md`. Disagreements are not automatically errors: national calendars are broad, and semi-arid sites may genuinely differ."),
+    (M, """## County-level reference: FAO Crop Calendar by agro-ecological zone
+`preprocessing/build_planting_reference.py` maps the FAO Crop Calendar's Kenyan zones to counties (32 counties × 4
+crops). The evaluation reports agreement next to **chance** (window size / 12) and a fixed **always plant in March**
+rule, which any data-driven method should beat. Run from the repository root (clone it first in Colab)."""),
+    (C, r"""
+!python ml-training/preprocessing/build_yield_dataset.py      # county centroids + cached NASA POWER (shared with notebook 03)
+!python ml-training/preprocessing/build_planting_reference.py
+!python ml-training/evaluation/evaluate_county_references.py
+"""),
 ]
 
 notebooks["03_crop_yield_prediction.ipynb"] = [
     (M, """# 03 · Crop yield prediction (regression)
 
-**Status:** the backend currently uses the documented `agronomic-yield-baseline-v1` because no validated farm- or
-county-level training set is bundled. This notebook trains the replacement model once data is available.
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/misianij6-dev/AgroMind/blob/main/ml-training/notebooks/03_crop_yield_prediction.ipynb)
 
-**Data required (spec 8.1):** KNBS / Ministry of Agriculture county-season yields (t/ha) joined to NASA POWER season
-weather and SoilGrids county means. Template columns are documented below; place the CSV in `ml-training/datasets/`.
+**Data (all open):** HarvestStat Africa v1.2 Kenya county yields (FEWS NET / Ministry of Agriculture, quality-flagged
+rows removed) for maize, beans, potatoes and tomatoes, joined to NASA POWER season rainfall and temperature and
+SoilGrids 0–30 cm soil at each county's centroid. `preprocessing/build_yield_dataset.py` rebuilds it from source.
 
-**Leakage control:** chronological split (train ≤ 2019, validate 2020–21, test ≥ 2022) and a *leave-county-out* check."""),
-    (C, "!pip -q install pandas numpy scikit-learn xgboost joblib matplotlib"),
-    (C, r'''
-import pandas as pd, numpy as np, json, joblib, hashlib, datetime
-# Expected columns (one row per county x season x crop):
-# county, year, season(long|short), crop(maize|beans|tomatoes|potatoes), yield_t_ha,
-# season_rain_mm, season_temp_c, ph, nitrogen_g_per_kg, organic_carbon_g_per_kg, clay_percent, fertiliser(0..1), improved_seed(0..1), irrigated(0/1)
-df = pd.read_csv("../datasets/kenya_county_yields.csv")
-df.describe(include="all").T
-'''),
-    (C, r'''
-df = df.dropna(subset=["yield_t_ha"]).drop_duplicates()
-df = df[(df.yield_t_ha > 0) & (df.yield_t_ha < df.groupby("crop").yield_t_ha.transform(lambda s: s.quantile(0.995)))]
-FEATURES = ["crop", "season_rain_mm", "season_temp_c", "ph", "nitrogen_g_per_kg", "organic_carbon_g_per_kg",
-            "clay_percent", "fertiliser", "improved_seed", "irrigated"]
-train, val, test = df[df.year <= 2019], df[df.year.between(2020, 2021)], df[df.year >= 2022]
-print(len(train), len(val), len(test))
-'''),
-    (C, r'''
-from sklearn.compose import ColumnTransformer
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder
-from sklearn.impute import SimpleImputer
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
-from xgboost import XGBRegressor
-num = [f for f in FEATURES if f != "crop"]
-pre = ColumnTransformer([("crop", OneHotEncoder(handle_unknown="ignore"), ["crop"]), ("num", SimpleImputer(strategy="median"), num)])
-cands = {"crop_mean_baseline": None,
-         "random_forest": RandomForestRegressor(n_estimators=400, min_samples_leaf=3, random_state=42),
-         "xgboost": XGBRegressor(n_estimators=600, max_depth=4, learning_rate=0.03, subsample=0.8, colsample_bytree=0.8)}
-def metrics(y, p): return {"mae": mean_absolute_error(y, p), "rmse": mean_squared_error(y, p) ** 0.5, "r2": r2_score(y, p)}
-scores, fitted = {}, {}
-for name, est in cands.items():
-    if est is None:
-        means = train.groupby("crop").yield_t_ha.mean(); p = val.crop.map(means)
-    else:
-        fitted[name] = Pipeline([("pre", pre), ("model", est)]).fit(train[FEATURES], train.yield_t_ha); p = fitted[name].predict(val[FEATURES])
-    scores[name] = metrics(val.yield_t_ha, p)
-pd.DataFrame(scores).T
-'''),
-    (C, r'''
-best = min(fitted, key=lambda k: scores[k]["rmse"])
-final = Pipeline([("pre", pre), ("model", cands[best])]).fit(pd.concat([train, val])[FEATURES], pd.concat([train, val]).yield_t_ha)
-test_m = metrics(test.yield_t_ha, final.predict(test[FEATURES])); print(best, test_m)
-# error by crop (spec 6.3)
-test = test.assign(pred=final.predict(test[FEATURES])); print(test.groupby("crop").apply(lambda g: mean_absolute_error(g.yield_t_ha, g.pred)))
-'''),
-    (C, r'''
-joblib.dump(final, "yield_model.joblib")
-sha = hashlib.sha256(open("yield_model.joblib", "rb").read()).hexdigest()
-meta = {"model_name": f"AgroMind yield regressor ({best})", "version": "yield-" + datetime.date.today().strftime("%Y%m%d"),
-        "framework": "sklearn-joblib", "artifact": "yield_model.joblib", "sha256": sha, "features": FEATURES,
-        "target": "yield_t_ha", "metrics": {k: round(v, 4) for k, v in test_m.items()},
-        "training_dataset": "KNBS county yields + NASA POWER + SoilGrids (see datasets/README.md)", "split": "chronological"}
-json.dump(meta, open("metadata.json", "w"), indent=2); print(sha)
-'''),
-    (M, "Copy `yield_model.joblib` and `metadata.json` to `backend/model_artifacts/yield/`, add the hash to `trusted_models.json`, and install `scikit-learn`, `xgboost`, `pandas` and `joblib` on the server. The backend then prefers the trained model over the baseline."),
+**Features** are exactly what the app has at inference: crop, season rainfall, season temperature, pH, nitrogen,
+organic carbon.
+
+**Leakage control:** chronological split (train ≤ 2014, validate 2015–17, test ≥ 2018) and leave-county-out
+(5-fold GroupKFold). The model is exported only if it beats both the crop-mean reference and the app's
+agronomic baseline on both. A CPU runtime is enough."""),
+    (C, r"""
+!git clone --depth 1 https://github.com/misianij6-dev/AgroMind.git
+%cd AgroMind
+!pip -q install scikit-learn numpy scipy joblib pymongo pydantic-settings httpx
+"""),
+    (M, "## 1. Build the dataset (about 15–40 minutes: SoilGrids allows ~5 requests a minute; responses are cached)"),
+    (C, "!python ml-training/preprocessing/build_yield_dataset.py"),
+    (M, "## 2. Train, compare with the baselines, and export if the model wins"),
+    (C, "!python ml-training/tools/train_yield.py --export"),
+    (C, r"""
+import json; r = json.load(open("ml-training/evaluation/yield_results.json"))
+for split in ("test", "leave_county_out"):
+    print(split); [print(f"  {k:24s} MAE {m['mae']:.3f}  R2 {m['r2']:.3f}  MAE% {m['by_crop_mae_pct']}") for k, m in r[split].items()]
+print("deploy:", r["deploy"])
+"""),
+    (M, """## Deploy
+If `deploy` is true, `backend/model_artifacts/yield/` now holds `yield_model.joblib` and `metadata.json`. Download
+both, add the printed sha256 to `trusted_models.json` under `"yield"` after review, and make sure `scikit-learn`
+on the server matches the version in `metadata.json`.
+
+**Scope:** county averages, not farm yields. The model estimates the typical yield for local soil and weather;
+fertiliser and seed choices are applied on top by the documented management adjustment in `yield_service.py`."""),
 ]
 
 notebooks["04_irrigation_recommendation.ipynb"] = [
@@ -357,27 +336,26 @@ notebooks["05_soil_weather_suitability.ipynb"] = [
     (M, """# 05 · Soil & weather suitability
 
 Production method: `suitability-rules-v1` (trapezoid scoring of documented crop ranges, FAO S1/S2/S3/N classes).
-Evaluation (spec 14.1): agreement with an independent reference such as FAO/IIASA **GAEZ v4** suitability classes for the
-same locations and crops (precision, recall, F1 per class), plus expert review of a sample.
-A learned model (RF/XGBoost) is only justified if labelled suitability data exist and it beats the rules on held-out regions."""),
-    (C, "!pip -q install requests pandas numpy scikit-learn"),
-    (C, r'''
-import sys; sys.path.insert(0, "../../backend")
-import pandas as pd
-from app.services.crop_reference import CROPS, trapezoid_score
-# Reference table: one row per site x crop with a GAEZ class (S1..N) extracted from GAEZ v4 rasters (Theme 4, rain-fed, intermediate inputs).
-ref = pd.read_csv("../datasets/gaez_reference_sites.csv")   # columns: site, lat, lon, crop, gaez_class, ph, season_rain_mm, season_temp_c, ...
-ref.head()
-'''),
-    (C, r'''
-from sklearn.metrics import classification_report
-def cls(s): return "S1" if s >= 80 else "S2" if s >= 60 else "S3" if s >= 40 else "N"
-def score(r):
-    c = CROPS[r.crop]; f = [trapezoid_score(r.ph, c["ph"]), trapezoid_score(r.season_rain_mm, c["season_rain_mm"]), trapezoid_score(r.season_temp_c, c["temperature_c"])]
-    return min(sum(f) / len(f), min(f) + 40)
-ref["agromind"] = ref.apply(lambda r: cls(score(r)), axis=1)
-print(classification_report(ref.gaez_class, ref.agromind, digits=3))
-'''),
+
+**Evaluation (convergent validity):** a useful suitability score should rank counties that harvest more higher.
+`evaluation/evaluate_county_references.py` scores every county with the app's own code (SoilGrids soil and ten
+years of NASA POWER weather at the county centroid, long-rains season) and reports the Spearman rank correlation with
+the county's median observed yield (HarvestStat Africa, 1981–2024), per crop. County yields also reflect markets and
+management, so a moderate correlation is the realistic ceiling.
+
+A further check against FAO/IIASA **GAEZ v4** classes needs the GAEZ rasters (rasterio); not done yet."""),
+    (C, r"""
+!git clone --depth 1 https://github.com/misianij6-dev/AgroMind.git
+%cd AgroMind
+!pip -q install scikit-learn numpy scipy joblib pymongo pydantic-settings httpx
+!python ml-training/preprocessing/build_yield_dataset.py
+!python ml-training/preprocessing/build_planting_reference.py
+!python ml-training/evaluation/evaluate_county_references.py
+"""),
+    (C, r"""
+import json; r = json.load(open("ml-training/evaluation/county_results.json"))["suitability_vs_county_yield"]["by_crop"]
+for crop, v in r.items(): print(f"{crop:9s} counties {v['counties']:2d}  Spearman rho {v['spearman_rho']:+.2f}  p {v['p_value']:.3f}")
+"""),
 ]
 
 notebooks["06_data_preprocessing.ipynb"] = [

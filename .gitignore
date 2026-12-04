@@ -17,6 +17,7 @@ ml-training/datasets/*
 *.keras
 *.h5
 *.joblib
+!backend/model_artifacts/*/*.joblib
 *.csv
 # Editors / OS
 .vscode/

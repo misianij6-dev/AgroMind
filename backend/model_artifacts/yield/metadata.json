@@ -1,0 +1,53 @@
+{
+  "model_name": "AgroMind county yield regressor (random forest)",
+  "version": "yield-20261205",
+  "framework": "sklearn-joblib",
+  "artifact": "yield_model.joblib",
+  "sha256": "4d9844d1b06a4304e53aca89f8065c1dfc81921bc851a3533bcfcf405a021a1a",
+  "features": [
+    "crop=maize",
+    "crop=beans",
+    "crop=potatoes",
+    "crop=tomatoes",
+    "rainfall",
+    "temperature",
+    "ph",
+    "nitrogen_g_per_kg",
+    "organic_carbon_g_per_kg"
+  ],
+  "input": "array",
+  "target": "yield_t_ha",
+  "metrics": {
+    "mae": 1.168,
+    "rmse": 2.783,
+    "r2": 0.713,
+    "by_crop_mae_pct": {
+      "maize": 46.5,
+      "beans": 66.0,
+      "potatoes": 29.0,
+      "tomatoes": 37.5
+    }
+  },
+  "baseline_metrics": {
+    "agronomic_baseline": {
+      "mae": 1.596,
+      "rmse": 2.915,
+      "r2": 0.685
+    },
+    "crop_mean": {
+      "mae": 1.316,
+      "rmse": 2.932,
+      "r2": 0.681
+    }
+  },
+  "leave_county_out": {
+    "mae": 1.13,
+    "rmse": 2.716,
+    "r2": 0.624
+  },
+  "training_dataset": "HarvestStat Africa v1.2 Kenya county yields + NASA POWER season weather + SoilGrids 0-30 cm (ml-training/preprocessing/build_yield_dataset.py)",
+  "training_rows": 5270,
+  "split": "chronological (test >= 2018) and leave-county-out",
+  "scikit_learn": "1.9.1",
+  "scope": "Typical county-level yield for rain-fed smallholder conditions; does not model farm management."
+}

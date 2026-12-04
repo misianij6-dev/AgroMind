@@ -1,0 +1,180 @@
+{
+ "dataset": {
+  "rows": 5270,
+  "counties": 45,
+  "years": [
+   1981,
+   2024
+  ],
+  "by_crop": {
+   "maize": 2896,
+   "beans": 1776,
+   "potatoes": 365,
+   "tomatoes": 233
+  }
+ },
+ "validation": {
+  "crop_mean": {
+   "n": 695,
+   "mae": 1.72,
+   "rmse": 3.932,
+   "r2": 0.181,
+   "by_crop_mae_pct": {
+    "maize": 49.1,
+    "beans": 41.3,
+    "potatoes": 36.6,
+    "tomatoes": 148.8
+   },
+   "mean_mae_pct": 69.0
+  },
+  "agronomic_baseline": {
+   "n": 695,
+   "mae": 2.299,
+   "rmse": 4.696,
+   "r2": -0.167,
+   "by_crop_mae_pct": {
+    "maize": 89.5,
+    "beans": 53.9,
+    "potatoes": 54.6,
+    "tomatoes": 162.3
+   },
+   "mean_mae_pct": 90.1
+  },
+  "hist_gradient_boosting": {
+   "n": 695,
+   "mae": 1.636,
+   "rmse": 4.242,
+   "r2": 0.047,
+   "by_crop_mae_pct": {
+    "maize": 37.8,
+    "beans": 56.6,
+    "potatoes": 35.1,
+    "tomatoes": 146.5
+   },
+   "mean_mae_pct": 69.0
+  },
+  "random_forest": {
+   "n": 695,
+   "mae": 1.581,
+   "rmse": 3.952,
+   "r2": 0.173,
+   "by_crop_mae_pct": {
+    "maize": 33.9,
+    "beans": 42.5,
+    "potatoes": 33.4,
+    "tomatoes": 148.9
+   },
+   "mean_mae_pct": 64.7
+  }
+ },
+ "test": {
+  "crop_mean": {
+   "n": 1437,
+   "mae": 1.316,
+   "rmse": 2.932,
+   "r2": 0.681,
+   "by_crop_mae_pct": {
+    "maize": 63.0,
+    "beans": 65.1,
+    "potatoes": 32.6,
+    "tomatoes": 41.0
+   },
+   "mean_mae_pct": 50.4
+  },
+  "agronomic_baseline": {
+   "n": 1437,
+   "mae": 1.596,
+   "rmse": 2.915,
+   "r2": 0.685,
+   "by_crop_mae_pct": {
+    "maize": 113.6,
+    "beans": 66.9,
+    "potatoes": 38.6,
+    "tomatoes": 36.4
+   },
+   "mean_mae_pct": 63.9
+  },
+  "hist_gradient_boosting": {
+   "n": 1437,
+   "mae": 1.287,
+   "rmse": 2.813,
+   "r2": 0.706,
+   "by_crop_mae_pct": {
+    "maize": 51.8,
+    "beans": 80.6,
+    "potatoes": 31.4,
+    "tomatoes": 37.7
+   },
+   "mean_mae_pct": 50.4
+  },
+  "random_forest": {
+   "n": 1437,
+   "mae": 1.168,
+   "rmse": 2.783,
+   "r2": 0.713,
+   "by_crop_mae_pct": {
+    "maize": 46.5,
+    "beans": 66.0,
+    "potatoes": 29.0,
+    "tomatoes": 37.5
+   },
+   "mean_mae_pct": 44.8
+  }
+ },
+ "leave_county_out": {
+  "crop_mean": {
+   "n": 5270,
+   "mae": 1.211,
+   "rmse": 2.792,
+   "r2": 0.603,
+   "by_crop_mae_pct": {
+    "maize": 51.7,
+    "beans": 59.6,
+    "potatoes": 35.2,
+    "tomatoes": 59.5
+   },
+   "mean_mae_pct": 51.5
+  },
+  "agronomic_baseline": {
+   "n": 5270,
+   "mae": 1.582,
+   "rmse": 3.165,
+   "r2": 0.49,
+   "by_crop_mae_pct": {
+    "maize": 84.2,
+    "beans": 64.1,
+    "potatoes": 47.1,
+    "tomatoes": 62.9
+   },
+   "mean_mae_pct": 64.6
+  },
+  "hist_gradient_boosting": {
+   "n": 5270,
+   "mae": 1.22,
+   "rmse": 2.824,
+   "r2": 0.594,
+   "by_crop_mae_pct": {
+    "maize": 45.2,
+    "beans": 81.8,
+    "potatoes": 37.0,
+    "tomatoes": 58.0
+   },
+   "mean_mae_pct": 55.5
+  },
+  "random_forest": {
+   "n": 5270,
+   "mae": 1.13,
+   "rmse": 2.716,
+   "r2": 0.624,
+   "by_crop_mae_pct": {
+    "maize": 42.0,
+    "beans": 63.3,
+    "potatoes": 35.1,
+    "tomatoes": 57.7
+   },
+   "mean_mae_pct": 49.5
+  }
+ },
+ "selected": "random_forest",
+ "deploy": true
+}
