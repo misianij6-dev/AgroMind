@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Wordmark } from "../../components/layout/AppLayout";
+import { ScrollTopButton } from "../../components/layout/ScrollTopButton";
 import { useAuth } from "../../context/AuthContext";
 
 /* Public landing page. Photographs are licensed from Wikimedia Commons (credits in the footer and in
@@ -159,7 +160,7 @@ export default function Landing() {
         </nav>
       </header>
 
-      <main id="main">
+      <main id="main" tabIndex={-1} className="outline-none">
         {/* Hero: text on the ground colour, the farmer's photograph bleeding to the right edge */}
         <section className="lp-hero grid lg:min-h-[calc(100dvh-4.5rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]" data-enter>
           <div className="lp-hero-copy order-2 flex flex-col justify-center py-9 lg:order-1 lg:py-10">
@@ -332,6 +333,7 @@ export default function Landing() {
           </p>
         </div>
       </footer>
+      <ScrollTopButton threshold={900} />
     </div>
   );
 }

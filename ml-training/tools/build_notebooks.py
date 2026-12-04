@@ -44,14 +44,24 @@ notebooks["01_disease_detection.ipynb"] = [
 
 > PlantVillage images are lab photos on plain backgrounds. Results here **do not** show field performance.
 > Validate on real field photos (step 9) before trusting the model on farms. Beans are not in PlantVillage."""),
-    (C, "!pip -q install torch torchvision onnx onnxruntime scikit-learn matplotlib"),
+    (M, """**Run in Colab:** [open this notebook](https://colab.research.google.com/github/misianij6-dev/AgroMind/blob/main/ml-training/notebooks/01_disease_detection.ipynb),
+then *Runtime → Change runtime type → T4 GPU* and *Runtime → Run all*. About 25–40 minutes on a T4.
+The last cell downloads `disease_artifacts.zip`."""),
+    (C, "!pip -q install onnx onnxruntime onnxscript scikit-learn matplotlib"),
+    (C, r'''
+import torch
+assert torch.cuda.is_available(), "No GPU: Runtime > Change runtime type > T4 GPU, then run again."
+print(torch.__version__, torch.cuda.get_device_name(0))
+'''),
     (M, "## 1. Load the documented dataset\nThe GitHub copy is the reference release. Only the classes for the AgroMind crops are kept."),
     (C, r'''
 import os, random, pathlib, numpy as np, torch
 SEED = 42
 random.seed(SEED); np.random.seed(SEED); torch.manual_seed(SEED)
 if not pathlib.Path("PlantVillage-Dataset").exists():
-    !git clone --depth 1 https://github.com/spMohanty/PlantVillage-Dataset.git
+    # sparse checkout: only raw/color for maize, potato and tomato (about 1/6 of the repository)
+    !git clone --depth 1 --filter=blob:none --sparse https://github.com/spMohanty/PlantVillage-Dataset.git
+    !cd PlantVillage-Dataset && git sparse-checkout set --no-cone "raw/color/Corn_*" "raw/color/Potato___*" "raw/color/Tomato___*"
 ROOT = pathlib.Path("PlantVillage-Dataset/raw/color")
 KEEP = [d.name for d in sorted(ROOT.iterdir()) if d.name.split("___")[0] in ("Corn_(maize)", "Potato", "Tomato")]
 print(len(KEEP), "classes"); [print(k, len(list((ROOT/k).glob("*")))) for k in KEEP]
@@ -87,7 +97,7 @@ class DS(Dataset):
     def __len__(s): return len(s.idx)
     def __getitem__(s, i):
         j = s.idx[i]; return s.tf(Image.open(files[j]).convert("RGB")), labels[j]
-dl = lambda idx, tf, sh: DataLoader(DS(idx, tf), batch_size=64, shuffle=sh, num_workers=2)
+dl = lambda idx, tf, sh: DataLoader(DS(idx, tf), batch_size=64, shuffle=sh, num_workers=os.cpu_count() or 2, pin_memory=True)
 train_dl, val_dl, test_dl = dl(train_idx, train_tf, True), dl(val_idx, eval_tf, False), dl(test_idx, eval_tf, False)
 '''),
     (M, "## 5–6. Baseline and candidate model\nBaseline: frozen ImageNet features + linear head. Candidate: fine-tune the last blocks. Note: inference must use exactly the resize (bilinear 224×224, no crop) and ImageNet normalisation recorded in the metadata, which the backend reproduces."),
@@ -142,7 +152,7 @@ cm = confusion_matrix(y, p.argmax(1)); plt.figure(figsize=(10, 10)); plt.imshow(
 out = pathlib.Path("disease_artifacts"); out.mkdir(exist_ok=True)
 candidate.eval().cpu()
 torch.onnx.export(candidate, torch.randn(1, 3, SIZE, SIZE), out / "disease_model.onnx", input_names=["input"], output_names=["logits"],
-                  dynamic_axes={"input": {0: "batch"}, "logits": {0: "batch"}}, opset_version=17)
+                  dynamic_axes={"input": {0: "batch"}, "logits": {0: "batch"}}, opset_version=17, dynamo=False)
 json.dump(KEEP, open(out / "class_names.json", "w"), indent=1)
 meta = {"model_name": "AgroMind leaf disease classifier (MobileNetV3-Large)", "version": "disease-mnv3-" + datetime.date.today().strftime("%Y%m%d"),
         "framework": "onnx", "artifact": "disease_model.onnx", "sha256": sha256(out / "disease_model.onnx"),
@@ -161,6 +171,14 @@ x, y = next(iter(test_dl)); x = x[:8]
 onnx_out = sess.run(None, {"input": x.numpy()})[0]
 torch_out = candidate(x).detach().numpy()
 assert np.allclose(onnx_out, torch_out, atol=1e-3); print("ONNX matches PyTorch")
+'''),
+    (M, "## 12. Download the artefacts"),
+    (C, r'''
+import shutil
+shutil.make_archive("disease_artifacts", "zip", out)
+print("sha256 for trusted_models.json:", meta["sha256"])
+from google.colab import files
+files.download("disease_artifacts.zip")
 '''),
     (M, """## Deploy
 1. Copy the three files into `backend/model_artifacts/disease/`.
