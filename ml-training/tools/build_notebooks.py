@@ -151,8 +151,9 @@ cm = confusion_matrix(y, p.argmax(1)); plt.figure(figsize=(10, 10)); plt.imshow(
     (M, "## 8–10. Save the model, class mapping and metadata\nExported to ONNX so the backend only needs `onnxruntime` (no PyTorch on the server)."),
     (C, COMMON_EXPORT + r'''
 out = pathlib.Path("disease_artifacts"); out.mkdir(exist_ok=True)
-candidate.eval().cpu()
-torch.onnx.export(candidate, torch.randn(1, 3, SIZE, SIZE), out / "disease_model.onnx", input_names=["input"], output_names=["logits"],
+import copy
+export_model = copy.deepcopy(candidate).eval().cpu()   # copy: the trained model stays on the GPU
+torch.onnx.export(export_model, torch.randn(1, 3, SIZE, SIZE), out / "disease_model.onnx", input_names=["input"], output_names=["logits"],
                   dynamic_axes={"input": {0: "batch"}, "logits": {0: "batch"}}, opset_version=17, dynamo=False)
 json.dump(KEEP, open(out / "class_names.json", "w"), indent=1)
 meta = {"model_name": "AgroMind leaf disease classifier (MobileNetV3-Large)", "version": "disease-mnv3-" + datetime.date.today().strftime("%Y%m%d"),
@@ -170,7 +171,7 @@ import onnxruntime as ort
 sess = ort.InferenceSession(str(out / "disease_model.onnx"))
 x, y = next(iter(test_dl)); x = x[:8]
 onnx_out = sess.run(None, {"input": x.numpy()})[0]
-torch_out = candidate(x).detach().numpy()
+torch_out = export_model(x).detach().numpy()
 assert np.allclose(onnx_out, torch_out, atol=1e-3); print("ONNX matches PyTorch")
 '''),
     (M, "## 12. Download the artefacts"),
