@@ -214,6 +214,58 @@ function AuditPanel() {
   );
 }
 
+const ENGINES: { module: string; name: string; what: string; next?: string }[] = [
+  { module: "disease", name: "Crop disease", what: "Leaf-photo classifier (MobileNetV3) trained on PlantVillage maize, potato and tomato images." },
+  { module: "planting", name: "Planting advisor", what: "Scores every start month on rainfall fit, establishment reliability and temperature over ten years of NASA POWER data." },
+  { module: "suitability", name: "Soil & weather", what: "Scores soil and season climate against each crop's requirement ranges; FAO land-suitability classes S1 to N." },
+  { module: "irrigation", name: "Irrigation advisor", what: "FAO-56 crop water balance from the Penman-Monteith forecast, minus effective rain." },
+  { module: "yield", name: "Yield predictor", what: "Attainable yield adjusted for management, soil and climate scores, with a ±35% range.", next: "A trained model replaces this once county yield records (KNBS / Ministry of Agriculture) are available." },
+  { module: "decision", name: "Intelligence Centre", what: "Weighted, explained combination of all the modules above (IASDS)." },
+];
+
+function EnginesPanel({ data, error, loading }: { data: Result | null; error: string | null; loading: boolean }) {
+  const trained = new Map<string, Result>((data?.trained_models ?? []).map((m: Result) => [m.module, m]));
+  const rules = new Map<string, string>((data?.rule_based_methods ?? []).map((m: Result) => [m.module, m.version]));
+  return (
+    <Panel title="Analysis engines" className="lg:col-span-2">
+      <p className="mb-4 text-ink-soft">What each module runs on right now. Agronomic methods are documented, published calculations; trained models are used only where real training data exists and the model passed review.</p>
+      <ErrorNotice error={error} />
+      {loading && !data && <Loading />}
+      {data && (
+        <ul className="grid gap-3 md:grid-cols-2">
+          {ENGINES.map((e) => {
+            const m = trained.get(e.module);
+            const model = m?.available;
+            const version = model ? m.version : rules.get(e.module);
+            return (
+              <li key={e.module} className="rounded-panel border border-line p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="font-bold">{e.name}</p>
+                  <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${model ? "bg-leaf-deep text-white" : "bg-water-pale text-water"}`}>
+                    {model ? "Trained model" : "Agronomic method"}
+                  </span>
+                </div>
+                <p className="mt-1 text-[0.95rem] text-ink-soft">{e.what}</p>
+                {version && <p className="mt-2 text-sm"><code>{version}</code></p>}
+                {model && m.metrics && (
+                  <p className="mt-2 text-sm">
+                    Test set: {m.metrics.accuracy != null && <>accuracy <span className="num font-bold">{(m.metrics.accuracy * 100).toFixed(1)}%</span></>}
+                    {m.metrics.macro_f1 != null && <>, macro F1 <span className="num font-bold">{m.metrics.macro_f1.toFixed(3)}</span></>}
+                  </p>
+                )}
+                {!model && m && m.reason && m.reason !== "No trained model has been deployed for this module." && (
+                  <p className="mt-2 text-sm text-caution">Model present but not loaded: {m.reason}</p>
+                )}
+                {e.next && !model && <p className="mt-2 text-sm text-ink-soft">{e.next}</p>}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </Panel>
+  );
+}
+
 export default function Admin() {
   const { user } = useAuth();
   const models = useApi<Result>("/admin/models");
@@ -231,22 +283,8 @@ export default function Admin() {
       <div className="grid gap-6 lg:grid-cols-2">
         <UsersPanel />
         <AuditPanel />
-        <Panel title="Trained models">
-          <ErrorNotice error={models.error} />
-          {models.loading && <Loading />}
-          <ul className="divide-y divide-line">
-            {models.data?.trained_models.map((m: Result) => (
-              <li key={m.module} className="py-2">
-                <p className="font-bold">{m.module}: {m.available ? `${m.model_name} ${m.version}` : "Not deployed"}</p>
-                {!m.available && <p className="text-sm text-ink-soft">{m.reason}</p>}
-                {m.metrics && <p className="text-sm text-ink-soft">{Object.entries(m.metrics).map(([k, v]) => `${k}: ${typeof v === "number" ? v.toFixed(3) : v}`).join(", ")}</p>}
-              </li>
-            ))}
-          </ul>
-          <h3 className="mt-4 mb-1">Rule-based methods</h3>
-          <ul className="text-sm">{models.data?.rule_based_methods.map((m: Result) => <li key={m.module}>{m.module}: <code>{m.version}</code></li>)}</ul>
-        </Panel>
-        <Panel title="Service health (7 days)">
+        <EnginesPanel data={models.data} error={models.error} loading={models.loading} />
+        <Panel title="Service health (7 days)" className="lg:col-span-2">
           <ErrorNotice error={health.error} />
           {health.data && (
             <>
