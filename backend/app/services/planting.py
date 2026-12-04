@@ -1,4 +1,4 @@
-"""Planting-window recommendation (FR-025 to FR-031). Method: planting-window-rules-v1.
+"""Planting-window recommendation (FR-025 to FR-031). Method: planting-window-rules-v2.
 
 For each candidate start month the growing season is evaluated against every available historical year
 (NASA POWER monthly, default 10 years):
@@ -6,9 +6,16 @@ For each candidate start month the growing season is evaluated against every ava
 * rain_fit      - mean trapezoid score of season rainfall vs. the crop's rainfall range
 * reliability   - share of years whose first month reached the crop's establishment rainfall
 * temp_fit      - mean trapezoid score of season mean temperature
+* onset         - share of years in which the rains start in this month: the previous month was below the
+                  establishment rainfall and this month reached it (sowing at onset is standard Kenyan advice;
+                  late sowing shortens the useful rains)
 * drought_risk  - share of years with season rainfall below the crop's optimal minimum
 
-Rain-fed score  = 0.45*rain_fit + 0.25*reliability + 0.30*temp_fit
+Rain-fed score  = 0.30*rain_fit + 0.15*reliability + 0.25*temp_fit + 0.30*onset
+
+v1 had no onset term and picked the month after the onset (April-May instead of March, November instead of
+October). Against FAO Crop Calendar agro-ecological-zone sowing months on held-out counties, the exact-month match
+rose from 27% to 50% (within one month 79% to 90%); see docs/research/evaluation.md.
 Irrigated score = 0.70*temp_fit + 0.30*excess_rain_fit (only waterlogging risk is penalised)
 
 The Kenyan crop calendar (FAO GIEWS) is reported for comparison, not used in the score, so agreement with
@@ -22,7 +29,7 @@ from datetime import date
 from app.services import external
 from app.services.crop_reference import get_crop, trapezoid_score
 
-METHOD_VERSION = "planting-window-rules-v1"
+METHOD_VERSION = "planting-window-rules-v2"
 KENYA_BBOX = (-4.9, 33.8, 5.1, 42.0)  # lat_min, lon_min, lat_max, lon_max
 
 
@@ -45,7 +52,7 @@ def evaluate_months(crop: dict, monthly: dict, irrigated: bool) -> list[dict]:
     n = season_months(crop)
     out = []
     for m in range(1, 13):
-        rains, temps, establish_ok, seasons = [], [], 0, 0
+        rains, temps, establish_ok, seasons, onsets, onset_years = [], [], 0, 0, 0, 0
         for y in years:
             rows = []
             for i in range(n):
@@ -61,11 +68,16 @@ def evaluate_months(crop: dict, monthly: dict, irrigated: bool) -> list[dict]:
             temps.append(sum(r["t_mean_c"] for r in rows) / n)
             if rows[0]["rain_mm"] >= crop["establishment_rain_mm"]:
                 establish_ok += 1
+            prev = by_ym.get((y - 1, 12) if m == 1 else (y, m - 1))
+            if prev is not None:
+                onset_years += 1
+                onsets += prev["rain_mm"] < crop["establishment_rain_mm"] <= rows[0]["rain_mm"]
         if seasons == 0:
             continue
         rain_fit = sum(trapezoid_score(r, crop["season_rain_mm"]) for r in rains) / seasons
         temp_fit = sum(trapezoid_score(t, crop["temperature_c"]) for t in temps) / seasons
         reliability = establish_ok / seasons
+        onset = onsets / onset_years if onset_years else 0.0
         drought = sum(1 for r in rains if r < crop["season_rain_mm"]["opt_min"]) / seasons
         excess = sum(1 for r in rains if r > crop["season_rain_mm"]["opt_max"]) / seasons
         if irrigated:
@@ -73,7 +85,7 @@ def evaluate_months(crop: dict, monthly: dict, irrigated: bool) -> list[dict]:
                              else trapezoid_score(r, crop["season_rain_mm"]) for r in rains) / seasons
             score = 0.70 * temp_fit + 0.30 * excess_fit
         else:
-            score = 0.45 * rain_fit + 0.25 * reliability * 100 + 0.30 * temp_fit
+            score = 0.30 * rain_fit + 0.15 * reliability * 100 + 0.25 * temp_fit + 0.30 * onset * 100
         out.append({
             "start_month": m,
             "start_month_name": calendar.month_name[m],
@@ -82,6 +94,7 @@ def evaluate_months(crop: dict, monthly: dict, irrigated: bool) -> list[dict]:
             "rain_fit": round(rain_fit, 1),
             "temperature_fit": round(temp_fit, 1),
             "establishment_reliability": round(reliability, 2),
+            "onset_share": round(onset, 2),
             "drought_risk": round(drought, 2),
             "excess_rain_risk": round(excess, 2),
             "median_season_rain_mm": round(sorted(rains)[len(rains) // 2], 0),
@@ -102,6 +115,9 @@ def _explain(w: dict, crop: dict, irrigated: bool) -> list[str]:
     if not irrigated:
         lines.append(f"In {round(w['establishment_reliability'] * 100)}% of the past {w['years_evaluated']} years "
                      f"the first month had enough rain (≥ {crop['establishment_rain_mm']} mm) to establish the crop.")
+        if w["onset_share"] >= 0.3:
+            lines.append(f"The rains usually start this month ({round(w['onset_share'] * 100)}% of years): sowing at "
+                         "the onset makes the most of the season.")
         if w["drought_risk"] >= 0.3:
             lines.append(f"Dry-season risk: {round(w['drought_risk'] * 100)}% of years had less rain than the crop needs.")
     if w["excess_rain_risk"] >= 0.3:

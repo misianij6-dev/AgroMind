@@ -202,8 +202,9 @@ Collect consented field photos from Kenyan farms, label them with an agronomist,
 notebooks["02_planting_recommendation.ipynb"] = [
     (M, """# 02 · Planting-window recommendation
 
-The production method (`planting-window-rules-v1`, see `backend/app/services/planting.py`) scores each start month on
-season rainfall fit, establishment reliability and temperature fit from NASA POWER monthly data.
+The production method (`planting-window-rules-v2`, see `backend/app/services/planting.py`) scores each start month on
+season rainfall fit, establishment reliability, temperature fit and how often the rains start that month (onset),
+from NASA POWER monthly data.
 
 This notebook **evaluates** that method: agreement with the FAO GIEWS / World Bank crop calendars across Kenyan
 locations (top-1 and top-2 agreement, the spec's metric). A learned ranking model (Random Forest / XGBoost) may replace

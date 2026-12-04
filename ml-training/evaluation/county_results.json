@@ -7,42 +7,42 @@
   ],
   "overall": {
    "cases": 118,
-   "top1_in_reference": 0.288,
-   "top1_within_1_month": 0.78,
-   "top2_any_in_reference": 0.678,
+   "top1_in_reference": 0.653,
+   "top1_within_1_month": 0.932,
+   "top2_any_in_reference": 0.847,
    "chance_top1": 0.395,
    "always_march": 0.975
   },
   "by_crop": {
    "maize": {
     "cases": 32,
-    "top1_in_reference": 0.344,
-    "top1_within_1_month": 0.906,
-    "top2_any_in_reference": 0.812,
+    "top1_in_reference": 0.781,
+    "top1_within_1_month": 1.0,
+    "top2_any_in_reference": 1.0,
     "chance_top1": 0.427,
     "always_march": 1.0
    },
    "beans": {
     "cases": 28,
-    "top1_in_reference": 0.214,
-    "top1_within_1_month": 0.714,
-    "top2_any_in_reference": 0.536,
+    "top1_in_reference": 0.5,
+    "top1_within_1_month": 0.893,
+    "top2_any_in_reference": 0.714,
     "chance_top1": 0.411,
     "always_march": 1.0
    },
    "tomatoes": {
     "cases": 32,
-    "top1_in_reference": 0.25,
-    "top1_within_1_month": 0.625,
-    "top2_any_in_reference": 0.562,
+    "top1_in_reference": 0.562,
+    "top1_within_1_month": 0.844,
+    "top2_any_in_reference": 0.75,
     "chance_top1": 0.312,
     "always_march": 0.906
    },
    "potatoes": {
     "cases": 26,
-    "top1_in_reference": 0.346,
-    "top1_within_1_month": 0.885,
-    "top2_any_in_reference": 0.808,
+    "top1_in_reference": 0.769,
+    "top1_within_1_month": 1.0,
+    "top2_any_in_reference": 0.923,
     "chance_top1": 0.442,
     "always_march": 1.0
    }
@@ -79,7 +79,7 @@
      9,
      10
     ],
-    "best_month": 4,
+    "best_month": 3,
     "second_window": 9,
     "top1_in_reference": true,
     "top1_within_1_month": true,
@@ -97,8 +97,8 @@
      9,
      10
     ],
-    "best_month": 9,
-    "second_window": 11,
+    "best_month": 4,
+    "second_window": 8,
     "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
@@ -136,9 +136,9 @@
      9,
      10
     ],
-    "best_month": 11,
-    "second_window": 4,
-    "top1_in_reference": false,
+    "best_month": 3,
+    "second_window": 10,
+    "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
     "chance_top1": 0.5,
@@ -172,7 +172,7 @@
      10
     ],
     "best_month": 9,
-    "second_window": 11,
+    "second_window": 3,
     "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
@@ -191,9 +191,9 @@
      9,
      10
     ],
-    "best_month": 5,
+    "best_month": 4,
     "second_window": 7,
-    "top1_in_reference": false,
+    "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
     "chance_top1": 0.5833333333333334,
@@ -226,9 +226,9 @@
      3,
      4
     ],
-    "best_month": 5,
-    "second_window": 3,
-    "top1_in_reference": false,
+    "best_month": 4,
+    "second_window": 11,
+    "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
     "chance_top1": 0.16666666666666666,
@@ -245,9 +245,9 @@
      9,
      10
     ],
-    "best_month": 11,
-    "second_window": 4,
-    "top1_in_reference": false,
+    "best_month": 3,
+    "second_window": 10,
+    "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
     "chance_top1": 0.5,
@@ -265,10 +265,10 @@
      10
     ],
     "best_month": 4,
-    "second_window": 11,
+    "second_window": 8,
     "top1_in_reference": false,
     "top1_within_1_month": true,
-    "top2_any_in_reference": false,
+    "top2_any_in_reference": true,
     "chance_top1": 0.5,
     "always_march": true
    },
@@ -283,16 +283,47 @@
      9,
      10
     ],
-    "best_month": 11,
-    "second_window": 6,
-    "top1_in_reference": false,
+    "best_month": 3,
+    "second_window": 11,
+    "top1_in_reference": true,
     "top1_within_1_month": true,
-    "top2_any_in_reference": false,
+    "top2_any_in_reference": true,
     "chance_top1": 0.5,
     "always_march": true
    },
    {
     "county": "Kitui",
+    "crop": "maize",
+    "reference_months": [
+     3,
+     4,
+     10
+    ],
+    "best_month": 4,
+    "second_window": 11,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.25,
+    "always_march": true
+   },
+   {
+    "county": "Kwale",
+    "crop": "maize",
+    "reference_months": [
+     3,
+     4
+    ],
+    "best_month": 4,
+    "second_window": 11,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.16666666666666666,
+    "always_march": true
+   },
+   {
+    "county": "Laikipia",
     "crop": "maize",
     "reference_months": [
      3,
@@ -308,37 +339,6 @@
     "always_march": true
    },
    {
-    "county": "Kwale",
-    "crop": "maize",
-    "reference_months": [
-     3,
-     4
-    ],
-    "best_month": 4,
-    "second_window": 2,
-    "top1_in_reference": true,
-    "top1_within_1_month": true,
-    "top2_any_in_reference": true,
-    "chance_top1": 0.16666666666666666,
-    "always_march": true
-   },
-   {
-    "county": "Laikipia",
-    "crop": "maize",
-    "reference_months": [
-     3,
-     4,
-     10
-    ],
-    "best_month": 4,
-    "second_window": 11,
-    "top1_in_reference": true,
-    "top1_within_1_month": true,
-    "top2_any_in_reference": true,
-    "chance_top1": 0.25,
-    "always_march": true
-   },
-   {
     "county": "Lamu",
     "crop": "maize",
     "reference_months": [
@@ -346,7 +346,7 @@
      4
     ],
     "best_month": 4,
-    "second_window": 2,
+    "second_window": 11,
     "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
@@ -363,9 +363,9 @@
      9,
      10
     ],
-    "best_month": 11,
-    "second_window": 4,
-    "top1_in_reference": false,
+    "best_month": 4,
+    "second_window": 11,
+    "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
     "chance_top1": 0.4166666666666667,
@@ -383,9 +383,9 @@
      9,
      10
     ],
-    "best_month": 11,
-    "second_window": 4,
-    "top1_in_reference": false,
+    "best_month": 3,
+    "second_window": 11,
+    "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
     "chance_top1": 0.5833333333333334,
@@ -421,9 +421,9 @@
      9,
      10
     ],
-    "best_month": 5,
+    "best_month": 3,
     "second_window": 7,
-    "top1_in_reference": false,
+    "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
     "chance_top1": 0.5,
@@ -441,11 +441,11 @@
      9,
      10
     ],
-    "best_month": 11,
-    "second_window": 6,
-    "top1_in_reference": false,
+    "best_month": 3,
+    "second_window": 11,
+    "top1_in_reference": true,
     "top1_within_1_month": true,
-    "top2_any_in_reference": false,
+    "top2_any_in_reference": true,
     "chance_top1": 0.5833333333333334,
     "always_march": true
    },
@@ -460,9 +460,9 @@
      9,
      10
     ],
-    "best_month": 3,
-    "second_window": 11,
-    "top1_in_reference": true,
+    "best_month": 11,
+    "second_window": 3,
+    "top1_in_reference": false,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
     "chance_top1": 0.5,
@@ -479,11 +479,11 @@
      9,
      10
     ],
-    "best_month": 5,
+    "best_month": 3,
     "second_window": 7,
-    "top1_in_reference": false,
+    "top1_in_reference": true,
     "top1_within_1_month": true,
-    "top2_any_in_reference": false,
+    "top2_any_in_reference": true,
     "chance_top1": 0.5,
     "always_march": true
    },
@@ -499,9 +499,9 @@
      9,
      10
     ],
-    "best_month": 11,
-    "second_window": 4,
-    "top1_in_reference": false,
+    "best_month": 3,
+    "second_window": 11,
+    "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
     "chance_top1": 0.5833333333333334,
@@ -533,11 +533,11 @@
      9,
      10
     ],
-    "best_month": 5,
-    "second_window": 11,
-    "top1_in_reference": false,
+    "best_month": 3,
+    "second_window": 5,
+    "top1_in_reference": true,
     "top1_within_1_month": true,
-    "top2_any_in_reference": false,
+    "top2_any_in_reference": true,
     "chance_top1": 0.4166666666666667,
     "always_march": true
    },
@@ -549,10 +549,10 @@
      4,
      10
     ],
-    "best_month": 12,
+    "best_month": 11,
     "second_window": 4,
     "top1_in_reference": false,
-    "top1_within_1_month": false,
+    "top1_within_1_month": true,
     "top2_any_in_reference": true,
     "chance_top1": 0.25,
     "always_march": true
@@ -564,10 +564,10 @@
      3,
      4
     ],
-    "best_month": 11,
-    "second_window": 4,
-    "top1_in_reference": false,
-    "top1_within_1_month": false,
+    "best_month": 4,
+    "second_window": 11,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
     "top2_any_in_reference": true,
     "chance_top1": 0.16666666666666666,
     "always_march": true
@@ -585,7 +585,7 @@
      10
     ],
     "best_month": 9,
-    "second_window": 11,
+    "second_window": 3,
     "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
@@ -600,11 +600,11 @@
      4,
      10
     ],
-    "best_month": 6,
-    "second_window": 8,
-    "top1_in_reference": false,
-    "top1_within_1_month": false,
-    "top2_any_in_reference": false,
+    "best_month": 3,
+    "second_window": 7,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
     "chance_top1": 0.25,
     "always_march": true
    },
@@ -620,9 +620,9 @@
      9,
      10
     ],
-    "best_month": 5,
+    "best_month": 4,
     "second_window": 7,
-    "top1_in_reference": false,
+    "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
     "chance_top1": 0.5833333333333334,
@@ -638,10 +638,10 @@
      9,
      10
     ],
-    "best_month": 5,
+    "best_month": 4,
     "second_window": 7,
     "top1_in_reference": false,
-    "top1_within_1_month": false,
+    "top1_within_1_month": true,
     "top2_any_in_reference": true,
     "chance_top1": 0.4166666666666667,
     "always_march": true
@@ -657,10 +657,10 @@
      9,
      10
     ],
-    "best_month": 5,
-    "second_window": 10,
-    "top1_in_reference": false,
-    "top1_within_1_month": false,
+    "best_month": 8,
+    "second_window": 3,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
     "top2_any_in_reference": true,
     "chance_top1": 0.5,
     "always_march": true
@@ -674,8 +674,8 @@
      9,
      10
     ],
-    "best_month": 10,
-    "second_window": 6,
+    "best_month": 3,
+    "second_window": 1,
     "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
@@ -712,11 +712,11 @@
      9,
      10
     ],
-    "best_month": 11,
-    "second_window": 4,
-    "top1_in_reference": false,
+    "best_month": 10,
+    "second_window": 3,
+    "top1_in_reference": true,
     "top1_within_1_month": true,
-    "top2_any_in_reference": false,
+    "top2_any_in_reference": true,
     "chance_top1": 0.5,
     "always_march": true
    },
@@ -743,8 +743,8 @@
      8,
      10
     ],
-    "best_month": 10,
-    "second_window": 1,
+    "best_month": 3,
+    "second_window": 10,
     "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
@@ -762,10 +762,10 @@
      9,
      10
     ],
-    "best_month": 5,
-    "second_window": 8,
+    "best_month": 4,
+    "second_window": 7,
     "top1_in_reference": false,
-    "top1_within_1_month": false,
+    "top1_within_1_month": true,
     "top2_any_in_reference": true,
     "chance_top1": 0.5,
     "always_march": true
@@ -800,11 +800,11 @@
      9,
      10
     ],
-    "best_month": 11,
-    "second_window": 4,
-    "top1_in_reference": false,
+    "best_month": 10,
+    "second_window": 3,
+    "top1_in_reference": true,
     "top1_within_1_month": true,
-    "top2_any_in_reference": false,
+    "top2_any_in_reference": true,
     "chance_top1": 0.5,
     "always_march": true
    },
@@ -819,10 +819,10 @@
      9,
      10
     ],
-    "best_month": 5,
-    "second_window": 8,
-    "top1_in_reference": false,
-    "top1_within_1_month": false,
+    "best_month": 8,
+    "second_window": 5,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
     "top2_any_in_reference": true,
     "chance_top1": 0.5,
     "always_march": true
@@ -837,7 +837,7 @@
      10
     ],
     "best_month": 12,
-    "second_window": 10,
+    "second_window": 3,
     "top1_in_reference": false,
     "top1_within_1_month": false,
     "top2_any_in_reference": true,
@@ -901,212 +901,212 @@
      7,
      8,
      9,
-     10
-    ],
-    "best_month": 5,
-    "second_window": 11,
-    "top1_in_reference": false,
-    "top1_within_1_month": true,
-    "top2_any_in_reference": false,
-    "chance_top1": 0.5833333333333334,
-    "always_march": true
-   },
-   {
-    "county": "Murang'a",
-    "crop": "beans",
-    "reference_months": [
-     2,
-     3,
-     7,
-     8,
-     9,
-     10
-    ],
-    "best_month": 11,
-    "second_window": 4,
-    "top1_in_reference": false,
-    "top1_within_1_month": true,
-    "top2_any_in_reference": false,
-    "chance_top1": 0.5,
-    "always_march": true
-   },
-   {
-    "county": "Nakuru",
-    "crop": "beans",
-    "reference_months": [
-     3,
-     4,
-     7,
-     8,
-     9,
-     10
-    ],
-    "best_month": 5,
-    "second_window": 8,
-    "top1_in_reference": false,
-    "top1_within_1_month": true,
-    "top2_any_in_reference": true,
-    "chance_top1": 0.5,
-    "always_march": true
-   },
-   {
-    "county": "Nandi",
-    "crop": "beans",
-    "reference_months": [
-     2,
-     3,
-     7,
-     8,
-     9,
-     10
-    ],
-    "best_month": 12,
-    "second_window": 10,
-    "top1_in_reference": false,
-    "top1_within_1_month": false,
-    "top2_any_in_reference": true,
-    "chance_top1": 0.5,
-    "always_march": true
-   },
-   {
-    "county": "Narok",
-    "crop": "beans",
-    "reference_months": [
-     3,
-     4,
-     7,
-     8,
-     9,
-     10
-    ],
-    "best_month": 4,
-    "second_window": 2,
-    "top1_in_reference": true,
-    "top1_within_1_month": true,
-    "top2_any_in_reference": true,
-    "chance_top1": 0.5,
-    "always_march": true
-   },
-   {
-    "county": "Nyandarua",
-    "crop": "beans",
-    "reference_months": [
-     2,
-     3,
-     4,
-     7,
-     8,
-     10
-    ],
-    "best_month": 5,
-    "second_window": 8,
-    "top1_in_reference": false,
-    "top1_within_1_month": true,
-    "top2_any_in_reference": true,
-    "chance_top1": 0.5,
-    "always_march": true
-   },
-   {
-    "county": "Nyeri",
-    "crop": "beans",
-    "reference_months": [
-     2,
-     3,
-     4,
-     7,
-     8,
-     9,
-     10
-    ],
-    "best_month": 5,
-    "second_window": 11,
-    "top1_in_reference": false,
-    "top1_within_1_month": true,
-    "top2_any_in_reference": false,
-    "chance_top1": 0.5833333333333334,
-    "always_march": true
-   },
-   {
-    "county": "Samburu",
-    "crop": "beans",
-    "reference_months": [
-     3,
-     4,
-     10
-    ],
-    "best_month": 4,
-    "second_window": 11,
-    "top1_in_reference": true,
-    "top1_within_1_month": true,
-    "top2_any_in_reference": true,
-    "chance_top1": 0.25,
-    "always_march": true
-   },
-   {
-    "county": "Siaya",
-    "crop": "beans",
-    "reference_months": [
-     3,
-     8,
-     9,
-     10
-    ],
-    "best_month": 6,
-    "second_window": 12,
-    "top1_in_reference": false,
-    "top1_within_1_month": false,
-    "top2_any_in_reference": false,
-    "chance_top1": 0.3333333333333333,
-    "always_march": true
-   },
-   {
-    "county": "Taita Taveta",
-    "crop": "beans",
-    "reference_months": [
-     3,
-     10
-    ],
-    "best_month": 4,
-    "second_window": 12,
-    "top1_in_reference": false,
-    "top1_within_1_month": true,
-    "top2_any_in_reference": false,
-    "chance_top1": 0.16666666666666666,
-    "always_march": true
-   },
-   {
-    "county": "Trans Nzoia",
-    "crop": "beans",
-    "reference_months": [
-     2,
-     3,
-     4,
-     7,
-     8,
-     9,
-     10
-    ],
-    "best_month": 10,
-    "second_window": 12,
-    "top1_in_reference": true,
-    "top1_within_1_month": true,
-    "top2_any_in_reference": true,
-    "chance_top1": 0.5833333333333334,
-    "always_march": true
-   },
-   {
-    "county": "Uasin Gishu",
-    "crop": "beans",
-    "reference_months": [
-     3,
-     4,
      10
     ],
     "best_month": 7,
-    "second_window": 9,
+    "second_window": 11,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5833333333333334,
+    "always_march": true
+   },
+   {
+    "county": "Murang'a",
+    "crop": "beans",
+    "reference_months": [
+     2,
+     3,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 4,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Nakuru",
+    "crop": "beans",
+    "reference_months": [
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 3,
+    "second_window": 10,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Nandi",
+    "crop": "beans",
+    "reference_months": [
+     2,
+     3,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 12,
+    "second_window": 3,
+    "top1_in_reference": false,
+    "top1_within_1_month": false,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Narok",
+    "crop": "beans",
+    "reference_months": [
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 3,
+    "second_window": 11,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Nyandarua",
+    "crop": "beans",
+    "reference_months": [
+     2,
+     3,
+     4,
+     7,
+     8,
+     10
+    ],
+    "best_month": 3,
+    "second_window": 10,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5,
+    "always_march": true
+   },
+   {
+    "county": "Nyeri",
+    "crop": "beans",
+    "reference_months": [
+     2,
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 11,
+    "second_window": 7,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5833333333333334,
+    "always_march": true
+   },
+   {
+    "county": "Samburu",
+    "crop": "beans",
+    "reference_months": [
+     3,
+     4,
+     10
+    ],
+    "best_month": 4,
+    "second_window": 11,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.25,
+    "always_march": true
+   },
+   {
+    "county": "Siaya",
+    "crop": "beans",
+    "reference_months": [
+     3,
+     8,
+     9,
+     10
+    ],
+    "best_month": 6,
+    "second_window": 12,
     "top1_in_reference": false,
     "top1_within_1_month": false,
     "top2_any_in_reference": false,
+    "chance_top1": 0.3333333333333333,
+    "always_march": true
+   },
+   {
+    "county": "Taita Taveta",
+    "crop": "beans",
+    "reference_months": [
+     3,
+     10
+    ],
+    "best_month": 4,
+    "second_window": 11,
+    "top1_in_reference": false,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": false,
+    "chance_top1": 0.16666666666666666,
+    "always_march": true
+   },
+   {
+    "county": "Trans Nzoia",
+    "crop": "beans",
+    "reference_months": [
+     2,
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ],
+    "best_month": 3,
+    "second_window": 10,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
+    "chance_top1": 0.5833333333333334,
+    "always_march": true
+   },
+   {
+    "county": "Uasin Gishu",
+    "crop": "beans",
+    "reference_months": [
+     3,
+     4,
+     10
+    ],
+    "best_month": 3,
+    "second_window": 7,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
     "chance_top1": 0.25,
     "always_march": true
    },
@@ -1122,8 +1122,8 @@
      9,
      10
     ],
-    "best_month": 8,
-    "second_window": 5,
+    "best_month": 4,
+    "second_window": 7,
     "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
@@ -1160,9 +1160,9 @@
      9,
      10
     ],
-    "best_month": 5,
-    "second_window": 8,
-    "top1_in_reference": false,
+    "best_month": 8,
+    "second_window": 3,
+    "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
     "chance_top1": 0.5,
@@ -1198,8 +1198,8 @@
      9,
      10
     ],
-    "best_month": 4,
-    "second_window": 11,
+    "best_month": 3,
+    "second_window": 10,
     "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
@@ -1231,11 +1231,11 @@
     "reference_months": [
      3
     ],
-    "best_month": 9,
-    "second_window": 11,
-    "top1_in_reference": false,
-    "top1_within_1_month": false,
-    "top2_any_in_reference": false,
+    "best_month": 3,
+    "second_window": 1,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
     "chance_top1": 0.08333333333333333,
     "always_march": true
    },
@@ -1250,9 +1250,9 @@
      9,
      10
     ],
-    "best_month": 5,
+    "best_month": 4,
     "second_window": 7,
-    "top1_in_reference": false,
+    "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
     "chance_top1": 0.5,
@@ -1288,8 +1288,8 @@
      9,
      10
     ],
-    "best_month": 4,
-    "second_window": 11,
+    "best_month": 3,
+    "second_window": 10,
     "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
@@ -1307,8 +1307,8 @@
      9,
      10
     ],
-    "best_month": 4,
-    "second_window": 11,
+    "best_month": 8,
+    "second_window": 4,
     "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
@@ -1321,11 +1321,11 @@
     "reference_months": [
      3
     ],
-    "best_month": 11,
-    "second_window": 9,
-    "top1_in_reference": false,
-    "top1_within_1_month": false,
-    "top2_any_in_reference": false,
+    "best_month": 3,
+    "second_window": 11,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
     "chance_top1": 0.08333333333333333,
     "always_march": true
    },
@@ -1335,10 +1335,10 @@
     "reference_months": [
      3
     ],
-    "best_month": 11,
-    "second_window": 4,
+    "best_month": 4,
+    "second_window": 11,
     "top1_in_reference": false,
-    "top1_within_1_month": false,
+    "top1_within_1_month": true,
     "top2_any_in_reference": false,
     "chance_top1": 0.08333333333333333,
     "always_march": true
@@ -1391,9 +1391,9 @@
      9,
      10
     ],
-    "best_month": 11,
-    "second_window": 7,
-    "top1_in_reference": false,
+    "best_month": 7,
+    "second_window": 3,
+    "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
     "chance_top1": 0.5,
@@ -1429,9 +1429,9 @@
      9,
      10
     ],
-    "best_month": 5,
-    "second_window": 8,
-    "top1_in_reference": false,
+    "best_month": 3,
+    "second_window": 7,
+    "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
     "chance_top1": 0.5,
@@ -1448,9 +1448,9 @@
      9,
      10
     ],
-    "best_month": 11,
-    "second_window": 9,
-    "top1_in_reference": false,
+    "best_month": 3,
+    "second_window": 11,
+    "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
     "chance_top1": 0.5,
@@ -1467,7 +1467,7 @@
      9
     ],
     "best_month": 3,
-    "second_window": 1,
+    "second_window": 11,
     "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
@@ -1485,9 +1485,9 @@
      9,
      10
     ],
-    "best_month": 5,
-    "second_window": 8,
-    "top1_in_reference": false,
+    "best_month": 3,
+    "second_window": 7,
+    "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
     "chance_top1": 0.5,
@@ -1504,11 +1504,11 @@
      9,
      10
     ],
-    "best_month": 11,
-    "second_window": 5,
-    "top1_in_reference": false,
+    "best_month": 7,
+    "second_window": 3,
+    "top1_in_reference": true,
     "top1_within_1_month": true,
-    "top2_any_in_reference": false,
+    "top2_any_in_reference": true,
     "chance_top1": 0.5,
     "always_march": true
    },
@@ -1542,7 +1542,7 @@
      10
     ],
     "best_month": 4,
-    "second_window": 12,
+    "second_window": 11,
     "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
@@ -1560,8 +1560,8 @@
      9,
      10
     ],
-    "best_month": 9,
-    "second_window": 11,
+    "best_month": 3,
+    "second_window": 9,
     "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
@@ -1579,9 +1579,9 @@
      9,
      10
     ],
-    "best_month": 6,
-    "second_window": 8,
-    "top1_in_reference": false,
+    "best_month": 3,
+    "second_window": 7,
+    "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
     "chance_top1": 0.5,
@@ -1598,9 +1598,9 @@
      9,
      10
     ],
-    "best_month": 5,
+    "best_month": 4,
     "second_window": 7,
-    "top1_in_reference": false,
+    "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
     "chance_top1": 0.5,
@@ -1616,10 +1616,10 @@
      9,
      10
     ],
-    "best_month": 5,
+    "best_month": 4,
     "second_window": 7,
     "top1_in_reference": false,
-    "top1_within_1_month": false,
+    "top1_within_1_month": true,
     "top2_any_in_reference": true,
     "chance_top1": 0.4166666666666667,
     "always_march": true
@@ -1634,8 +1634,8 @@
      9,
      10
     ],
-    "best_month": 10,
-    "second_window": 5,
+    "best_month": 8,
+    "second_window": 3,
     "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
@@ -1650,11 +1650,11 @@
      3,
      8
     ],
-    "best_month": 11,
-    "second_window": 9,
-    "top1_in_reference": false,
-    "top1_within_1_month": false,
-    "top2_any_in_reference": false,
+    "best_month": 3,
+    "second_window": 11,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
     "chance_top1": 0.25,
     "always_march": true
    },
@@ -1685,11 +1685,11 @@
      9,
      10
     ],
-    "best_month": 11,
-    "second_window": 4,
-    "top1_in_reference": false,
+    "best_month": 3,
+    "second_window": 10,
+    "top1_in_reference": true,
     "top1_within_1_month": true,
-    "top2_any_in_reference": false,
+    "top2_any_in_reference": true,
     "chance_top1": 0.3333333333333333,
     "always_march": true
    },
@@ -1720,9 +1720,9 @@
      9,
      10
     ],
-    "best_month": 11,
-    "second_window": 9,
-    "top1_in_reference": false,
+    "best_month": 3,
+    "second_window": 11,
+    "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
     "chance_top1": 0.4166666666666667,
@@ -1738,10 +1738,10 @@
      9,
      10
     ],
-    "best_month": 5,
+    "best_month": 4,
     "second_window": 7,
     "top1_in_reference": false,
-    "top1_within_1_month": false,
+    "top1_within_1_month": true,
     "top2_any_in_reference": true,
     "chance_top1": 0.4166666666666667,
     "always_march": true
@@ -1772,7 +1772,7 @@
      4
     ],
     "best_month": 4,
-    "second_window": 2,
+    "second_window": 11,
     "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
@@ -1786,11 +1786,11 @@
      3,
      10
     ],
-    "best_month": 11,
-    "second_window": 4,
-    "top1_in_reference": false,
+    "best_month": 3,
+    "second_window": 10,
+    "top1_in_reference": true,
     "top1_within_1_month": true,
-    "top2_any_in_reference": false,
+    "top2_any_in_reference": true,
     "chance_top1": 0.16666666666666666,
     "always_march": true
    },
@@ -1804,7 +1804,7 @@
      10
     ],
     "best_month": 5,
-    "second_window": 3,
+    "second_window": 8,
     "top1_in_reference": false,
     "top1_within_1_month": false,
     "top2_any_in_reference": true,
@@ -1822,7 +1822,7 @@
      10
     ],
     "best_month": 10,
-    "second_window": 12,
+    "second_window": 3,
     "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
@@ -1851,7 +1851,7 @@
      4
     ],
     "best_month": 4,
-    "second_window": 6,
+    "second_window": 11,
     "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
@@ -1880,9 +1880,9 @@
      3,
      4
     ],
-    "best_month": 5,
-    "second_window": 3,
-    "top1_in_reference": false,
+    "best_month": 4,
+    "second_window": 11,
+    "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
     "chance_top1": 0.16666666666666666,
@@ -1913,11 +1913,11 @@
      9,
      10
     ],
-    "best_month": 11,
-    "second_window": 5,
-    "top1_in_reference": false,
+    "best_month": 7,
+    "second_window": 3,
+    "top1_in_reference": true,
     "top1_within_1_month": true,
-    "top2_any_in_reference": false,
+    "top2_any_in_reference": true,
     "chance_top1": 0.4166666666666667,
     "always_march": true
    },
@@ -1948,10 +1948,10 @@
      9,
      10
     ],
-    "best_month": 5,
-    "second_window": 8,
-    "top1_in_reference": false,
-    "top1_within_1_month": false,
+    "best_month": 3,
+    "second_window": 7,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
     "top2_any_in_reference": true,
     "chance_top1": 0.4166666666666667,
     "always_march": true
@@ -1968,7 +1968,7 @@
      10
     ],
     "best_month": 10,
-    "second_window": 12,
+    "second_window": 3,
     "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
@@ -2003,8 +2003,8 @@
      9,
      10
     ],
-    "best_month": 5,
-    "second_window": 8,
+    "best_month": 3,
+    "second_window": 7,
     "top1_in_reference": false,
     "top1_within_1_month": false,
     "top2_any_in_reference": true,
@@ -2021,11 +2021,11 @@
      9,
      10
     ],
-    "best_month": 11,
-    "second_window": 5,
-    "top1_in_reference": false,
+    "best_month": 7,
+    "second_window": 11,
+    "top1_in_reference": true,
     "top1_within_1_month": true,
-    "top2_any_in_reference": false,
+    "top2_any_in_reference": true,
     "chance_top1": 0.4166666666666667,
     "always_march": true
    },
@@ -2052,11 +2052,11 @@
      3,
      8
     ],
-    "best_month": 6,
-    "second_window": 10,
-    "top1_in_reference": false,
-    "top1_within_1_month": false,
-    "top2_any_in_reference": false,
+    "best_month": 3,
+    "second_window": 6,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
+    "top2_any_in_reference": true,
     "chance_top1": 0.25,
     "always_march": true
    },
@@ -2067,10 +2067,10 @@
      3,
      10
     ],
-    "best_month": 12,
-    "second_window": 4,
+    "best_month": 4,
+    "second_window": 11,
     "top1_in_reference": false,
-    "top1_within_1_month": false,
+    "top1_within_1_month": true,
     "top2_any_in_reference": false,
     "chance_top1": 0.16666666666666666,
     "always_march": true
@@ -2100,9 +2100,9 @@
      9,
      10
     ],
-    "best_month": 11,
-    "second_window": 9,
-    "top1_in_reference": false,
+    "best_month": 3,
+    "second_window": 11,
+    "top1_in_reference": true,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
     "chance_top1": 0.4166666666666667,
@@ -2116,10 +2116,10 @@
      7,
      8
     ],
-    "best_month": 11,
-    "second_window": 8,
-    "top1_in_reference": false,
-    "top1_within_1_month": false,
+    "best_month": 3,
+    "second_window": 10,
+    "top1_in_reference": true,
+    "top1_within_1_month": true,
     "top2_any_in_reference": true,
     "chance_top1": 0.25,
     "always_march": true
@@ -2134,9 +2134,9 @@
      9,
      10
     ],
-    "best_month": 8,
-    "second_window": 5,
-    "top1_in_reference": true,
+    "best_month": 4,
+    "second_window": 7,
+    "top1_in_reference": false,
     "top1_within_1_month": true,
     "top2_any_in_reference": true,
     "chance_top1": 0.4166666666666667,

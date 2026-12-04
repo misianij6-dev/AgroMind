@@ -216,7 +216,7 @@ function AuditPanel() {
 
 const ENGINES: { module: string; name: string; what: string; trained?: string; next?: string }[] = [
   { module: "disease", name: "Crop disease", what: "Leaf-photo classifier (MobileNetV3) trained on PlantVillage maize, potato and tomato images." },
-  { module: "planting", name: "Planting advisor", what: "Scores every start month on rainfall fit, establishment reliability and temperature over ten years of NASA POWER data." },
+  { module: "planting", name: "Planting advisor", what: "Scores every start month on rainfall fit, establishment reliability, temperature and how often the rains start that month, over ten years of NASA POWER data." },
   { module: "suitability", name: "Soil & weather", what: "Scores soil and season climate against each crop's requirement ranges; FAO land-suitability classes S1 to N." },
   { module: "irrigation", name: "Irrigation advisor", what: "FAO-56 crop water balance from the Penman-Monteith forecast, minus effective rain." },
   { module: "yield", name: "Yield predictor", what: "Attainable yield adjusted for management, soil and climate scores, with a ±35% range.", trained: "Random forest trained on 5,270 Kenyan county yield records (HarvestStat Africa, 1981–2024) with season weather and soil; farm management applied on top. Rain-fed fields only.", next: "Irrigated fields still use the agronomic method." },

@@ -2,29 +2,29 @@
 
 Only measured results are reported here (spec 14.1). Reproduce with
 `backend/.venv/Scripts/python ml-training/evaluation/run_evaluations.py` (writes `ml-training/evaluation/results.json`).
-Run date for the figures below: 4 December 2026 (planting vs national calendar, ET0, disease) and 5 December 2026
-(yield model, planting vs FAO zones, suitability vs county yields; reproduce with `tools/train_yield.py` and
+Run date for the figures below: 4 December 2026 (disease) and 5 December 2026 (ET0, planting, yield model,
+planting vs FAO zones, suitability vs county yields; reproduce with `tools/train_yield.py` and
 `evaluation/evaluate_county_references.py` after building the datasets, see `ml-training/datasets/README.md`).
 
 ## Planting windows vs national crop calendar
 12 Kenyan sites (Nakuru, Eldoret, Kitale, Nyeri, Meru, Embu, Machakos, Kisumu, Kakamega, Bungoma, Kisii, Narok)
-× 4 crops = 48 cases; NASA POWER monthly data 2016–2025, rain-fed scoring.
+× 4 crops = 48 cases; NASA POWER monthly data 2016–2025, rain-fed scoring. These sites were not used to choose the
+v2 weights.
 
-| Crop | Top-1 is a calendar month | Top-1 within ±1 month | Calendar month in top-2 windows |
+| Crop | Top-1 is a calendar month (v1 → **v2**) | Top-1 within ±1 month | Calendar month in top-2 windows |
 |---|---|---|---|
-| Maize | 50.0% | 100% | 91.7% |
-| Beans | 66.7% | 91.7% | 91.7% |
-| Tomatoes | 8.3% | 66.7% | 50.0% |
-| Potatoes | 33.3% | 91.7% | 91.7% |
-| **All** | **39.6%** | **87.5%** | **81.2%** |
+| Maize | 50.0% → **75.0%** | 100% → **100%** | 91.7% → **100%** |
+| Beans | 66.7% → **91.7%** | 91.7% → **91.7%** | 91.7% → **100%** |
+| Tomatoes | 8.3% → **41.7%** | 66.7% → **75.0%** | 50.0% → **66.7%** |
+| Potatoes | 33.3% → **66.7%** | 91.7% → **66.7%** | 91.7% → **100%** |
+| **All** | 39.6% → **68.8%** | 87.5% → **83.3%** | 81.2% → **91.7%** |
 
-Interpretation: the data-driven window usually lands within a month of the national calendar, often one month later
-(waiting for reliable establishment rain). Tomatoes agree least; Kenyan tomato production is often irrigated and
-timed for markets, so a rain-fed score is a weak reference for it. The calendar is broad, so disagreement is not
-necessarily error: field validation with extension officers is still needed.
+v1 usually landed a month after the calendar; v2 adds an onset term (below). Potato misses under v2 are July–September
+highland plantings, which the national calendar omits but the FAO zone calendar lists. Tomatoes agree least; Kenyan
+tomato production is often irrigated and timed for markets, so a rain-fed score is a weak reference for it.
 
 ## ET0: AgroMind (FAO-56 PM on NASA POWER) vs Open-Meteo FAO ET0 (ERA5)
-Nyeri, 91 days (26 Aug – 24 Nov 2026): mean 3.52 vs 4.12 mm/day; bias −0.61, MAE 0.73, RMSE 0.92 mm/day.
+Nyeri, 91 days (27 Aug – 25 Nov 2026): mean 3.50 vs 4.11 mm/day; bias −0.61, MAE 0.74, RMSE 0.92 mm/day.
 The difference reflects different input reanalyses and grids. Irrigation recommendations use the Open-Meteo forecast
 ET0 directly; NASA-based ET0 is used only for the "last 7 days" context, so the bias does not enter the recommended
 amount. Unit test: FAO-56 Example 18 reproduced within ±0.15 mm/day.
@@ -70,19 +70,24 @@ documented management index and keeps the agronomic baseline for irrigated field
 ## Planting windows vs FAO Crop Calendar (agro-ecological zones)
 118 county × crop cases (32 counties; FAO sowing months of every zone in the county, union). NASA POWER 2015–2024.
 
-| | Top-1 in FAO window | Top-1 within ±1 month | FAO month in top-2 windows | Chance (window/12) | "Always March" |
+| | Top-1 in FAO window (v1 → **v2**) | Top-1 within ±1 month | FAO month in top-2 windows | Chance (window/12) | "Always March" |
 |---|---|---|---|---|---|
-| Maize | 34.4% | 90.6% | 81.2% | 42.7% | 100% |
-| Beans | 21.4% | 71.4% | 53.6% | 41.1% | 100% |
-| Tomatoes | 25.0% | 62.5% | 56.2% | 31.2% | 90.6% |
-| Potatoes | 34.6% | 88.5% | 80.8% | 44.2% | 100% |
-| **All** | **28.8%** | **78.0%** | **67.8%** | **39.5%** | **97.5%** |
+| Maize | 34.4% → **78.1%** | 90.6% → **100%** | 81.2% → **100%** | 42.7% | 100% |
+| Beans | 21.4% → **50.0%** | 71.4% → **89.3%** | 53.6% → **71.4%** | 41.1% | 100% |
+| Tomatoes | 25.0% → **56.2%** | 62.5% → **84.4%** | 56.2% → **75.0%** | 31.2% | 90.6% |
+| Potatoes | 34.6% → **76.9%** | 88.5% → **100%** | 80.8% → **92.3%** | 44.2% | 100% |
+| **All** | 28.8% → **65.3%** | 78.0% → **93.2%** | 67.8% → **84.7%** | 39.5% | 97.5% |
 
-**Finding:** the exact-month agreement is below chance and far below a fixed March rule. The method picks the month
-after the onset: November instead of October, April or May instead of March (by maize count: Nov 12, Apr 8, May 6).
-Its score rewards collecting the most season rain and never penalises late planting, while agronomic guidance in Kenya
-is to sow at the onset of the rains. Recommended fix (not yet made): add a timeliness term that penalises starting
-after the rains are established, then re-run this evaluation on held-out counties.
+**v1 finding:** exact-month agreement was below chance. The method picked the month after the onset (November
+instead of October, April or May instead of March) because its score rewarded collecting the most season rain and
+never penalised late sowing, whereas Kenyan advice is to sow at the onset of the rains.
+
+**v2 fix (`planting-window-rules-v2`):** an onset term, the share of years in which the previous month was below the
+crop's establishment rainfall and the start month reached it. Score = 0.30 rain fit + 0.15 reliability + 0.25
+temperature fit + 0.30 onset. The weights were chosen on half of the counties (alphabetical, every other one) and
+checked on the other half: exact match 27.4% → 50.0%, within ±1 month 79.0% → 90.3%, top-2 71.0% → 75.8%. The 12
+national-calendar sites above were also untouched by tuning. A fixed "always March" rule still matches the first
+season more often, but it cannot give the second season or zone-specific timing, which the top-2 windows cover.
 
 ## Suitability score vs observed county yields
 Spearman rank correlation between the app's suitability score (long-rains season, SoilGrids + NASA POWER at the

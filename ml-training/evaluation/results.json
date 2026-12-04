@@ -1,373 +1,373 @@
 {
- "generated": "2026-12-04",
+ "generated": "2026-12-05",
  "planting_vs_calendar": {
   "cases": 48,
   "overall": {
-   "top1_exact": 0.396,
-   "top1_within_1_month": 0.875,
-   "top2_any_exact": 0.812
+   "top1_exact": 0.688,
+   "top1_within_1_month": 0.833,
+   "top2_any_exact": 0.917
   },
   "by_crop": {
    "maize": {
-    "top1_exact": 0.5,
+    "top1_exact": 0.75,
     "top1_within_1_month": 1.0,
-    "top2_any_exact": 0.917
+    "top2_any_exact": 1.0
    },
    "beans": {
-    "top1_exact": 0.667,
+    "top1_exact": 0.917,
     "top1_within_1_month": 0.917,
-    "top2_any_exact": 0.917
+    "top2_any_exact": 1.0
    },
    "tomatoes": {
-    "top1_exact": 0.083,
-    "top1_within_1_month": 0.667,
-    "top2_any_exact": 0.5
+    "top1_exact": 0.417,
+    "top1_within_1_month": 0.75,
+    "top2_any_exact": 0.667
    },
    "potatoes": {
-    "top1_exact": 0.333,
-    "top1_within_1_month": 0.917,
-    "top2_any_exact": 0.917
+    "top1_exact": 0.667,
+    "top1_within_1_month": 0.667,
+    "top2_any_exact": 1.0
    }
   },
   "rows": [
    {
     "site": "Nakuru",
     "crop": "maize",
-    "best_month": 5,
+    "best_month": 3,
     "second_window": 7,
-    "top1_exact": false,
+    "top1_exact": true,
     "top1_within_1_month": true,
-    "top2_any_exact": false
+    "top2_any_exact": true
    },
    {
     "site": "Nakuru",
     "crop": "beans",
-    "best_month": 5,
+    "best_month": 3,
+    "second_window": 7,
+    "top1_exact": true,
+    "top1_within_1_month": true,
+    "top2_any_exact": true
+   },
+   {
+    "site": "Nakuru",
+    "crop": "tomatoes",
+    "best_month": 3,
+    "second_window": 7,
+    "top1_exact": true,
+    "top1_within_1_month": true,
+    "top2_any_exact": true
+   },
+   {
+    "site": "Nakuru",
+    "crop": "potatoes",
+    "best_month": 3,
+    "second_window": 7,
+    "top1_exact": true,
+    "top1_within_1_month": true,
+    "top2_any_exact": true
+   },
+   {
+    "site": "Eldoret",
+    "crop": "maize",
+    "best_month": 9,
+    "second_window": 3,
+    "top1_exact": false,
+    "top1_within_1_month": true,
+    "top2_any_exact": true
+   },
+   {
+    "site": "Eldoret",
+    "crop": "beans",
+    "best_month": 3,
+    "second_window": 10,
+    "top1_exact": true,
+    "top1_within_1_month": true,
+    "top2_any_exact": true
+   },
+   {
+    "site": "Eldoret",
+    "crop": "tomatoes",
+    "best_month": 3,
+    "second_window": 11,
+    "top1_exact": true,
+    "top1_within_1_month": true,
+    "top2_any_exact": true
+   },
+   {
+    "site": "Eldoret",
+    "crop": "potatoes",
+    "best_month": 3,
     "second_window": 9,
+    "top1_exact": true,
+    "top1_within_1_month": true,
+    "top2_any_exact": true
+   },
+   {
+    "site": "Kitale",
+    "crop": "maize",
+    "best_month": 9,
+    "second_window": 3,
+    "top1_exact": false,
+    "top1_within_1_month": true,
+    "top2_any_exact": true
+   },
+   {
+    "site": "Kitale",
+    "crop": "beans",
+    "best_month": 3,
+    "second_window": 10,
+    "top1_exact": true,
+    "top1_within_1_month": true,
+    "top2_any_exact": true
+   },
+   {
+    "site": "Kitale",
+    "crop": "tomatoes",
+    "best_month": 3,
+    "second_window": 11,
+    "top1_exact": true,
+    "top1_within_1_month": true,
+    "top2_any_exact": true
+   },
+   {
+    "site": "Kitale",
+    "crop": "potatoes",
+    "best_month": 3,
+    "second_window": 9,
+    "top1_exact": true,
+    "top1_within_1_month": true,
+    "top2_any_exact": true
+   },
+   {
+    "site": "Nyeri",
+    "crop": "maize",
+    "best_month": 11,
+    "second_window": 3,
+    "top1_exact": true,
+    "top1_within_1_month": true,
+    "top2_any_exact": true
+   },
+   {
+    "site": "Nyeri",
+    "crop": "beans",
+    "best_month": 11,
+    "second_window": 3,
+    "top1_exact": true,
+    "top1_within_1_month": true,
+    "top2_any_exact": true
+   },
+   {
+    "site": "Nyeri",
+    "crop": "tomatoes",
+    "best_month": 7,
+    "second_window": 11,
+    "top1_exact": false,
+    "top1_within_1_month": false,
+    "top2_any_exact": false
+   },
+   {
+    "site": "Nyeri",
+    "crop": "potatoes",
+    "best_month": 7,
+    "second_window": 3,
+    "top1_exact": false,
+    "top1_within_1_month": false,
+    "top2_any_exact": true
+   },
+   {
+    "site": "Meru",
+    "crop": "maize",
+    "best_month": 3,
+    "second_window": 11,
+    "top1_exact": true,
+    "top1_within_1_month": true,
+    "top2_any_exact": true
+   },
+   {
+    "site": "Meru",
+    "crop": "beans",
+    "best_month": 11,
+    "second_window": 7,
+    "top1_exact": true,
+    "top1_within_1_month": true,
+    "top2_any_exact": true
+   },
+   {
+    "site": "Meru",
+    "crop": "tomatoes",
+    "best_month": 7,
+    "second_window": 11,
+    "top1_exact": false,
+    "top1_within_1_month": false,
+    "top2_any_exact": false
+   },
+   {
+    "site": "Meru",
+    "crop": "potatoes",
+    "best_month": 7,
+    "second_window": 3,
+    "top1_exact": false,
+    "top1_within_1_month": false,
+    "top2_any_exact": true
+   },
+   {
+    "site": "Embu",
+    "crop": "maize",
+    "best_month": 3,
+    "second_window": 11,
+    "top1_exact": true,
+    "top1_within_1_month": true,
+    "top2_any_exact": true
+   },
+   {
+    "site": "Embu",
+    "crop": "beans",
+    "best_month": 11,
+    "second_window": 3,
+    "top1_exact": true,
+    "top1_within_1_month": true,
+    "top2_any_exact": true
+   },
+   {
+    "site": "Embu",
+    "crop": "tomatoes",
+    "best_month": 11,
+    "second_window": 3,
+    "top1_exact": false,
+    "top1_within_1_month": true,
+    "top2_any_exact": true
+   },
+   {
+    "site": "Embu",
+    "crop": "potatoes",
+    "best_month": 7,
+    "second_window": 3,
+    "top1_exact": false,
+    "top1_within_1_month": false,
+    "top2_any_exact": true
+   },
+   {
+    "site": "Machakos",
+    "crop": "maize",
+    "best_month": 11,
+    "second_window": 4,
+    "top1_exact": true,
+    "top1_within_1_month": true,
+    "top2_any_exact": true
+   },
+   {
+    "site": "Machakos",
+    "crop": "beans",
+    "best_month": 11,
+    "second_window": 4,
+    "top1_exact": true,
+    "top1_within_1_month": true,
+    "top2_any_exact": true
+   },
+   {
+    "site": "Machakos",
+    "crop": "tomatoes",
+    "best_month": 11,
+    "second_window": 4,
     "top1_exact": false,
     "top1_within_1_month": true,
     "top2_any_exact": false
    },
    {
-    "site": "Nakuru",
+    "site": "Machakos",
+    "crop": "potatoes",
+    "best_month": 11,
+    "second_window": 4,
+    "top1_exact": true,
+    "top1_within_1_month": true,
+    "top2_any_exact": true
+   },
+   {
+    "site": "Kisumu",
+    "crop": "maize",
+    "best_month": 3,
+    "second_window": 11,
+    "top1_exact": true,
+    "top1_within_1_month": true,
+    "top2_any_exact": true
+   },
+   {
+    "site": "Kisumu",
+    "crop": "beans",
+    "best_month": 11,
+    "second_window": 3,
+    "top1_exact": true,
+    "top1_within_1_month": true,
+    "top2_any_exact": true
+   },
+   {
+    "site": "Kisumu",
     "crop": "tomatoes",
-    "best_month": 5,
+    "best_month": 10,
+    "second_window": 3,
+    "top1_exact": true,
+    "top1_within_1_month": true,
+    "top2_any_exact": true
+   },
+   {
+    "site": "Kisumu",
+    "crop": "potatoes",
+    "best_month": 10,
+    "second_window": 3,
+    "top1_exact": true,
+    "top1_within_1_month": true,
+    "top2_any_exact": true
+   },
+   {
+    "site": "Kakamega",
+    "crop": "maize",
+    "best_month": 9,
+    "second_window": 3,
+    "top1_exact": false,
+    "top1_within_1_month": true,
+    "top2_any_exact": true
+   },
+   {
+    "site": "Kakamega",
+    "crop": "beans",
+    "best_month": 3,
+    "second_window": 10,
+    "top1_exact": true,
+    "top1_within_1_month": true,
+    "top2_any_exact": true
+   },
+   {
+    "site": "Kakamega",
+    "crop": "tomatoes",
+    "best_month": 3,
+    "second_window": 11,
+    "top1_exact": true,
+    "top1_within_1_month": true,
+    "top2_any_exact": true
+   },
+   {
+    "site": "Kakamega",
+    "crop": "potatoes",
+    "best_month": 3,
+    "second_window": 9,
+    "top1_exact": true,
+    "top1_within_1_month": true,
+    "top2_any_exact": true
+   },
+   {
+    "site": "Bungoma",
+    "crop": "maize",
+    "best_month": 4,
     "second_window": 8,
-    "top1_exact": false,
-    "top1_within_1_month": false,
-    "top2_any_exact": false
-   },
-   {
-    "site": "Nakuru",
-    "crop": "potatoes",
-    "best_month": 5,
-    "second_window": 8,
-    "top1_exact": false,
-    "top1_within_1_month": true,
-    "top2_any_exact": false
-   },
-   {
-    "site": "Eldoret",
-    "crop": "maize",
-    "best_month": 9,
-    "second_window": 11,
-    "top1_exact": false,
-    "top1_within_1_month": true,
-    "top2_any_exact": true
-   },
-   {
-    "site": "Eldoret",
-    "crop": "beans",
-    "best_month": 10,
-    "second_window": 1,
     "top1_exact": true,
-    "top1_within_1_month": true,
-    "top2_any_exact": true
-   },
-   {
-    "site": "Eldoret",
-    "crop": "tomatoes",
-    "best_month": 11,
-    "second_window": 9,
-    "top1_exact": false,
-    "top1_within_1_month": true,
-    "top2_any_exact": true
-   },
-   {
-    "site": "Eldoret",
-    "crop": "potatoes",
-    "best_month": 9,
-    "second_window": 11,
-    "top1_exact": false,
-    "top1_within_1_month": true,
-    "top2_any_exact": true
-   },
-   {
-    "site": "Kitale",
-    "crop": "maize",
-    "best_month": 9,
-    "second_window": 11,
-    "top1_exact": false,
-    "top1_within_1_month": true,
-    "top2_any_exact": true
-   },
-   {
-    "site": "Kitale",
-    "crop": "beans",
-    "best_month": 10,
-    "second_window": 1,
-    "top1_exact": true,
-    "top1_within_1_month": true,
-    "top2_any_exact": true
-   },
-   {
-    "site": "Kitale",
-    "crop": "tomatoes",
-    "best_month": 11,
-    "second_window": 9,
-    "top1_exact": false,
-    "top1_within_1_month": true,
-    "top2_any_exact": true
-   },
-   {
-    "site": "Kitale",
-    "crop": "potatoes",
-    "best_month": 9,
-    "second_window": 11,
-    "top1_exact": false,
-    "top1_within_1_month": true,
-    "top2_any_exact": true
-   },
-   {
-    "site": "Nyeri",
-    "crop": "maize",
-    "best_month": 11,
-    "second_window": 4,
-    "top1_exact": true,
-    "top1_within_1_month": true,
-    "top2_any_exact": true
-   },
-   {
-    "site": "Nyeri",
-    "crop": "beans",
-    "best_month": 5,
-    "second_window": 11,
-    "top1_exact": false,
-    "top1_within_1_month": true,
-    "top2_any_exact": true
-   },
-   {
-    "site": "Nyeri",
-    "crop": "tomatoes",
-    "best_month": 5,
-    "second_window": 11,
-    "top1_exact": false,
-    "top1_within_1_month": false,
-    "top2_any_exact": false
-   },
-   {
-    "site": "Nyeri",
-    "crop": "potatoes",
-    "best_month": 5,
-    "second_window": 11,
-    "top1_exact": false,
-    "top1_within_1_month": true,
-    "top2_any_exact": true
-   },
-   {
-    "site": "Meru",
-    "crop": "maize",
-    "best_month": 11,
-    "second_window": 4,
-    "top1_exact": true,
-    "top1_within_1_month": true,
-    "top2_any_exact": true
-   },
-   {
-    "site": "Meru",
-    "crop": "beans",
-    "best_month": 5,
-    "second_window": 11,
-    "top1_exact": false,
-    "top1_within_1_month": true,
-    "top2_any_exact": true
-   },
-   {
-    "site": "Meru",
-    "crop": "tomatoes",
-    "best_month": 5,
-    "second_window": 11,
-    "top1_exact": false,
-    "top1_within_1_month": false,
-    "top2_any_exact": false
-   },
-   {
-    "site": "Meru",
-    "crop": "potatoes",
-    "best_month": 5,
-    "second_window": 11,
-    "top1_exact": false,
-    "top1_within_1_month": true,
-    "top2_any_exact": true
-   },
-   {
-    "site": "Embu",
-    "crop": "maize",
-    "best_month": 4,
-    "second_window": 11,
-    "top1_exact": true,
-    "top1_within_1_month": true,
-    "top2_any_exact": true
-   },
-   {
-    "site": "Embu",
-    "crop": "beans",
-    "best_month": 11,
-    "second_window": 4,
-    "top1_exact": true,
-    "top1_within_1_month": true,
-    "top2_any_exact": true
-   },
-   {
-    "site": "Embu",
-    "crop": "tomatoes",
-    "best_month": 11,
-    "second_window": 4,
-    "top1_exact": false,
-    "top1_within_1_month": true,
-    "top2_any_exact": false
-   },
-   {
-    "site": "Embu",
-    "crop": "potatoes",
-    "best_month": 4,
-    "second_window": 11,
-    "top1_exact": true,
-    "top1_within_1_month": true,
-    "top2_any_exact": true
-   },
-   {
-    "site": "Machakos",
-    "crop": "maize",
-    "best_month": 11,
-    "second_window": 4,
-    "top1_exact": true,
-    "top1_within_1_month": true,
-    "top2_any_exact": true
-   },
-   {
-    "site": "Machakos",
-    "crop": "beans",
-    "best_month": 4,
-    "second_window": 11,
-    "top1_exact": true,
-    "top1_within_1_month": true,
-    "top2_any_exact": true
-   },
-   {
-    "site": "Machakos",
-    "crop": "tomatoes",
-    "best_month": 11,
-    "second_window": 4,
-    "top1_exact": false,
-    "top1_within_1_month": true,
-    "top2_any_exact": false
-   },
-   {
-    "site": "Machakos",
-    "crop": "potatoes",
-    "best_month": 11,
-    "second_window": 4,
-    "top1_exact": true,
-    "top1_within_1_month": true,
-    "top2_any_exact": true
-   },
-   {
-    "site": "Kisumu",
-    "crop": "maize",
-    "best_month": 11,
-    "second_window": 9,
-    "top1_exact": true,
-    "top1_within_1_month": true,
-    "top2_any_exact": true
-   },
-   {
-    "site": "Kisumu",
-    "crop": "beans",
-    "best_month": 11,
-    "second_window": 1,
-    "top1_exact": true,
-    "top1_within_1_month": true,
-    "top2_any_exact": true
-   },
-   {
-    "site": "Kisumu",
-    "crop": "tomatoes",
-    "best_month": 10,
-    "second_window": 12,
-    "top1_exact": true,
-    "top1_within_1_month": true,
-    "top2_any_exact": true
-   },
-   {
-    "site": "Kisumu",
-    "crop": "potatoes",
-    "best_month": 10,
-    "second_window": 12,
-    "top1_exact": true,
-    "top1_within_1_month": true,
-    "top2_any_exact": true
-   },
-   {
-    "site": "Kakamega",
-    "crop": "maize",
-    "best_month": 9,
-    "second_window": 11,
-    "top1_exact": false,
-    "top1_within_1_month": true,
-    "top2_any_exact": true
-   },
-   {
-    "site": "Kakamega",
-    "crop": "beans",
-    "best_month": 10,
-    "second_window": 1,
-    "top1_exact": true,
-    "top1_within_1_month": true,
-    "top2_any_exact": true
-   },
-   {
-    "site": "Kakamega",
-    "crop": "tomatoes",
-    "best_month": 11,
-    "second_window": 9,
-    "top1_exact": false,
-    "top1_within_1_month": true,
-    "top2_any_exact": true
-   },
-   {
-    "site": "Kakamega",
-    "crop": "potatoes",
-    "best_month": 9,
-    "second_window": 11,
-    "top1_exact": false,
-    "top1_within_1_month": true,
-    "top2_any_exact": true
-   },
-   {
-    "site": "Bungoma",
-    "crop": "maize",
-    "best_month": 9,
-    "second_window": 11,
-    "top1_exact": false,
     "top1_within_1_month": true,
     "top2_any_exact": true
    },
    {
     "site": "Bungoma",
     "crop": "beans",
-    "best_month": 10,
-    "second_window": 1,
+    "best_month": 3,
+    "second_window": 10,
     "top1_exact": true,
     "top1_within_1_month": true,
     "top2_any_exact": true
@@ -376,7 +376,7 @@
     "site": "Bungoma",
     "crop": "tomatoes",
     "best_month": 11,
-    "second_window": 9,
+    "second_window": 3,
     "top1_exact": false,
     "top1_within_1_month": true,
     "top2_any_exact": true
@@ -384,25 +384,25 @@
    {
     "site": "Bungoma",
     "crop": "potatoes",
-    "best_month": 9,
-    "second_window": 11,
-    "top1_exact": false,
+    "best_month": 3,
+    "second_window": 9,
+    "top1_exact": true,
     "top1_within_1_month": true,
     "top2_any_exact": true
    },
    {
     "site": "Kisii",
     "crop": "maize",
-    "best_month": 5,
-    "second_window": 11,
-    "top1_exact": false,
+    "best_month": 3,
+    "second_window": 7,
+    "top1_exact": true,
     "top1_within_1_month": true,
     "top2_any_exact": true
    },
    {
     "site": "Kisii",
     "crop": "beans",
-    "best_month": 6,
+    "best_month": 7,
     "second_window": 11,
     "top1_exact": false,
     "top1_within_1_month": false,
@@ -421,7 +421,7 @@
     "site": "Kisii",
     "crop": "potatoes",
     "best_month": 6,
-    "second_window": 10,
+    "second_window": 3,
     "top1_exact": false,
     "top1_within_1_month": false,
     "top2_any_exact": true
@@ -430,7 +430,7 @@
     "site": "Narok",
     "crop": "maize",
     "best_month": 4,
-    "second_window": 1,
+    "second_window": 11,
     "top1_exact": true,
     "top1_within_1_month": true,
     "top2_any_exact": true
@@ -439,7 +439,7 @@
     "site": "Narok",
     "crop": "beans",
     "best_month": 4,
-    "second_window": 9,
+    "second_window": 11,
     "top1_exact": true,
     "top1_within_1_month": true,
     "top2_any_exact": true
@@ -447,8 +447,8 @@
    {
     "site": "Narok",
     "crop": "tomatoes",
-    "best_month": 4,
-    "second_window": 11,
+    "best_month": 11,
+    "second_window": 4,
     "top1_exact": false,
     "top1_within_1_month": true,
     "top2_any_exact": false
@@ -467,11 +467,11 @@
  "et0_vs_open_meteo": {
   "site": "Nyeri",
   "days": 91,
-  "period": "2026-08-26..2026-11-24",
-  "mean_agromind_mm": 3.52,
-  "mean_open_meteo_mm": 4.12,
+  "period": "2026-08-27..2026-11-25",
+  "mean_agromind_mm": 3.5,
+  "mean_open_meteo_mm": 4.11,
   "bias_mm": -0.61,
-  "mae_mm": 0.73,
+  "mae_mm": 0.74,
   "rmse_mm": 0.92
  }
 }

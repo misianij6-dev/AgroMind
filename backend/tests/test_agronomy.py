@@ -59,6 +59,15 @@ def test_planting_prefers_rainy_season():
     assert dry["score"] < best["score"]
 
 
+def test_planting_sows_at_onset_not_after():
+    """v2: a long-rains onset in March must win over April, which v1 preferred because it collects more rain."""
+    rain = {1: 20, 2: 25, 3: 110, 4: 220, 5: 160, 6: 60, 7: 40, 8: 35, 9: 30, 10: 30, 11: 30, 12: 25}
+    recs = [{"year": y, "month": m, "rain_mm": rain[m], "t_mean_c": 21.0} for y in range(2015, 2025) for m in range(1, 13)]
+    months = {w["start_month"]: w for w in evaluate_months(CROPS["maize"], {"records": recs}, irrigated=False)}
+    assert months[3]["onset_share"] == 1.0 and months[4]["onset_share"] == 0.0
+    assert max(months.values(), key=lambda w: w["score"])["start_month"] == 3
+
+
 def test_suitability_classes():
     assert suitability_class(85)["code"] == "S1"
     assert suitability_class(65)["code"] == "S2"
