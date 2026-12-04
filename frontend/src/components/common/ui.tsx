@@ -133,9 +133,9 @@ export function ErrorNotice({ error, onRetry }: { error: string | null; onRetry?
 
 export function Panel({ title, action, children, className = "" }: { title?: ReactNode; action?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={`rounded-panel border border-line bg-panel p-4 sm:p-5 ${className}`}>
+    <section className={`rounded-panel border border-line bg-panel p-4 shadow-[0_1px_2px_rgba(23,48,31,0.04),0_6px_18px_-10px_rgba(23,48,31,0.12)] sm:p-6 ${className}`}>
       {(title || action) && (
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           {typeof title === "string" ? <h2>{title}</h2> : title}
           {action}
         </div>
@@ -147,10 +147,10 @@ export function Panel({ title, action, children, className = "" }: { title?: Rea
 
 export function PageHeader({ title, intro, action }: { title: string; intro?: ReactNode; action?: ReactNode }) {
   return (
-    <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <header className="mb-7 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
       <div className="max-w-2xl">
         <h1>{title}</h1>
-        {intro && <p className="mt-2 text-ink-soft">{intro}</p>}
+        {intro && <p className="mt-2.5 text-[1.05rem] leading-relaxed text-ink-soft">{intro}</p>}
       </div>
       {action}
     </header>
@@ -187,7 +187,7 @@ export function SourceTag({ type, title }: { type: string; title?: string }) {
 export function List({ items, tone }: { items?: string[]; tone?: Tone }) {
   if (!items?.length) return null;
   return (
-    <ul className={`list-disc space-y-1 pl-5 ${tone === "caution" ? "marker:text-caution" : "marker:text-leaf"}`}>
+    <ul className={`list-disc space-y-1.5 pl-5 leading-relaxed ${tone === "caution" ? "marker:text-caution" : "marker:text-leaf"}`}>
       {items.map((x) => <li key={x}>{x}</li>)}
     </ul>
   );
