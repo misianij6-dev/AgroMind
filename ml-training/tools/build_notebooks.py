@@ -209,7 +209,11 @@ from NASA POWER monthly data.
 This notebook **evaluates** that method: agreement with the FAO GIEWS / World Bank crop calendars across Kenyan
 locations (top-1 and top-2 agreement, the spec's metric). A learned ranking model (Random Forest / XGBoost) may replace
 it only if it beats this baseline on held-out *locations*."""),
-    (C, "!pip -q install requests pandas numpy"),
+    (C, r"""
+!git clone --depth 1 https://github.com/misianij6-dev/AgroMind.git
+%cd AgroMind/ml-training/notebooks
+!pip -q install requests pandas numpy scipy pymongo pydantic-settings httpx
+"""),
     (C, r'''
 import requests, pandas as pd, numpy as np, calendar, math
 # Representative Kenyan agricultural locations (county centroids, WGS84). Extend with more sites.
@@ -252,6 +256,7 @@ print("Overall top-1 agreement:", res.top1_in_calendar.mean().round(3), " within
 crops). The evaluation reports agreement next to **chance** (window size / 12) and a fixed **always plant in March**
 rule, which any data-driven method should beat. Run from the repository root (clone it first in Colab)."""),
     (C, r"""
+%cd ../..
 !python ml-training/preprocessing/build_yield_dataset.py      # county centroids + cached NASA POWER (shared with notebook 03)
 !python ml-training/preprocessing/build_planting_reference.py
 !python ml-training/evaluation/evaluate_county_references.py
