@@ -177,8 +177,8 @@ assert np.allclose(onnx_out, torch_out, atol=1e-3); print("ONNX matches PyTorch"
 import shutil
 shutil.make_archive("disease_artifacts", "zip", out)
 print("sha256 for trusted_models.json:", meta["sha256"])
-from google.colab import files
-files.download("disease_artifacts.zip")
+from google.colab import files as colab_files   # not `files`: that name holds the image paths
+colab_files.download("disease_artifacts.zip")
 '''),
     (M, """## Deploy
 1. Copy the three files into `backend/model_artifacts/disease/`.
