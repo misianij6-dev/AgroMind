@@ -9,7 +9,7 @@ function AuthFrame({ title, intro, children }: { title: string; intro: string; c
   return (
     <div className="grid min-h-dvh lg:grid-cols-[1fr_1.1fr]">
       <aside className="relative hidden overflow-hidden bg-leaf-deep p-10 text-white lg:flex lg:flex-col lg:justify-between">
-        <div className="[&_span]:text-white"><Wordmark /></div>
+        <Link to="/" aria-label="AgroMind home" className="self-start rounded-ctl [&_span]:text-white"><Wordmark /></Link>
         <div className="max-w-md">
           <p className="font-display text-4xl leading-tight font-extrabold" style={{ fontStretch: "85%" }}>
             Soil, rain and seed, read together.
@@ -28,7 +28,7 @@ function AuthFrame({ title, intro, children }: { title: string; intro: string; c
       </aside>
       <main className="flex items-center justify-center px-4 py-10">
         <div className="w-full max-w-md">
-          <div className="mb-8 lg:hidden"><Wordmark /></div>
+          <Link to="/" aria-label="AgroMind home" className="mb-8 inline-block rounded-ctl lg:hidden"><Wordmark /></Link>
           <h1>{title}</h1>
           <p className="mt-2 mb-6 text-ink-soft">{intro}</p>
           {children}

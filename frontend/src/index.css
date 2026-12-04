@@ -42,6 +42,43 @@
 .num { font-family: var(--font-display); font-stretch: 85%; font-variant-numeric: tabular-nums; }
 .leaflet-container { font-family: var(--font-sans); }
 
+/* ---------- Landing page ---------- */
+.lp { --lp-max: 1240px; --lp-pad: clamp(1.25rem, 4vw, 2.5rem); }
+.lp-wrap { width: 100%; max-width: calc(var(--lp-max) + 2 * var(--lp-pad)); margin-inline: auto; padding-inline: var(--lp-pad); }
+.lp-hero-copy { padding-inline: var(--lp-pad); }
+@media (min-width: 1024px) {
+  /* the copy starts on the same left line as every .lp-wrap below it */
+  .lp-hero-copy { padding-left: max(var(--lp-pad), calc((100vw - var(--lp-max)) / 2)); padding-right: 3.5rem; }
+}
+.lp-section { padding-block: clamp(4.5rem, 10vh, 7.5rem); }
+.lp-h1 { font-size: clamp(2.2rem, 1.4rem + 2.8vw, 3.7rem); font-weight: 800; font-stretch: 82%; line-height: 1.02; letter-spacing: -0.02em; }
+.lp-h2 { font-size: clamp(1.9rem, 1.3rem + 2vw, 3rem); font-weight: 780; font-stretch: 84%; line-height: 1.06; letter-spacing: -0.015em; }
+.lp-h3 { font-size: clamp(1.2rem, 1.05rem + 0.4vw, 1.4rem); font-weight: 700; font-stretch: 88%; }
+
+.lp-btn { transition: transform 160ms ease, background-color 160ms ease; }
+.lp-btn:hover { transform: translateY(-1px); }
+.lp-btn:active { transform: translateY(1px) scale(0.98); }
+.lp-link { background: linear-gradient(currentColor, currentColor) no-repeat 0.75rem calc(100% - 0.55rem) / 0 2px; transition: background-size 220ms ease; }
+.lp-link:hover { background-size: calc(100% - 1.5rem) 2px; }
+.lp-frame img { transition: transform 600ms cubic-bezier(.2,.7,.2,1); }
+.lp-frame:hover img { transform: scale(1.03); }
+
+/* hero entrance: plays once on load */
+@keyframes lp-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes lp-settle { from { transform: scale(1.06); } to { transform: none; } }
+@keyframes lp-grow { from { transform: scaleX(0); } to { transform: none; } }
+.lp-h1, .lp-rise { animation: lp-rise 700ms cubic-bezier(.2,.7,.2,1) both; }
+.lp-hero-photo img { animation: lp-settle 1600ms cubic-bezier(.2,.7,.2,1) both; }
+.lp-horizon { transform-origin: left; animation: lp-grow 900ms cubic-bezier(.2,.7,.2,1) both; }
+
+/* Intelligence Centre example: bars fill in when the panel comes into view */
+.lp-bar { clip-path: inset(0 100% 0 0 round 6px); transition: clip-path 900ms cubic-bezier(.2,.7,.2,1); }
+.lp-panel.is-in .lp-bar { clip-path: inset(0 0 0 0 round 6px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-bar { clip-path: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

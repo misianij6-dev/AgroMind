@@ -12,7 +12,7 @@ combines rainfall and temperature history, weather forecasts, soil information a
 | Crop disease | What might this leaf disease be? | Image classifier (MobileNetV3, PlantVillage) once trained and deployed |
 | Intelligence Centre | Putting it together, how good is this crop here, and why? | IASDS integrated score with weights, conflicts and missing data shown |
 
-**Live:** web app https://agromind-web.onrender.com · API docs https://agromind-api-de8d.onrender.com/docs
+**Live:** web app https://agromind-web.onrender.com (landing page for visitors, the app after sign-in) · API docs https://agromind-api-de8d.onrender.com/docs
 (free Render plan: the API sleeps when idle, so the first request after a while can take about a minute).
 
 Results are decision support, not guarantees. The system says when data is missing, stale or estimated, and never
@@ -55,7 +55,7 @@ Register an account; any email listed in `ADMIN_EMAILS` becomes an administrator
 
 ```bash
 cd backend && python -m pytest -q        # 46 tests: auth, ownership, modules, FAO-56 check, model trust
-cd frontend && npm test                  # 9 tests: API client, accessibility of scores, provenance, forms
+cd frontend && npm test                  # 10 tests: API client, accessibility of scores, provenance, forms, landing
 cd frontend && npm run build             # type-check and production build
 ```
 

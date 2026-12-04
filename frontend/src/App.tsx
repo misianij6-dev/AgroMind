@@ -5,6 +5,7 @@ import { AppLayout } from "./components/layout/AppLayout";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { ForgotPasswordPage, LoginPage, RegisterPage, ResetPasswordPage } from "./pages/Auth/AuthPages";
 import Dashboard from "./pages/Dashboard/Dashboard";
+import Landing from "./pages/Landing/Landing";
 
 const FarmsList = lazy(() => import("./pages/Farms/FarmsList"));
 const FarmForm = lazy(() => import("./pages/Farms/FarmForm"));
@@ -23,7 +24,11 @@ function RequireAuth({ children, admin }: { children: ReactNode; admin?: boolean
   const { user, ready } = useAuth();
   const loc = useLocation();
   if (!ready) return <div className="p-8"><Loading /></div>;
-  if (!user) return <Navigate to="/login" replace state={{ from: loc.pathname }} />;
+  if (!user) {
+    // Visitors who aren't signed in see the public landing page at the site root.
+    if (loc.pathname === "/") return <Landing />;
+    return <Navigate to="/login" replace state={{ from: loc.pathname }} />;
+  }
   if (admin && user.role !== "admin") return <Navigate to="/" replace />;
   return <>{children}</>;
 }
@@ -38,6 +43,7 @@ export default function App() {
       <BrowserRouter>
         <Suspense fallback={<div className="p-8"><Loading /></div>}>
           <Routes>
+            <Route path="/welcome" element={<Landing />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
