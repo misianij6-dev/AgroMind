@@ -66,7 +66,7 @@ export function Select({ label, hint, children, className = "", ...rest }:
     <div className={className}>
       <label htmlFor={id} className="mb-1 block font-bold">{label}</label>
       <select id={id} {...rest} aria-describedby={hint ? `${id}-d` : undefined}
-        className="min-h-11 w-full rounded-ctl border border-line bg-panel px-3 py-2 text-ink hover:border-ink-soft/50">
+        className="ui-select min-h-11 w-full rounded-ctl border border-line bg-panel py-2 pr-10 pl-3 text-ink hover:border-ink-soft/50">
         {children}
       </select>
       {hint && <p id={`${id}-d`} className="mt-1 text-sm text-ink-soft">{hint}</p>}

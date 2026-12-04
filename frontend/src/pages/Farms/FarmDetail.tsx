@@ -153,7 +153,7 @@ export default function FarmDetail() {
                 </div>
                 <label className="text-sm">
                   <span className="sr-only">Growth stage for {c.crop_name}</span>
-                  <select value={c.growth_stage} onChange={(e) => updateStage(c, e.target.value)} className="min-h-11 rounded-ctl border border-line bg-panel px-2">
+                  <select value={c.growth_stage} onChange={(e) => updateStage(c, e.target.value)} className="ui-select min-h-11 rounded-ctl border border-line bg-panel py-2 pr-10 pl-3 hover:border-ink-soft/50">
                     {Object.entries(STAGE_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
                   </select>
                 </label>
