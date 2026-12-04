@@ -93,10 +93,11 @@ train_tf = transforms.Compose([transforms.RandomResizedCrop(SIZE, scale=(0.6, 1)
     transforms.ColorJitter(0.3, 0.3, 0.3, 0.05), transforms.RandomRotation(20), transforms.ToTensor(), transforms.Normalize(MEAN, STD)])
 eval_tf = transforms.Compose([transforms.Resize((SIZE, SIZE)), transforms.ToTensor(), transforms.Normalize(MEAN, STD)])
 class DS(Dataset):
-    def __init__(s, idx, tf): s.idx, s.tf = idx, tf
+    # keeps its own references to the paths and labels, so later cells cannot shadow them
+    def __init__(s, idx, tf): s.idx, s.tf, s.paths, s.labels = idx, tf, files, labels
     def __len__(s): return len(s.idx)
     def __getitem__(s, i):
-        j = s.idx[i]; return s.tf(Image.open(files[j]).convert("RGB")), labels[j]
+        j = s.idx[i]; return s.tf(Image.open(s.paths[j]).convert("RGB")), s.labels[j]
 dl = lambda idx, tf, sh: DataLoader(DS(idx, tf), batch_size=64, shuffle=sh, num_workers=os.cpu_count() or 2, pin_memory=True)
 train_dl, val_dl, test_dl = dl(train_idx, train_tf, True), dl(val_idx, eval_tf, False), dl(test_idx, eval_tf, False)
 '''),
